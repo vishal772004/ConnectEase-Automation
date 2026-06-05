@@ -59,7 +59,7 @@ public class VendorDashboardStepDefs {
 
     @When("the vendor fills in and submits the new service form")
     public void theVendorFillsInAndSubmitsNewServiceForm() {
-        // Open the Add Service form first (still on Dashboard tab after navigateTo)
+        
         ctx.vendorDashboardPage.clickAddService();
         new WebDriverWait(ctx.driver, Duration.ofSeconds(30))
                 .until(d -> {
@@ -70,7 +70,7 @@ public class VendorDashboardStepDefs {
         ctx.vendorDashboardPage.fillServiceDescription("Test description for BDD scenario");
         ctx.vendorDashboardPage.fillServicePrice("1500");
         ctx.vendorDashboardPage.clickSubmitService();
-        // After successful submit the Add Service tab/form should no longer be active
+        
         new WebDriverWait(ctx.driver, Duration.ofSeconds(60))
                 .until(d -> {
                     try { return !ctx.vendorDashboardPage.isAddServiceFormVisible()

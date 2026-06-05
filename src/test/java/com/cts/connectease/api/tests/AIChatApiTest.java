@@ -8,10 +8,8 @@ import org.testng.annotations.Test;
 import java.util.HashMap;
 import java.util.Map;
 
-
 public class AIChatApiTest extends BaseApiTest {
 
-    // ── CE-AI-TC001 ──────────────────────────────────────────────────────────
     @Test(priority = 1,
           description = "CE-AI-TC001: POST /api/v1/ai-chat/ask — service discovery query returns 200 with reply")
     public void aiServiceDiscoveryQuery() {
@@ -36,7 +34,6 @@ public class AIChatApiTest extends BaseApiTest {
         System.out.println("✔ CE-AI-TC001 PASSED: AI service discovery query returned a response");
     }
 
-    // ── CE-AI-TC002 ──────────────────────────────────────────────────────────
     @Test(priority = 2,
           description = "CE-AI-TC002: POST /api/v1/ai-chat/ask — category discovery query returns 200")
     public void aiCategoryDiscoveryQuery() {
@@ -60,8 +57,6 @@ public class AIChatApiTest extends BaseApiTest {
         System.out.println("✔ CE-AI-TC002 PASSED: AI category discovery query returned a response");
     }
 
-    // ── CE-AI-TC003 ──────────────────────────────────────────────────────────
-    // NOTE: Marked NOT TESTED in Excel — cannot simulate Gemini API failure in standard test run.
     @Test(priority = 3, enabled = false,
           description = "CE-AI-TC003: POST /api/v1/ai-chat/ask — AI service failure returns 500 [NOT TESTED]")
     public void aiServiceFailure() {
@@ -78,13 +73,6 @@ public class AIChatApiTest extends BaseApiTest {
         System.out.println("✔ CE-AI-TC003 PASSED: AI service failure correctly returns 500");
     }
 
-    // ── Helper: probe multiple field names until one returns non-400 ──────────
-    /**
-     * Tries common request-body field names for the AI ask endpoint in order:
-     *   "query", "message", "userMessage", "prompt"
-     * Returns the first response that is NOT 400, or the last 400 response if all fail.
-     * Each attempt is logged with its field name and HTTP status.
-     */
     private static Response sendAiRequest(String text) {
         String[] candidateFields = { "query", "message", "userMessage", "prompt" };
 
@@ -105,7 +93,7 @@ public class AIChatApiTest extends BaseApiTest {
                 return r;
             }
         }
-        // All fields returned 400 — return the last response so the assertion fails with context
+        
         System.out.println("[AIChatApiTest] ✘ All candidate field names returned 400. "
                 + "Inspect the response body above and update the field list.");
         return last;

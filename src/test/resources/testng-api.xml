@@ -7,7 +7,15 @@
   Total: 42 test cases across 10 modules
   Run order is critical — Auth must run first to populate shared cookies/UIDs.
 -->
-<suite name="ConnectEase Backend API Test Suite" verbose="1" thread-count="1">
+<suite name="ConnectEase Backend API Test Suite" verbose="1" thread-count="1" output-dir="test-output/testng">
+
+    <listeners>
+        <!-- Generates HTML report in test-output/reports/<date>/ -->
+        <listener class-name="com.cts.connectease.listeners.ExtentReportListener"/>
+        <!-- Writes test results to test-output/ConnectEase_TestResults.xlsx -->
+        <listener class-name="com.cts.connectease.listeners.ExcelResultListener"/>
+    </listeners>
+
 
     <!--
       ─────────────────────────────────────────────────────────────────────

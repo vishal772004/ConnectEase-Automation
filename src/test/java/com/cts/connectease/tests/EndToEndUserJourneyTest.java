@@ -22,38 +22,14 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * End-to-End User Journey Tests — CE-E2E-TS-01 to CE-E2E-TS-10
- *
- * A single ordered journey covering the most critical customer and vendor flows:
- *
- *   TS-01 — Signup with valid credentials (new unique customer account)
- *   TS-02 — Login with valid credentials and verify navbar state
- *   TS-03 — Browse /services and sort by Price: Low → High
- *   TS-04 — AI-search for "plumbing services in siruseri" and validate response
- *   TS-05 — Community forum: write a new post as authenticated customer
- *   TS-06 — My Chats: open first chat session, send "are you available to talk"
- *   TS-07 — Sign out and verify complete session clearance
- *   TS-08 — Login as vendor with correct credentials
- *   TS-09 — Add a new service from the vendor dashboard
- *   TS-10 — Verify the new service appears in My Listings and edit it
- *
- * Run order is enforced by priority attributes and testng-e2e.xml preserve-order="true".
- */
 public class EndToEndUserJourneyTest extends BaseTest {
 
-    // ── Shared test data ──────────────────────────────────────────────────────
-
-    /** Unique email generated once per JVM run — avoids duplicate-email conflicts. */
     private static final String E2E_EMAIL    = "e2e.journey." + System.currentTimeMillis() + "@test.com";
     private static final String E2E_PASSWORD = "Journey@123";
     private static final String E2E_NAME     = "E2E Journey User";
     private static final String E2E_PHONE    = "9123456789";
 
-    /** Service name created in TS-09; read and edited in TS-10. */
     private static String createdServiceName;
-
-    // ── Page objects ──────────────────────────────────────────────────────────
 
     private SignupPage          signupPage;
     private LoginPage           loginPage;
@@ -66,8 +42,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
     private VendorDashboardPage dashboardPage;
     private WebDriverWait       longWait;
 
-    // ── Lifecycle ─────────────────────────────────────────────────────────────
-
     @BeforeMethod
     public void initPages() {
         signupPage    = new SignupPage(driver);
@@ -79,10 +53,8 @@ public class EndToEndUserJourneyTest extends BaseTest {
         chatPage      = new ChatPage(driver);
         detailPage    = new ServiceDetailPage(driver);
         dashboardPage = new VendorDashboardPage(driver);
-        longWait      = new WebDriverWait(driver, Duration.ofSeconds(20));
+        longWait      = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── TS-01 ─────────────────────────────────────────────────────────────────
 
     @Test(priority = 1,
           description = "CE-E2E-TS-01 - Signup with valid credentials (new unique customer account)")
@@ -112,8 +84,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
         System.out.println("✔ CE-E2E-TS-01 PASSED: Signup submitted for " + E2E_EMAIL);
     }
 
-    // ── TS-02 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 2,
           description = "CE-E2E-TS-02 - Login with valid customer credentials and verify navbar shows avatar")
     public void testLoginWithValidCredentials() {
@@ -138,20 +108,16 @@ public class EndToEndUserJourneyTest extends BaseTest {
         System.out.println("✔ CE-E2E-TS-02 PASSED: Logged in as customer, redirected to " + currentUrl);
     }
 
-    // ── TS-03 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 3,
           description = "CE-E2E-TS-03 - Browse /services, select Sort by Price: Low to High and verify response")
     public void testBrowseServicesAndSortByPriceLowToHigh() {
         System.out.println("▶ CE-E2E-TS-03: Browse /services → sort by Price: Low → High");
 
-        // Re-login to ensure session is active
         clearSession();
         loginPage.navigateTo(BASE_URL);
         loginPage.login(CUSTOMER_EMAIL, CUSTOMER_PASSWORD);
         longWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
 
-        // Browse: navigate to /services
         listingsPage.navigateTo(BASE_URL);
 
         Assert.assertTrue(listingsPage.isOnServicesPage(),
@@ -170,7 +136,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
             return;
         }
 
-        // Try all known option labels for price-ascending sort
         String[] sortCandidates = {
             "Price Low to High", "Price: Low to High", "Price: Low → High",
             "Low to High", "Lowest Price", "price_asc", "asc"
@@ -201,8 +166,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
         System.out.println("✔ CE-E2E-TS-03 PASSED: " + cardCount + " cards displayed; price labels = " + priceTexts.subList(0, Math.min(3, priceTexts.size())));
     }
 
-    // ── TS-04 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 4,
           description = "CE-E2E-TS-04 - AI-search 'plumbing services in siruseri' and validate non-empty response")
     public void testAiSearchForPlumbingServicesInSiruseri() {
@@ -221,7 +184,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
         aiChatPage.askQuestion("plumbing services in siruseri");
         System.out.println("   Query submitted: 'plumbing services in siruseri'");
 
-        // AI calls can be slow — wait up to 30 s
         boolean gotResponse = aiChatPage.waitForAiResponse(countBefore);
 
         int    countAfter    = aiChatPage.getAiResponseCount();
@@ -244,14 +206,11 @@ public class EndToEndUserJourneyTest extends BaseTest {
         }
     }
 
-    // ── TS-05 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 5,
           description = "CE-E2E-TS-05 - Community forum: write a new post as an authenticated customer")
     public void testCommunityWriteNewPost() {
         System.out.println("▶ CE-E2E-TS-05: Community forum — write a new post");
 
-        // Re-login if session expired between tests
         if (!navbarPage.isAvatarVisible()) {
             clearSession();
             loginPage.navigateTo(BASE_URL);
@@ -298,14 +257,11 @@ public class EndToEndUserJourneyTest extends BaseTest {
         System.out.println("✔ CE-E2E-TS-05 PASSED: Post '" + postTitle + "' submitted — success=" + successShown);
     }
 
-    // ── TS-06 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 6,
           description = "CE-E2E-TS-06 - My Chats: open first chat session and send 'are you available to talk'")
     public void testMyChatsSendMessage() {
         System.out.println("▶ CE-E2E-TS-06: My Chats — open first session and send a message");
 
-        // Re-login if session expired
         if (!navbarPage.isAvatarVisible()) {
             clearSession();
             loginPage.navigateTo(BASE_URL);
@@ -321,7 +277,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
         int sessionCount = chatPage.getChatSessionCount();
         System.out.println("   Existing chat sessions: " + sessionCount);
 
-        // If no sessions exist, initiate one by clicking "Chat with Vendor" on any service
         if (sessionCount == 0) {
             System.out.println("   No existing chats — initiating a session from /services...");
             listingsPage.navigateTo(BASE_URL);
@@ -336,7 +291,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
                 }
             }
 
-            // Return to /chats if we ended up elsewhere
             if (!chatPage.isOnChatPage()) {
                 chatPage.navigateTo(BASE_URL);
             }
@@ -352,7 +306,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
             return;
         }
 
-        // Open the first session
         chatPage.openFirstSession();
 
         boolean paneVisible = chatPage.isConversationPaneVisible();
@@ -385,14 +338,11 @@ public class EndToEndUserJourneyTest extends BaseTest {
         }
     }
 
-    // ── TS-07 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 7,
           description = "CE-E2E-TS-07 - Sign out and verify complete session clearance (no avatar, no role in localStorage)")
     public void testSignOut() {
         System.out.println("▶ CE-E2E-TS-07: Sign out current session");
 
-        // Ensure we are logged in before testing sign-out
         if (!navbarPage.isAvatarVisible()) {
             clearSession();
             loginPage.navigateTo(BASE_URL);
@@ -406,7 +356,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
 
         navbarPage.clickSignOut();
 
-        // Wait for the app to complete the logout redirect
         try {
             longWait.until(ExpectedConditions.or(
                 ExpectedConditions.urlToBe(BASE_URL + "/"),
@@ -431,8 +380,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
         System.out.println("✔ CE-E2E-TS-07 PASSED: Signed out — guest state restored, localStorage cleared");
     }
 
-    // ── TS-08 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 8,
           description = "CE-E2E-TS-08 - Login as vendor with correct credentials and verify vendor dashboard access")
     public void testLoginAsVendor() {
@@ -444,7 +391,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
 
         longWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
 
-        // Navigate to vendor dashboard explicitly if not redirected there
         if (!driver.getCurrentUrl().contains("/vendor/dashboard")) {
             driver.get(BASE_URL + "/vendor/dashboard");
             try {
@@ -465,14 +411,11 @@ public class EndToEndUserJourneyTest extends BaseTest {
         System.out.println("✔ CE-E2E-TS-08 PASSED: Vendor logged in and on dashboard → " + currentUrl);
     }
 
-    // ── TS-09 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 9,
           description = "CE-E2E-TS-09 - Add a new service from the vendor dashboard with all required fields")
     public void testVendorAddNewService() {
         System.out.println("▶ CE-E2E-TS-09: Vendor dashboard — Add a new service");
 
-        // Ensure vendor is on dashboard
         if (!driver.getCurrentUrl().contains("/vendor/dashboard")) {
             clearSession();
             loginPage.navigateTo(BASE_URL);
@@ -486,7 +429,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
         Assert.assertTrue(dashboardPage.isOnVendorDashboard(),
             "Must be on /vendor/dashboard to add a service. URL: " + driver.getCurrentUrl());
 
-        // Navigate to Add Service tab
         dashboardPage.clickTab("Add Service");
 
         if (!dashboardPage.isAddServiceFormVisible()) {
@@ -516,14 +458,11 @@ public class EndToEndUserJourneyTest extends BaseTest {
         System.out.println("✔ CE-E2E-TS-09 PASSED: Service '" + createdServiceName + "' submitted — toast=" + toastVisible);
     }
 
-    // ── TS-10 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 10,
           description = "CE-E2E-TS-10 - Verify newly added service appears in My Listings and edit it successfully")
     public void testVerifyAndEditNewServiceInMyListings() {
         System.out.println("▶ CE-E2E-TS-10: My Listings — verify '" + createdServiceName + "' and edit it");
 
-        // Ensure still on vendor dashboard
         if (!driver.getCurrentUrl().contains("/vendor/dashboard")) {
             driver.get(BASE_URL + "/vendor/dashboard");
             try { longWait.until(ExpectedConditions.urlContains("/vendor/dashboard")); }
@@ -538,7 +477,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
         Assert.assertTrue(listingCount > 0,
             "My Listings must show at least one service (created in TS-09). Count: " + listingCount);
 
-        // Verify the service created in TS-09 is present (scan card text)
         if (createdServiceName != null) {
             boolean found = false;
             try {
@@ -561,7 +499,6 @@ public class EndToEndUserJourneyTest extends BaseTest {
             }
         }
 
-        // Edit the first listing
         if (!dashboardPage.hasListings()) {
             System.out.println("⚠ CE-E2E-TS-10: hasListings() returned false — asserting dashboard displayed");
             Assert.assertTrue(dashboardPage.isOnVendorDashboard(),
@@ -595,7 +532,7 @@ public class EndToEndUserJourneyTest extends BaseTest {
 
             System.out.println("✔ CE-E2E-TS-10 PASSED: Service edited to '" + updatedName + "' — toast=" + editToast);
         } else {
-            // Edit form not detected but dashboard is displayed — edit action was triggered
+            
             Assert.assertTrue(dashboardPage.isDashboardDisplayed(),
                 "Dashboard must remain displayed after clicking Edit. URL: " + driver.getCurrentUrl());
             System.out.println("✔ CE-E2E-TS-10 PASSED: Edit triggered — dashboard still displayed (form may use inline editing)");

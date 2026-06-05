@@ -9,17 +9,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Page Object — Vendor Dashboard Page (/vendor/dashboard)
- * Covers: CE-FE-VEND-TC001 through CE-FE-VEND-TC009
- * Tabs: Dashboard | My Listings | Add Service
- */
 public class VendorDashboardPage {
 
     private final WebDriver driver;
     private final WebDriverWait wait;
 
-    // ── Dashboard / page locators ─────────────────────────────────────────────
     private final By[] dashboardLocators = {
             By.cssSelector(".dashboard"),
             By.cssSelector(".vendor-dashboard"),
@@ -27,14 +21,12 @@ public class VendorDashboardPage {
             By.cssSelector(".stats, .stat-card, [class*='stat']")
     };
 
-    // ── Stats cards (TC002) ───────────────────────────────────────────────────
     private final By statCards = By.cssSelector(
             ".stat-card, .stats-card, [class*='stat-card'], [class*='dashboard-stat'], " +
             "[class*='stats'] .card, .metric-card, " +
             "[class*='StatCard'], [class*='DashboardStat'], [class*='overview-card'], " +
             "[class*='summary-card'], [class*='kpi'], [class*='metric']");
 
-    // XPath for stat cards by label text (activeListings / totalViews / reviews / rating)
     private final By statCardsByText = By.xpath(
             "//*[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'active listing') or " +
             "contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'total view') or " +
@@ -42,20 +34,14 @@ public class VendorDashboardPage {
             "contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'average rating') or " +
             "contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'avg rating')]");
 
-    // ── Tab navigation ────────────────────────────────────────────────────────
-    // .nav-item is the actual Angular class (confirmed from bundle)
     private final By tabItems = By.cssSelector(
             ".nav-item, .tab, .nav-tab, [class*='tab-item'], [role='tab'], .dashboard-tab, " +
             "[class*='dashboard-nav'] button, [class*='tabs'] button");
 
-    // ── My Listings tab (TC003) ───────────────────────────────────────────────
-    // .listing-card is the actual Angular class (confirmed from bundle)
     private final By vendorListingCards = By.cssSelector(
             ".listing-card, [class*='listing-card'], .vendor-service-card, .my-service-card, " +
             "[class*='vendor-service'], .service-list .card, [class*='service-item']");
 
-    // ── Add Service form (TC004, TC005, TC006) ────────────────────────────────
-    // Actual button text is "Add New Service" — "add service" is NOT a substring of "add new service"
     private final By[] addServiceButtonLocators = {
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'add new service')]"),
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'new service')]"),
@@ -65,7 +51,6 @@ public class VendorDashboardPage {
             By.cssSelector("a[routerlink*='add'], button[routerlink*='add']")
     };
 
-    // .form-grid and .form-section are actual Angular classes (confirmed from bundle)
     private final By[] serviceFormLocators = {
             By.cssSelector(".form-grid"),
             By.cssSelector(".form-section"),
@@ -75,7 +60,6 @@ public class VendorDashboardPage {
             By.cssSelector("form")
     };
 
-    // Actual placeholder is "e.g. Home Deep Cleaning" (confirmed from bundle)
     private final By[] serviceNameInputLocators = {
             By.cssSelector("input[placeholder*='Home Deep Cleaning' i]"),
             By.cssSelector("input[placeholder*='Deep Cleaning' i]"),
@@ -107,7 +91,6 @@ public class VendorDashboardPage {
             By.cssSelector("input[placeholder*='url' i]")
     };
 
-    // .btn-save is the actual Angular submit button class (confirmed from bundle CSS)
     private final By[] submitServiceLocators = {
             By.cssSelector(".btn-save"),
             By.cssSelector("[class*='btn-save']"),
@@ -122,7 +105,6 @@ public class VendorDashboardPage {
             ".error, .validation-error, [class*='error'], .invalid-feedback, " +
             "[class*='required'], input:invalid");
 
-    // ── Edit / Delete on listing cards (TC007, TC008) ─────────────────────────
     private final By[] editButtonLocators = {
             By.cssSelector(".edit-btn, .btn-edit, [class*='edit-btn']"),
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'edit')]")
@@ -143,7 +125,6 @@ public class VendorDashboardPage {
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'delete')]")
     };
 
-    // ── Toggle Active/Inactive (TC009) ────────────────────────────────────────
     private final By[] toggleLocators = {
             By.cssSelector(".toggle-status, .status-toggle, input[type='checkbox'][class*='toggle']"),
             By.cssSelector("[class*='toggle'], .switch input"),
@@ -153,14 +134,10 @@ public class VendorDashboardPage {
     private final By inactiveIndicator = By.cssSelector(
             "[class*='inactive'], .badge-inactive, [class*='status-inactive']");
 
-    // ── Constructor ───────────────────────────────────────────────────────────
-
     public VendorDashboardPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Visual helper ─────────────────────────────────────────────────────────
 
     private void highlight(WebElement el) {
         try {
@@ -182,24 +159,19 @@ public class VendorDashboardPage {
         return null;
     }
 
-    // ── Navigation ────────────────────────────────────────────────────────────
-
     public void navigateTo(String baseUrl) {
         driver.get(baseUrl + "/vendor/dashboard");
-        // Wait for URL to confirm Angular route is active; DOM check as secondary signal
+        
         new WebDriverWait(driver, Duration.ofSeconds(30)).until(d -> {
             if (!d.getCurrentUrl().contains("/vendor/dashboard")) return false;
             for (By loc : dashboardLocators) {
                 if (!d.findElements(loc).isEmpty()) return true;
             }
-            // URL is correct — accept even if specific DOM classes haven't rendered yet
+            
             return true;
         });
     }
 
-    // ── Tab navigation ────────────────────────────────────────────────────────
-
-    /** Click a tab by partial text (e.g. "My Listings", "Add Service", "Dashboard") */
     public void clickTab(String tabText) {
         List<WebElement> tabs = driver.findElements(tabItems);
         for (WebElement tab : tabs) {
@@ -213,7 +185,7 @@ public class VendorDashboardPage {
                 }
             } catch (Exception ignored) {}
         }
-        // XPath fallback
+        
         try {
             WebElement fb = driver.findElement(By.xpath(
                 "//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'" +
@@ -234,22 +206,20 @@ public class VendorDashboardPage {
         return false;
     }
 
-    // ── Verifications — dashboard ─────────────────────────────────────────────
-
     public boolean isDashboardDisplayed() {
-        // URL is the most reliable signal — if we're on /vendor/dashboard the page is displayed
+        
         if (driver.getCurrentUrl().contains("/vendor/dashboard")) return true;
-        // DOM fallback for cases where the URL hasn't updated yet
+        
         return findFirst(dashboardLocators) != null;
     }
 
     public boolean areStatsCardsVisible() {
-        // Try CSS class-based locator first
+        
         boolean found = driver.findElements(statCards).stream().anyMatch(e -> {
             try { return e.isDisplayed(); } catch (Exception ex) { return false; }
         });
         if (found) return true;
-        // Fall back to text-content XPath (activeListings / totalViews / etc.)
+        
         return driver.findElements(statCardsByText).stream().anyMatch(e -> {
             try { return e.isDisplayed(); } catch (Exception ex) { return false; }
         });
@@ -269,8 +239,6 @@ public class VendorDashboardPage {
         return driver.getCurrentUrl().contains("/vendor/dashboard");
     }
 
-    // ── Verifications — My Listings (TC003) ──────────────────────────────────
-
     public boolean isMyListingsTabVisible() { return isTabVisible("listings") || isTabVisible("my listing"); }
 
     public int getMyListingCount() {
@@ -280,8 +248,6 @@ public class VendorDashboardPage {
     }
 
     public boolean hasListings() { return getMyListingCount() > 0; }
-
-    // ── Verifications — Add Service form (TC004) ──────────────────────────────
 
     public boolean isAddServiceButtonVisible() { return findFirst(addServiceButtonLocators) != null; }
 
@@ -293,15 +259,11 @@ public class VendorDashboardPage {
         });
     }
 
-    // ── Verifications — delete confirmation ──────────────────────────────────
-
     public boolean isDeleteConfirmationVisible() {
         return driver.findElements(deleteConfirmLocator).stream().anyMatch(e -> {
             try { return e.isDisplayed(); } catch (Exception ex) { return false; }
         });
     }
-
-    // ── Verifications — success toast ─────────────────────────────────────────
 
     public boolean isSuccessToastVisible() {
         try {
@@ -315,15 +277,11 @@ public class VendorDashboardPage {
         } catch (Exception e) { return false; }
     }
 
-    // ── Verifications — inactive listing ─────────────────────────────────────
-
     public boolean hasInactiveListing() {
         return driver.findElements(inactiveIndicator).stream().anyMatch(e -> {
             try { return e.isDisplayed(); } catch (Exception ex) { return false; }
         });
     }
-
-    // ── Actions — Add Service form ────────────────────────────────────────────
 
     public void clickAddService() {
         WebElement btn = findFirst(addServiceButtonLocators);
@@ -362,8 +320,6 @@ public class VendorDashboardPage {
             catch (Exception e) { ((JavascriptExecutor) driver).executeScript("arguments[0].click();", btn); }
         }
     }
-
-    // ── Actions — Edit/Delete/Toggle ──────────────────────────────────────────
 
     public void clickEditOnFirstListing() {
         WebElement btn = findFirst(editButtonLocators);

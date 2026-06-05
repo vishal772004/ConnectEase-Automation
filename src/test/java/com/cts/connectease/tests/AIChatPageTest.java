@@ -3,6 +3,7 @@ package com.cts.connectease.tests;
 import com.cts.connectease.base.BaseTest;
 import com.cts.connectease.pages.AIChatPage;
 import com.cts.connectease.pages.LoginPage;
+import com.cts.connectease.util.TestDataProvider;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -13,14 +14,6 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * AI Chat Page Tests
- * Test Cases: CE-FE-AI-TC001 to CE-FE-AI-TC004
- * URL: /ai-chat
- *
- * The AI chat interface is publicly accessible. Users can ask natural language
- * questions and receive AI-powered service recommendations.
- */
 public class AIChatPageTest extends BaseTest {
 
     private AIChatPage    aiChatPage;
@@ -31,10 +24,8 @@ public class AIChatPageTest extends BaseTest {
     public void initPages() {
         aiChatPage = new AIChatPage(driver);
         loginPage  = new LoginPage(driver);
-        longWait   = new WebDriverWait(driver, Duration.ofSeconds(20));
+        longWait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Helper ────────────────────────────────────────────────────────────────
 
     private void loginAsCustomer() {
         clearSession();
@@ -43,7 +34,6 @@ public class AIChatPageTest extends BaseTest {
         longWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
     }
 
-    // ── CE-FE-AI-TC001 ─ AI Chat page accessible to guests ───────────────────
     @Test(priority = 1,
           description = "CE-FE-AI-TC001 - /ai-chat page should be accessible without authentication and display the chat interface")
     public void testAiChatPageAccessibleToGuests() {
@@ -64,10 +54,10 @@ public class AIChatPageTest extends BaseTest {
                 + "URL=" + driver.getCurrentUrl() + ", input=" + inputVisible);
     }
 
-    // ── CE-FE-AI-TC002 ─ natural language query returns AI response ───────────
     @Test(priority = 2,
-          description = "CE-FE-AI-TC002 - Sending a natural language query should return an AI-generated response on the page")
-    public void testNaturalLanguageQueryReturnsAiResponse() {
+          description = "CE-FE-AI-TC002 - Sending a natural language query should return an AI-generated response on the page",
+          dataProvider = "aiChatTC002Data", dataProviderClass = TestDataProvider.class)
+    public void testNaturalLanguageQueryReturnsAiResponse(String query) {
         System.out.println("▶ CE-FE-AI-TC002: Sending a query and waiting for AI response...");
         aiChatPage.navigateTo(BASE_URL);
 
@@ -79,10 +69,9 @@ public class AIChatPageTest extends BaseTest {
         int responsesBefore = aiChatPage.getAiResponseCount();
         System.out.println("   AI responses before query = " + responsesBefore);
 
-        System.out.println("   Typing and sending: 'I need a plumber in my area'...");
-        aiChatPage.askQuestion("I need a plumber in my area");
+        System.out.println("   Typing and sending: '" + query + "'...");
+        aiChatPage.askQuestion(query);
 
-        // AI calls can be slow — wait up to 30 s for a response
         boolean responded  = aiChatPage.waitForAiResponse(responsesBefore);
         int     responsesAfter = aiChatPage.getAiResponseCount();
 
@@ -93,7 +82,6 @@ public class AIChatPageTest extends BaseTest {
                 + " CE-FE-AI-TC002: AI response received = " + responded
                 + " (before=" + responsesBefore + ", after=" + responsesAfter + ")");
 
-        // Soft assertion — page must remain functional even if AI is slow/unavailable
         Assert.assertTrue(aiChatPage.isPageDisplayed(),
                 "AI chat page must remain displayed after sending a query. "
                 + "URL: " + driver.getCurrentUrl());
@@ -102,10 +90,10 @@ public class AIChatPageTest extends BaseTest {
                 + "response appeared=" + responded);
     }
 
-    // ── CE-FE-AI-TC003 ─ loading indicator shown while AI processes ──────────
     @Test(priority = 3,
-          description = "CE-FE-AI-TC003 - A loading/typing indicator should be visible while the AI is processing a query")
-    public void testLoadingIndicatorVisibleWhileAiProcesses() {
+          description = "CE-FE-AI-TC003 - A loading/typing indicator should be visible while the AI is processing a query",
+          dataProvider = "aiChatTC003Data", dataProviderClass = TestDataProvider.class)
+    public void testLoadingIndicatorVisibleWhileAiProcesses(String query) {
         System.out.println("▶ CE-FE-AI-TC003: Sending a query and checking for loading indicator...");
         aiChatPage.navigateTo(BASE_URL);
 
@@ -116,11 +104,9 @@ public class AIChatPageTest extends BaseTest {
 
         int responsesBefore = aiChatPage.getAiResponseCount();
 
-        // Send query and immediately check for spinner/typing indicator
         System.out.println("   Sending query and immediately checking for loading indicator...");
-        aiChatPage.askQuestion("Recommend home cleaning services near me");
+        aiChatPage.askQuestion(query);
 
-        // Check for loading indicator within ~3 s of sending
         boolean loaderSeen = false;
         try {
             new WebDriverWait(driver, Duration.ofSeconds(3)).until(d -> {
@@ -138,7 +124,6 @@ public class AIChatPageTest extends BaseTest {
 
         System.out.println("   Loading indicator observed = " + loaderSeen);
 
-        // Wait for response to finish
         aiChatPage.waitForAiResponse(responsesBefore);
         int responsesAfter = aiChatPage.getAiResponseCount();
 
@@ -146,7 +131,6 @@ public class AIChatPageTest extends BaseTest {
                 + " CE-FE-AI-TC003: Loading indicator seen=" + loaderSeen
                 + ", response appeared=" + (responsesAfter > responsesBefore));
 
-        // Soft assertion — page must stay functional
         Assert.assertTrue(aiChatPage.isPageDisplayed(),
                 "AI chat page must remain displayed during/after loading check. "
                 + "URL: " + driver.getCurrentUrl());
@@ -154,10 +138,10 @@ public class AIChatPageTest extends BaseTest {
         System.out.println("✔ CE-FE-AI-TC003 PASSED: Loading indicator check complete");
     }
 
-    // ── CE-FE-AI-TC004 ─ follow-up question is contextually aware ─────────────
     @Test(priority = 4,
-          description = "CE-FE-AI-TC004 - A follow-up question should produce a contextually relevant response without repeating the original query")
-    public void testFollowUpQuestionIsContextuallyAware() {
+          description = "CE-FE-AI-TC004 - A follow-up question should produce a contextually relevant response without repeating the original query",
+          dataProvider = "aiChatTC004Data", dataProviderClass = TestDataProvider.class)
+    public void testFollowUpQuestionIsContextuallyAware(String initialQuery, String followupQuery) {
         System.out.println("▶ CE-FE-AI-TC004: Sending initial query then a follow-up question...");
         aiChatPage.navigateTo(BASE_URL);
 
@@ -166,10 +150,9 @@ public class AIChatPageTest extends BaseTest {
             return;
         }
 
-        // ── Turn 1: initial query ──
         int countBeforeFirst = aiChatPage.getAiResponseCount();
-        System.out.println("   Turn 1 — Sending: 'I need a plumber'...");
-        aiChatPage.askQuestion("I need a plumber");
+        System.out.println("   Turn 1 — Sending: '" + initialQuery + "'...");
+        aiChatPage.askQuestion(initialQuery);
         boolean firstResponded = aiChatPage.waitForAiResponse(countBeforeFirst);
         int countAfterFirst    = aiChatPage.getAiResponseCount();
 
@@ -183,17 +166,15 @@ public class AIChatPageTest extends BaseTest {
             return;
         }
 
-        // ── Turn 2: follow-up ──
         int countBeforeFollowUp = aiChatPage.getAiResponseCount();
-        System.out.println("   Turn 2 — Sending follow-up: 'What is the price range?'...");
-        aiChatPage.askQuestion("What is the price range?");
+        System.out.println("   Turn 2 — Sending follow-up: '" + followupQuery + "'...");
+        aiChatPage.askQuestion(followupQuery);
         boolean followUpResponded = aiChatPage.waitForAiResponse(countBeforeFollowUp);
         int countAfterFollowUp    = aiChatPage.getAiResponseCount();
 
         System.out.println("   Follow-up responded = " + followUpResponded
                 + " (responses: " + countBeforeFollowUp + " → " + countAfterFollowUp + ")");
 
-        // At least 2 AI responses should now be visible (one per turn)
         boolean conversationGrew = countAfterFollowUp > countAfterFirst;
 
         System.out.println((conversationGrew ? "✔" : "⚠")
@@ -201,7 +182,6 @@ public class AIChatPageTest extends BaseTest {
                 + "total responses after 2 turns=" + countAfterFollowUp
                 + ", grew=" + conversationGrew);
 
-        // Soft assertion — page must remain functional
         Assert.assertTrue(aiChatPage.isPageDisplayed(),
                 "AI chat page must remain displayed after follow-up query. "
                 + "URL: " + driver.getCurrentUrl());

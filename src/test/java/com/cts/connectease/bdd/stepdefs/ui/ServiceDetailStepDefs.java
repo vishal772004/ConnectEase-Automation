@@ -41,7 +41,7 @@ public class ServiceDetailStepDefs {
 
     @Then("the service description should be displayed")
     public void theServiceDescriptionShouldBeDisplayed() {
-        // FRD §2.4.1: tags / description block must be present (page loaded with content)
+        
         new WebDriverWait(ctx.driver, Duration.ofSeconds(45))
                 .until(d -> {
                     try { return ctx.serviceDetailPage.isPageDisplayed()
@@ -52,8 +52,7 @@ public class ServiceDetailStepDefs {
 
     @Then("the Chat with Vendor button should be visible")
     public void theChatWithVendorButtonShouldBeVisible() {
-        // FRD §2.3.1 and §2.4.3: "A prominent Chat with Vendor button is displayed
-        // below the rating panel and vendor summary."
+        
         new WebDriverWait(ctx.driver, Duration.ofSeconds(45))
                 .until(d -> {
                     try { return ctx.serviceDetailPage.isChatWithVendorButtonVisible(); }

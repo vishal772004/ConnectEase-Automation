@@ -8,6 +8,8 @@ import com.aventstack.extentreports.reporter.configuration.Theme;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
+import org.testng.ISuite;
+import org.testng.ISuiteListener;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
@@ -19,38 +21,25 @@ import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-/**
- * TestNG listener that generates an ExtentReports HTML report.
- *
- * Output: test-output/reports/ConnectEase_Report_<timestamp>.html
- *
- * Each test method gets:
- *   PASS  — green tick + description
- *   FAIL  — red cross + exception message + inline screenshot
- *   SKIP  — orange skip + reason
- */
-public class ExtentReportListener implements ITestListener {
+public class ExtentReportListener implements ITestListener, ISuiteListener {
 
     private static ExtentReports extent;
     private static final ThreadLocal<ExtentTest> testNode = new ThreadLocal<>();
 
-    // ── Lifecycle ─────────────────────────────────────────────────────────────
-
     @Override
-    public void onStart(ITestContext context) {
-        String timestamp  = new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss").format(new Date());
-        String reportDir  = "test-output/reports/";
-        String screenshotDir = "test-output/screenshots/";
-        String reportFile = reportDir + "ConnectEase_Report_" + timestamp + ".html";
+    public void onStart(ISuite suite) {
+        String dateStr       = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
+        String timeStr       = new SimpleDateFormat("HH-mm-ss").format(new Date());
+        String reportDir     = "test-output/reports/" + dateStr + "/";
+        String screenshotDir = "test-output/screenshots/" + dateStr + "/";
+        String reportFile    = reportDir + "ConnectEase_Report_" + dateStr + "_" + timeStr + ".html";
 
-        // Delete all files from the previous run before creating this run's report
-        int deletedReports      = cleanDirectory(reportDir);
-        int deletedScreenshots  = cleanDirectory(screenshotDir);
+        int deletedReports     = cleanDirectory(reportDir);
+        int deletedScreenshots = cleanDirectory(screenshotDir);
         System.out.println("[ExtentReportListener] Pre-run cleanup: removed "
                 + deletedReports + " report(s) and "
-                + deletedScreenshots + " screenshot(s) from previous runs.");
+                + deletedScreenshots + " screenshot(s) from today's folders.");
 
-        // Ensure directories exist for this run
         new File(reportDir).mkdirs();
         new File(screenshotDir).mkdirs();
 
@@ -74,17 +63,26 @@ public class ExtentReportListener implements ITestListener {
         extent.setSystemInfo("Tester",       "Automation Suite");
         extent.setSystemInfo("Java Version", System.getProperty("java.version"));
         extent.setSystemInfo("OS",           System.getProperty("os.name"));
-        extent.setSystemInfo("Suite",        context.getSuite().getName());
+        extent.setSystemInfo("Suite",        suite.getName());
+    }
+
+    @Override
+    public void onFinish(ISuite suite) {
+        if (extent != null) {
+            extent.flush();
+            System.out.println("[ExtentReportListener] Report flushed for suite: " + suite.getName());
+        }
+    }
+
+    @Override
+    public void onStart(ITestContext context) {
+        
     }
 
     @Override
     public void onFinish(ITestContext context) {
-        if (extent != null) {
-            extent.flush();
-        }
+        
     }
-
-    // ── Per-test hooks ────────────────────────────────────────────────────────
 
     @Override
     public void onTestStart(ITestResult result) {
@@ -108,18 +106,19 @@ public class ExtentReportListener implements ITestListener {
         test.log(Status.FAIL,
                 "<b>FAILED</b> — " + result.getThrowable().getMessage());
 
-        // Attach screenshot on failure
         try {
             WebDriver driver = getDriver(result);
             if (driver instanceof TakesScreenshot) {
                 byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
-                String screenshotDir  = "test-output/screenshots/";
+                String dateStr        = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
+                String screenshotDir  = "test-output/screenshots/" + dateStr + "/";
                 String screenshotName = result.getMethod().getMethodName()
-                        + "_" + new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss").format(new Date()) + ".png";
+                        + "_" + new SimpleDateFormat("HH-mm-ss").format(new Date()) + ".png";
                 String screenshotPath = screenshotDir + screenshotName;
+                new File(screenshotDir).mkdirs();
                 Files.write(Paths.get(screenshotPath), screenshot);
 
-                test.addScreenCaptureFromPath("../screenshots/" + screenshotName,
+                test.addScreenCaptureFromPath("../../screenshots/" + dateStr + "/" + screenshotName,
                         "Failure screenshot — " + result.getMethod().getMethodName());
             }
         } catch (IOException | IllegalStateException e) {
@@ -135,13 +134,6 @@ public class ExtentReportListener implements ITestListener {
         testNode.get().log(Status.SKIP, "<b>SKIPPED</b> — " + reason);
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
-
-    /**
-     * Resolves the WebDriver instance from the test class instance.
-     * Works because all test classes extend BaseTest which exposes a
-     * protected WebDriver field named "driver".
-     */
     private WebDriver getDriver(ITestResult result) {
         try {
             Object instance = result.getInstance();
@@ -153,12 +145,6 @@ public class ExtentReportListener implements ITestListener {
         }
     }
 
-    /**
-     * Deletes every file inside {@code dirPath}.
-     * The directory itself is kept so future mkdirs() calls are idempotent.
-     *
-     * @return number of files deleted
-     */
     private static int cleanDirectory(String dirPath) {
         File dir = new File(dirPath);
         if (!dir.exists()) return 0;
@@ -176,10 +162,6 @@ public class ExtentReportListener implements ITestListener {
         return count;
     }
 
-    /**
-     * Maps a fully-qualified test class name to a short module label
-     * used for the ExtentReports category tag.
-     */
     private String getModuleName(String className) {
         if (className.contains("Signup"))          return "Authentication — Signup";
         if (className.contains("Login"))           return "Authentication — Login";

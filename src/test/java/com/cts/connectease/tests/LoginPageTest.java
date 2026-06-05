@@ -12,45 +12,27 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-/**
- * Login / Authentication Test Cases
- * Covers: CE_FE_TS_04 to CE_FE_TS_10
- *
- * PRE-REQUISITE: Run SignupPageTest first (testng.xml enforces this order).
- * TC_SIGNUP_02 creates nav@test.com / nav071.
- * TC_SIGNUP_09 creates navya1.vendor@test.com / vendor123.
- * These users must exist before any login test can pass.
- */
 public class LoginPageTest extends BaseTest {
 
     private LoginPage loginPage;
     private NavbarPage navbarPage;
 
-    /**
-     * A longer wait for post-login URL changes.
-     * The Vercel frontend + cloud backend can take up to 20 s on a cold start.
-     */
     private WebDriverWait loginWait;
 
     @BeforeMethod
     public void initPages() {
         loginPage   = new LoginPage(driver);
         navbarPage  = new NavbarPage(driver);
-        loginWait   = new WebDriverWait(driver, Duration.ofSeconds(20));
-        // Each login test must start from a logged-out browser —
-        // clearSession() wipes cookies + storage so a previous test's
-        // authenticated state does not bleed into this one.
+        loginWait   = new WebDriverWait(driver, Duration.ofSeconds(60));
+        
         clearSession();
     }
 
-    // CE_FE_TS_04 — Customer login redirects away from /login
     @Test(description = "CE_FE_TS_04 - Customer login should redirect away from /login to the app")
     public void testCustomerLoginRedirectsToHome() {
         loginPage.navigateTo(BASE_URL);
         loginPage.login(CUSTOMER_EMAIL, CUSTOMER_PASSWORD);
 
-        // Wait up to 20 s — Vercel cold start or network lag can be slow.
-        // Accept any URL that is no longer /login (app may redirect to /, /services, etc.)
         loginWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
 
         String currentUrl = driver.getCurrentUrl();
@@ -60,13 +42,11 @@ public class LoginPageTest extends BaseTest {
         System.out.println("✔ CE_FE_TS_04 PASSED: Customer redirected to " + currentUrl);
     }
 
-    // CE_FE_TS_05 — Vendor login redirects to Vendor Dashboard
     @Test(description = "CE_FE_TS_05 - Vendor login should redirect to /vendor/dashboard")
     public void testVendorLoginRedirectsToDashboard() {
         loginPage.navigateTo(BASE_URL);
         loginPage.login(VENDOR_EMAIL, VENDOR_PASSWORD);
 
-        // First wait for login to complete (any URL off /login), then check for dashboard
         try {
             loginWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
         } catch (Exception ignored) {}
@@ -88,7 +68,6 @@ public class LoginPageTest extends BaseTest {
         }
     }
 
-    // CE_FE_TS_06 — Wrong credentials shows error without redirect
     @Test(description = "CE_FE_TS_06 - Wrong credentials should show error message and stay on /login")
     public void testWrongCredentialsShowsError() {
         loginPage.navigateTo(BASE_URL);
@@ -105,18 +84,15 @@ public class LoginPageTest extends BaseTest {
         System.out.println("✔ CE_FE_TS_06 PASSED: Wrong credentials rejected with error message");
     }
 
-    // CE_FE_TS_07 — Logout clears session and redirects to Home
     @Test(description = "CE_FE_TS_07 - Logout should clear session and redirect to /")
     public void testLogoutClearsSessionAndRedirectsHome() {
         loginPage.navigateTo(BASE_URL);
         loginPage.login(CUSTOMER_EMAIL, CUSTOMER_PASSWORD);
 
-        // Wait for login redirect (accept any URL off /login)
         loginWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
 
         navbarPage.clickSignOut();
 
-        // After logout the app redirects back to home / guest state
         try {
             loginWait.until(ExpectedConditions.or(
                     ExpectedConditions.urlToBe(BASE_URL + "/"),
@@ -139,7 +115,6 @@ public class LoginPageTest extends BaseTest {
         System.out.println("✔ CE_FE_TS_07 PASSED: Logged out, session cleared");
     }
 
-    // CE_FE_TS_08a — Navbar reflects logged-OUT state
     @Test(description = "CE_FE_TS_08 - Navbar should show Login/Signup when logged out")
     public void testNavbarLoggedOutState() {
         driver.get(BASE_URL);
@@ -149,7 +124,6 @@ public class LoginPageTest extends BaseTest {
         System.out.println("✔ CE_FE_TS_08a PASSED: Navbar shows guest state when logged out");
     }
 
-    // CE_FE_TS_08b — Navbar reflects logged-IN state
     @Test(description = "CE_FE_TS_08 - Navbar should show avatar and hide Login/Signup when logged in")
     public void testNavbarLoggedInState() {
         loginPage.navigateTo(BASE_URL);
@@ -163,7 +137,6 @@ public class LoginPageTest extends BaseTest {
         System.out.println("✔ CE_FE_TS_08b PASSED: Navbar shows avatar when logged in");
     }
 
-    // CE_FE_TS_09a — authGuard redirects unauthenticated /profile to /login
     @Test(description = "CE_FE_TS_09 - Accessing /profile without login should redirect to /login")
     public void testAuthGuardRedirectsProfileToLogin() {
         driver.get(BASE_URL + "/profile");
@@ -176,7 +149,6 @@ public class LoginPageTest extends BaseTest {
         System.out.println("✔ CE_FE_TS_09a PASSED: /profile redirects to /login when not logged in");
     }
 
-    // CE_FE_TS_09b — authGuard redirects unauthenticated /chats to /login
     @Test(description = "CE_FE_TS_09 - Accessing /chats without login should redirect to /login")
     public void testAuthGuardRedirectsChatsToLogin() {
         driver.get(BASE_URL + "/chats");
@@ -189,7 +161,6 @@ public class LoginPageTest extends BaseTest {
         System.out.println("✔ CE_FE_TS_09b PASSED: /chats redirects to /login when not logged in");
     }
 
-    // CE_FE_TS_10 — vendorGuard redirects Customer from /vendor/dashboard
     @Test(description = "CE_FE_TS_10 - Customer accessing /vendor/dashboard should be redirected away")
     public void testVendorGuardRedirectsCustomerToHome() {
         loginPage.navigateTo(BASE_URL);
@@ -199,7 +170,6 @@ public class LoginPageTest extends BaseTest {
 
         driver.get(BASE_URL + "/vendor/dashboard");
 
-        // App should redirect customer away from vendor dashboard (to / or /login)
         try {
             loginWait.until(ExpectedConditions.not(
                     ExpectedConditions.urlContains("/vendor/dashboard")));

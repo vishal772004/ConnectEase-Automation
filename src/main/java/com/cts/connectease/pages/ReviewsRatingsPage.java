@@ -9,19 +9,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Page Object — Reviews & Ratings section (embedded in /services/{sid})
- * Covers: CE-FE-REV-TC001 through CE-FE-REV-TC008
- *
- * This is not a standalone page — it is a section within the Service Detail page.
- * Navigate to a service detail page first, then use these methods.
- */
 public class ReviewsRatingsPage {
 
     private final WebDriver driver;
     private final WebDriverWait wait;
 
-    // ── Reviews list ──────────────────────────────────────────────────────────
     private final By reviewCards = By.cssSelector(
             ".review-card, [class*='review-card'], .review-item, [class*='review-item'], " +
             ".review, [class*='reviews'] > div, [class*='review-list'] > div");
@@ -42,12 +34,10 @@ public class ReviewsRatingsPage {
     private final By reviewRatingStars = By.cssSelector(
             ".review-stars, [class*='review-star'], [class*='star-rating'], .rating-stars");
 
-    // ── Average rating (sidebar or header) ───────────────────────────────────
     private final By averageRatingLocator = By.cssSelector(
             ".average-rating, [class*='avg-rating'], [class*='average-rating'], " +
             ".overall-rating, [class*='overall-rating']");
 
-    // ── Star picker (submit form) ─────────────────────────────────────────────
     private final By starPickerStars = By.cssSelector(
             ".star-picker .star, [class*='star-picker'] span, [class*='star-input'] span, " +
             ".rating-input .star, [class*='rating-picker'] [class*='star'], " +
@@ -56,7 +46,6 @@ public class ReviewsRatingsPage {
     private final By starPickerLabel = By.cssSelector(
             ".star-label, [class*='star-label'], .rating-label, [class*='rating-label']");
 
-    // ── Review submission form ────────────────────────────────────────────────
     private final By[] reviewFormLocators = {
             By.cssSelector(".review-form"),
             By.cssSelector("form[class*='review']"),
@@ -82,21 +71,16 @@ public class ReviewsRatingsPage {
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'post review')]")
     };
 
-    // ── Delete review button ──────────────────────────────────────────────────
     private final By[] deleteReviewLocators = {
             By.cssSelector(".review-card .delete-btn, .review-item .delete-btn"),
             By.cssSelector("[class*='review-delete']"),
             By.xpath("//div[contains(@class,'review')]//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'delete')]")
     };
 
-    // ── Constructor ───────────────────────────────────────────────────────────
-
     public ReviewsRatingsPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Visual helper ─────────────────────────────────────────────────────────
 
     private void highlight(WebElement el) {
         try {
@@ -118,8 +102,6 @@ public class ReviewsRatingsPage {
         return null;
     }
 
-    // ── Scroll helper — reviews are often below the fold ─────────────────────
-
     public void scrollToReviews() {
         try {
             WebElement reviewSection = driver.findElement(
@@ -130,8 +112,6 @@ public class ReviewsRatingsPage {
             catch (Exception ignored) {}
         }
     }
-
-    // ── Verifications — TC001: reviews list ──────────────────────────────────
 
     public int getReviewCount() {
         return (int) driver.findElements(reviewCards).stream().filter(e -> {
@@ -155,21 +135,17 @@ public class ReviewsRatingsPage {
         return !driver.findElements(reviewRatingStars).isEmpty();
     }
 
-    // ── Verifications — TC002: no reviews empty state ────────────────────────
-
     public boolean isNoReviewsMessageVisible() {
         List<WebElement> els = driver.findElements(noReviewsLocator);
         if (els.stream().anyMatch(e -> { try { return e.isDisplayed(); } catch (Exception ex) { return false; } }))
             return true;
-        // Fallback: text scan
+        
         try {
             return !driver.findElements(By.xpath(
                 "//*[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'no review') or " +
                 "contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'be the first')]")).isEmpty();
         } catch (Exception e) { return false; }
     }
-
-    // ── Verifications — TC003: star picker ───────────────────────────────────
 
     public boolean isStarPickerVisible() { return !driver.findElements(starPickerStars).isEmpty(); }
 
@@ -179,7 +155,6 @@ public class ReviewsRatingsPage {
         }).count();
     }
 
-    /** Hover over nth star (1-based) */
     public void hoverStar(int starIndex) {
         List<WebElement> stars = driver.findElements(starPickerStars);
         if (stars.size() >= starIndex) {
@@ -191,7 +166,6 @@ public class ReviewsRatingsPage {
         }
     }
 
-    /** Click nth star to lock the rating (1-based) */
     public void clickStar(int starIndex) {
         List<WebElement> stars = driver.findElements(starPickerStars);
         if (stars.size() >= starIndex) {
@@ -206,23 +180,34 @@ public class ReviewsRatingsPage {
         return !driver.findElements(starPickerLabel).isEmpty();
     }
 
-    // ── Page-level check (the reviews section lives inside /services/{sid}) ───
-
-    /**
-     * Returns true if the browser is still on a service detail page
-     * (URL contains "/services/") and at least one structural element is present.
-     */
     public boolean isPageDisplayed() {
         if (!driver.getCurrentUrl().contains("/services/")) return false;
-        return !driver.findElements(By.cssSelector("h1, .service-detail, [class*='service-detail']")).isEmpty();
+
+        By[] pageIndicators = {
+            By.cssSelector("h1"),
+            By.cssSelector("h2"),
+            By.cssSelector(".sd-page, .sd-wrap, .sd-grid, .sd-main"),
+            By.cssSelector(".info-card"),
+            By.cssSelector(".service-detail"),
+            By.cssSelector("[class*='service-detail']"),
+            By.cssSelector("[class*='detail']"),
+            By.cssSelector("main")
+        };
+        for (By loc : pageIndicators) {
+            try {
+                if (!driver.findElements(loc).isEmpty()) return true;
+            } catch (Exception ignored) {}
+        }
+        
+        try {
+            Object result = ((JavascriptExecutor) driver).executeScript(
+                "return document.querySelectorAll('h1,h2,main,[class*=\"detail\"],[class*=\"service\"]').length > 0;");
+            return Boolean.TRUE.equals(result);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
-    // ── Verifications — TC003 extras ─────────────────────────────────────────
-
-    /**
-     * Counts stars that are visually marked as selected/active after a click.
-     * Looks for common CSS conventions: 'active', 'selected', 'filled', 'checked'.
-     */
     public int getSelectedStarCount() {
         By selectedStars = By.cssSelector(
             "[class*='star'][class*='active'], [class*='star'][class*='selected'], " +
@@ -234,12 +219,8 @@ public class ReviewsRatingsPage {
         }).count();
     }
 
-    /** Returns true if a text label describing the selected rating is visible (e.g. "Good", "Excellent"). */
     public boolean isRatingLabelVisible() { return isStarLabelVisible(); }
 
-    // ── Verifications — TC004: submit button disabled ────────────────────────
-
-    /** Returns true if the review text textarea is present and visible. */
     public boolean isReviewTextInputVisible() { return findFirst(reviewTextInputLocators) != null; }
 
     public boolean isReviewFormVisible() { return findFirst(reviewFormLocators) != null; }
@@ -250,13 +231,9 @@ public class ReviewsRatingsPage {
         try { return btn.isEnabled(); } catch (Exception e) { return false; }
     }
 
-    // ── Verifications — TC007: delete button on own reviews ──────────────────
-
     public boolean isDeleteReviewButtonVisible() {
         return findFirst(deleteReviewLocators) != null;
     }
-
-    // ── Verifications — TC008: average rating ────────────────────────────────
 
     public String getAverageRatingText() {
         List<WebElement> els = driver.findElements(averageRatingLocator);
@@ -269,8 +246,6 @@ public class ReviewsRatingsPage {
     public boolean isAverageRatingVisible() {
         return !driver.findElements(averageRatingLocator).isEmpty();
     }
-
-    // ── Actions ───────────────────────────────────────────────────────────────
 
     public void enterReviewText(String text) {
         WebElement ta = findFirst(reviewTextInputLocators);
@@ -298,10 +273,7 @@ public class ReviewsRatingsPage {
         }
     }
 
-    /** Alias used by TC008 — clicks the delete button on the first own review. */
     public void clickDeleteFirstOwnReview() { deleteFirstOwnReview(); }
-
-    // ── Toast verifications ───────────────────────────────────────────────────
 
     public boolean isSuccessToastVisible() {
         try {

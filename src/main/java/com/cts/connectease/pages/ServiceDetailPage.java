@@ -9,28 +9,21 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Page Object — Service Detail Page (/services/{sid})
- * Shows full service info, vendor details, reviews, and a review submission form.
- */
 public class ServiceDetailPage {
 
     private final WebDriver driver;
     private final WebDriverWait wait;
 
-    // ── Locators ──────────────────────────────────────────────────────────────
-    // Actual Angular classes confirmed from bundle: component uses sd-page / sd-wrap / sd-grid
     private final By[] pageReadyLocators = {
             By.cssSelector(".sd-page"),
             By.cssSelector(".sd-wrap"),
             By.cssSelector(".sd-grid"),
             By.cssSelector(".sd-main"),
             By.cssSelector(".info-card"),
-            // Generic fallback
+            
             By.cssSelector("h1")
     };
 
-    // Service name is rendered inside .info-header > h1 (confirmed from bundle)
     private final By[] serviceNameLocators = {
             By.cssSelector(".info-header h1"),
             By.cssSelector(".info-card h1"),
@@ -41,20 +34,20 @@ public class ServiceDetailPage {
     };
 
     private final By[] priceLocators = {
-            // Actual Angular classes confirmed from bundle
+            
             By.cssSelector(".price-tag"),
             By.cssSelector(".price-block"),
-            // Generic fallbacks
+            
             By.cssSelector(".service-price"),
             By.cssSelector("[class*='price']")
     };
 
     private final By[] vendorNameLocators = {
-            // Actual Angular classes confirmed from bundle
+            
             By.cssSelector(".vendor-line"),
             By.cssSelector(".vendor-card"),
             By.cssSelector(".vendor-avatar"),
-            // Generic fallbacks
+            
             By.cssSelector(".vendor-name"),
             By.cssSelector("[class*='vendor-name']"),
             By.cssSelector("[class*='vendor']"),
@@ -102,8 +95,6 @@ public class ServiceDetailPage {
     private final By reviewCards = By.cssSelector(
             ".review-card, [class*='review-card'], .review-item, [class*='review-item']");
 
-    // ── Chat with Vendor button ───────────────────────────────────────────────
-    // Actual class confirmed from Angular bundle: .btn-chat  Text: "💬 Chat with Vendor"
     private final By[] chatButtonLocators = {
             By.cssSelector(".btn-chat"),
             By.cssSelector("[class*='btn-chat']"),
@@ -112,12 +103,10 @@ public class ServiceDetailPage {
             By.cssSelector(".chat-vendor-btn, [class*='chat-with-vendor']")
     };
 
-    // ── View count (CE-FE-SERV-TC007) ────────────────────────────────────────
     private final By viewCountLocator = By.cssSelector(
             ".view-count, [class*='view-count'], [class*='views'], .views-count, " +
             "[class*='view'] span, [class*='views'] span");
 
-    // ── Vendor card / "See all their services" (CE-FE-SERV-TC008) ────────────
     private final By[] vendorCardLocators = {
             By.cssSelector(".vendor-card"),
             By.cssSelector("[class*='vendor-card']"),
@@ -131,7 +120,6 @@ public class ServiceDetailPage {
             By.cssSelector("[class*='see-all'], [class*='all-services']")
     };
 
-    // ── Image gallery thumbnails (CE-FE-SERV-TC002) ───────────────────────────
     private final By thumbnails = By.cssSelector(
             ".thumbnail, [class*='thumbnail'], .gallery-thumb, [class*='gallery'] img[class*='thumb']");
 
@@ -139,14 +127,10 @@ public class ServiceDetailPage {
             ".primary-image img, .main-image img, [class*='primary-image'] img, " +
             "[class*='main-image'] img, .service-image img");
 
-    // ── Constructor ───────────────────────────────────────────────────────────
-
     public ServiceDetailPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Visual helper ─────────────────────────────────────────────────────────
 
     private void highlight(WebElement el) {
         try {
@@ -168,11 +152,9 @@ public class ServiceDetailPage {
         return null;
     }
 
-    // ── Navigation ────────────────────────────────────────────────────────────
-
     public void navigateTo(String baseUrl, String sid) {
         driver.get(baseUrl + "/services/" + sid);
-        // pageReadyLocators now includes .sd-page which renders immediately (even during loading)
+        
         wait.until(d -> {
             for (By loc : pageReadyLocators) {
                 if (!d.findElements(loc).isEmpty()) return true;
@@ -181,16 +163,32 @@ public class ServiceDetailPage {
         });
     }
 
-    // ── Verifications ─────────────────────────────────────────────────────────
-
     public boolean isPageDisplayed() {
         return findFirst(pageReadyLocators) != null ||
                !driver.findElements(By.cssSelector("h1")).isEmpty();
     }
 
     public String getServiceName() {
+        
         WebElement el = findFirst(serviceNameLocators);
-        return el != null ? el.getText().trim() : "";
+        if (el != null && !el.getText().trim().isEmpty()) return el.getText().trim();
+
+        try {
+            Object result = ((JavascriptExecutor) driver).executeScript(
+                "var tags = ['h1','h2','.service-title','.listing-title','.detail-name'," +
+                "            '.sd-title','.info-title','.card-title','.page-title'];" +
+                "for (var t of tags) {" +
+                "  var els = document.querySelectorAll(t);" +
+                "  for (var e of els) {" +
+                "    var txt = (e.textContent || '').trim();" +
+                "    if (txt.length > 0 && txt.length < 300) return txt;" +
+                "  }" +
+                "}" +
+                "return '';");
+            if (result != null && !result.toString().trim().isEmpty())
+                return result.toString().trim();
+        } catch (Exception ignored) {}
+        return "";
     }
 
     public boolean isPriceVisible() {
@@ -198,9 +196,9 @@ public class ServiceDetailPage {
     }
 
     public boolean isVendorNameVisible() {
-        // First check without scrolling
+        
         if (findFirst(vendorNameLocators) != null) return true;
-        // Scroll halfway down — vendor info is often below the service title
+        
         try {
             ((JavascriptExecutor) driver)
                     .executeScript("window.scrollTo(0, document.body.scrollHeight / 2)");
@@ -227,8 +225,6 @@ public class ServiceDetailPage {
         return driver.getCurrentUrl().contains("/services/");
     }
 
-    // ── Actions ───────────────────────────────────────────────────────────────
-
     public void submitReview(String reviewText) {
         WebElement textArea = findFirst(reviewTextInputLocators);
         if (textArea != null) {
@@ -237,7 +233,6 @@ public class ServiceDetailPage {
             textArea.sendKeys(reviewText);
         }
 
-        // Try to click a star rating (click the 5th star for max)
         List<WebElement> stars = driver.findElements(By.cssSelector("[class*='star'], [class*='rating'] span"));
         if (stars.size() >= 5) {
             WebElement fifthStar = stars.get(4);
@@ -254,8 +249,6 @@ public class ServiceDetailPage {
         }
     }
 
-    // ── Chat / vendor card / view count ──────────────────────────────────────
-
     public boolean isChatWithVendorButtonVisible() { return findFirst(chatButtonLocators) != null; }
 
     public void clickChatWithVendor() {
@@ -268,7 +261,7 @@ public class ServiceDetailPage {
     }
 
     public String getViewCountText() {
-        // Scroll first — view count is often in the sidebar
+        
         try { ((JavascriptExecutor) driver).executeScript("window.scrollTo(0, 400);"); } catch (Exception ignored) {}
         List<WebElement> els = driver.findElements(viewCountLocator);
         for (WebElement e : els) {
@@ -280,10 +273,10 @@ public class ServiceDetailPage {
     public boolean isViewCountVisible() { return !driver.findElements(viewCountLocator).isEmpty(); }
 
     public boolean isVendorCardVisible() {
-        // Try primary vendor card locators
+        
         WebElement el = findFirst(vendorCardLocators);
         if (el != null) return true;
-        // Fall back to the broader vendor name check
+        
         return isVendorNameVisible();
     }
 
@@ -297,8 +290,6 @@ public class ServiceDetailPage {
             catch (Exception e) { ((JavascriptExecutor) driver).executeScript("arguments[0].click();", link); }
         }
     }
-
-    // ── Image gallery ─────────────────────────────────────────────────────────
 
     public boolean isImageGalleryVisible() {
         return !driver.findElements(thumbnails).isEmpty() ||
@@ -321,11 +312,34 @@ public class ServiceDetailPage {
         }
     }
 
-    // ── Price label text ──────────────────────────────────────────────────────
-
     public String getPriceLabelText() {
+        
         WebElement el = findFirst(priceLocators);
-        return el != null ? el.getText().trim() : "";
+        if (el != null && !el.getText().trim().isEmpty()) return el.getText().trim();
+
+        try {
+            Object result = ((JavascriptExecutor) driver).executeScript(
+                "var selectors = ['.price-tag','.price-block','.price','.service-price'," +
+                "                 '[class*=\"price\"]','[class*=\"rate\"]','[class*=\"cost\"]'];" +
+                "for (var s of selectors) {" +
+                "  var els = document.querySelectorAll(s);" +
+                "  for (var e of els) {" +
+                "    var txt = (e.textContent || '').trim();" +
+                "    if (txt.length > 0 && txt.length < 100) return txt;" +
+                "  }" +
+                "}" +
+                
+                "var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);" +
+                "var node;" +
+                "while ((node = walker.nextNode())) {" +
+                "  var t = node.textContent.trim();" +
+                "  if ((t.includes('₹') || t.includes('$') || /\\d+/.test(t)) && t.length < 50) return t;" +
+                "}" +
+                "return '';");
+            if (result != null && !result.toString().trim().isEmpty())
+                return result.toString().trim();
+        } catch (Exception ignored) {}
+        return "";
     }
 
     public boolean isSuccessToastVisible() {

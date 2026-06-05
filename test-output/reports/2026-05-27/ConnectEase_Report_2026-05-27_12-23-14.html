@@ -1,0 +1,3166 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>ConnectEase Frontend Automation Report</title>
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/css/spark-style.css" rel="stylesheet" />
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@7cc78ce/spark/js/jsontree.js"></script>
+<style type="text/css">.badge-primary { background-color: #7b68ee !important; }.test-status.pass { background-color: #00c853 !important; }body { font-family: 'Segoe UI', Arial, sans-serif; }</style></head><body class="spa -report dark">
+  <div class="app">
+    <div class="layout">
+<div class="header navbar">
+<div class="vheader">
+<div class="nav-logo">
+<a href="#">
+<div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png')"></div>
+</a>
+</div>
+<ul class="nav-left">
+<li class="search-box">
+<a class="search-toggle" href="#">
+<i class="search-icon fa fa-search"></i>
+<i class="search-icon-close fa fa-close"></i>
+</a>
+</li>
+<li class="search-input"><input id="search-tests" class="form-control" type="text" placeholder="Search..."></li>
+</ul>
+<ul class="nav-right">
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">ConnectEase UI Test Suite</span></a>
+</li>
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">27 May 2026 12:23:14</span></a>
+</li>
+</ul>
+</div>
+</div><div class="side-nav">
+<div class="side-nav-inner">
+<ul class="side-nav-menu">
+<li class="nav-item dropdown" onclick="toggleView('test-view')">
+<a id="nav-test" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-list"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('category-view')">
+<a id="nav-category" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-tag"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+<a id="nav-dashboard" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bar-chart"></i></span>
+</a>
+</li>
+</ul>
+</div>
+</div>      <div class="vcontainer">
+        <div class="main-content">
+<div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+<ul class="tools pull-left">
+<li><a href="#"><span class="font-size-14">Tests</span></a></li>
+</ul>
+<ul class="tools text-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" status="pass" href="#"><span>Pass</span><span class="status success"></span></a>
+<a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
+<a class="dropdown-item" status="skip" href="#"><span>Skip</span><span class="status warning"></span></a>
+<div class="dropdown-divider"></div>
+<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+</ul>
+</li>
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-tag"></i></a>
+<ul id="tag-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" href="#">Other</a><a class="dropdown-item" href="#">UserProfile</a><a class="dropdown-item" href="#">CommunityForum</a><a class="dropdown-item" href="#">Real-TimeChat</a><a class="dropdown-item" href="#">ServiceDetail</a><a class="dropdown-item" href="#">VendorDashboard</a><a class="dropdown-item" href="#">ServiceListings</a><a class="dropdown-item" href="#">AIChatAssistant</a>
+</ul>
+</li>
+</ul>
+</div>    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item"  status="pass" test-id="1"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">signupValidCustomer</p>
+            <p class="text-sm">
+              <span>12:23:20 PM</span> / <span>00:00:07:232</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">signupValidCustomer</h5>
+<span class='badge badge-success'>05.27.2026 12:23:20 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:27 PM</span>
+<span class='badge badge-default'>00:00:07:232</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-AUTH-TC001: POST /api/auth/signup — valid Customer registration returns 201</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:27 PM</td>
+        <td>
+          <b>PASSED</b> — signupValidCustomer
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="2"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">signupValidVendor</p>
+            <p class="text-sm">
+              <span>12:23:27 PM</span> / <span>00:00:00:485</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">signupValidVendor</h5>
+<span class='badge badge-success'>05.27.2026 12:23:27 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:27 PM</span>
+<span class='badge badge-default'>00:00:00:485</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=2</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-AUTH-TC002: POST /api/auth/signup — valid Vendor registration returns 201</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:27 PM</td>
+        <td>
+          <b>PASSED</b> — signupValidVendor
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="3"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">signupDuplicateEmail</p>
+            <p class="text-sm">
+              <span>12:23:27 PM</span> / <span>00:00:00:538</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">signupDuplicateEmail</h5>
+<span class='badge badge-success'>05.27.2026 12:23:27 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:28 PM</span>
+<span class='badge badge-default'>00:00:00:538</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=3</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-AUTH-TC003: POST /api/auth/signup — duplicate email returns 400</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:28 PM</td>
+        <td>
+          <b>PASSED</b> — signupDuplicateEmail
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="4"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">signupMissingRequiredField</p>
+            <p class="text-sm">
+              <span>12:23:28 PM</span> / <span>00:00:00:905</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">signupMissingRequiredField</h5>
+<span class='badge badge-success'>05.27.2026 12:23:28 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:29 PM</span>
+<span class='badge badge-default'>00:00:00:905</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=4</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-AUTH-TC004: POST /api/auth/signup — missing required field returns 400 [DEFECT CE-DEF-001]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:29 PM</td>
+        <td>
+          <b>PASSED</b> — signupMissingRequiredField
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="5"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">loginCustomer</p>
+            <p class="text-sm">
+              <span>12:23:29 PM</span> / <span>00:00:03:720</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">loginCustomer</h5>
+<span class='badge badge-success'>05.27.2026 12:23:29 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:33 PM</span>
+<span class='badge badge-default'>00:00:03:720</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=5</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-AUTH-TC005: POST /api/auth/signin — valid Customer login returns 200 with jwt cookie</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:33 PM</td>
+        <td>
+          <b>PASSED</b> — loginCustomer
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="6"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">loginVendor</p>
+            <p class="text-sm">
+              <span>12:23:33 PM</span> / <span>00:00:00:912</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">loginVendor</h5>
+<span class='badge badge-success'>05.27.2026 12:23:33 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:34 PM</span>
+<span class='badge badge-default'>00:00:00:912</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=6</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-AUTH-TC006: POST /api/auth/signin — valid Vendor login returns 200 with jwt cookie</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:34 PM</td>
+        <td>
+          <b>PASSED</b> — loginVendor
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="7"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">loginWrongCredentials</p>
+            <p class="text-sm">
+              <span>12:23:34 PM</span> / <span>00:00:00:809</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">loginWrongCredentials</h5>
+<span class='badge badge-success'>05.27.2026 12:23:34 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:34 PM</span>
+<span class='badge badge-default'>00:00:00:809</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=7</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-AUTH-TC007: POST /api/auth/signin — wrong credentials returns 401</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:34 PM</td>
+        <td>
+          <b>PASSED</b> — loginWrongCredentials
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="8"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">logout</p>
+            <p class="text-sm">
+              <span>12:23:34 PM</span> / <span>00:00:01:205</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">logout</h5>
+<span class='badge badge-success'>05.27.2026 12:23:34 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:36 PM</span>
+<span class='badge badge-default'>00:00:01:205</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=8</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-AUTH-TC008: POST /api/auth/logout — returns 200 and clears jwt cookie</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:36 PM</td>
+        <td>
+          <b>PASSED</b> — logout
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="9"
+          author=""
+          tag="UserProfile"
+          device="">
+          <div class="test-detail">
+            <p class="name">getOwnProfile</p>
+            <p class="text-sm">
+              <span>12:23:36 PM</span> / <span>00:00:00:871</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getOwnProfile</h5>
+<span class='badge badge-success'>05.27.2026 12:23:36 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:36 PM</span>
+<span class='badge badge-default'>00:00:00:871</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=9</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">UserProfile</span></div>
+<div class="m-t-10 m-l-5">CE-PROF-TC001: GET /api/users/{uid} — fetch own profile returns 200 with all fields</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:36 PM</td>
+        <td>
+          <b>PASSED</b> — getOwnProfile
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="10"
+          author=""
+          tag="UserProfile"
+          device="">
+          <div class="test-detail">
+            <p class="name">getProfileInvalidUid</p>
+            <p class="text-sm">
+              <span>12:23:36 PM</span> / <span>00:00:00:527</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getProfileInvalidUid</h5>
+<span class='badge badge-success'>05.27.2026 12:23:36 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:37 PM</span>
+<span class='badge badge-default'>00:00:00:527</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=10</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">UserProfile</span></div>
+<div class="m-t-10 m-l-5">CE-PROF-TC002: GET /api/users/{uid} — non-existent UID returns 404 [DEFECT CE-DEF-002]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:37 PM</td>
+        <td>
+          <b>PASSED</b> — getProfileInvalidUid
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="11"
+          author=""
+          tag="UserProfile"
+          device="">
+          <div class="test-detail">
+            <p class="name">updateProfile</p>
+            <p class="text-sm">
+              <span>12:23:37 PM</span> / <span>00:00:00:598</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">updateProfile</h5>
+<span class='badge badge-success'>05.27.2026 12:23:37 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:38 PM</span>
+<span class='badge badge-default'>00:00:00:598</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=11</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">UserProfile</span></div>
+<div class="m-t-10 m-l-5">CE-PROF-TC003: PUT /api/users/{uid} — update fullName and phoneNo returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:38 PM</td>
+        <td>
+          <b>PASSED</b> — updateProfile
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="12"
+          author=""
+          tag="UserProfile"
+          device="">
+          <div class="test-detail">
+            <p class="name">updateOtherUserProfile</p>
+            <p class="text-sm">
+              <span>12:23:38 PM</span> / <span>00:00:00:450</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">updateOtherUserProfile</h5>
+<span class='badge badge-success'>05.27.2026 12:23:38 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:38 PM</span>
+<span class='badge badge-default'>00:00:00:450</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=12</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">UserProfile</span></div>
+<div class="m-t-10 m-l-5">CE-PROF-TC004: PUT /api/users/{uid} — updating another user's profile returns 403</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:38 PM</td>
+        <td>
+          <b>PASSED</b> — updateOtherUserProfile
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="13"
+          author=""
+          tag="UserProfile"
+          device="">
+          <div class="test-detail">
+            <p class="name">changePasswordCorrect</p>
+            <p class="text-sm">
+              <span>12:23:38 PM</span> / <span>00:00:04:523</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">changePasswordCorrect</h5>
+<span class='badge badge-success'>05.27.2026 12:23:38 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:43 PM</span>
+<span class='badge badge-default'>00:00:04:523</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=13</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">UserProfile</span></div>
+<div class="m-t-10 m-l-5">CE-PROF-TC005: PUT /api/users/{uid}/password — correct current password returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:43 PM</td>
+        <td>
+          <b>PASSED</b> — changePasswordCorrect
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="14"
+          author=""
+          tag="UserProfile"
+          device="">
+          <div class="test-detail">
+            <p class="name">changePasswordWrong</p>
+            <p class="text-sm">
+              <span>12:23:43 PM</span> / <span>00:00:00:852</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">changePasswordWrong</h5>
+<span class='badge badge-success'>05.27.2026 12:23:43 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:43 PM</span>
+<span class='badge badge-default'>00:00:00:852</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=14</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">UserProfile</span></div>
+<div class="m-t-10 m-l-5">CE-PROF-TC006: PUT /api/users/{uid}/password — wrong current password returns 400 [DEFECT CE-DEF-003]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:43 PM</td>
+        <td>
+          <b>PASSED</b> — changePasswordWrong
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="15"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">getAllCategories</p>
+            <p class="text-sm">
+              <span>12:23:43 PM</span> / <span>00:00:00:797</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getAllCategories</h5>
+<span class='badge badge-success'>05.27.2026 12:23:43 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:44 PM</span>
+<span class='badge badge-default'>00:00:00:797</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=15</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-CAT-TC001: GET /api/categories — returns 200 with array of cid+name objects</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:44 PM</td>
+        <td>
+          <b>PASSED</b> — getAllCategories
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="16"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">getActiveCities</p>
+            <p class="text-sm">
+              <span>12:23:44 PM</span> / <span>00:00:00:375</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getActiveCities</h5>
+<span class='badge badge-success'>05.27.2026 12:23:44 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:45 PM</span>
+<span class='badge badge-default'>00:00:00:375</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=16</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-CAT-TC002: GET /api/locations/cities — returns 200 with active city names</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:45 PM</td>
+        <td>
+          <b>PASSED</b> — getActiveCities
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="17"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">getAreasForCity</p>
+            <p class="text-sm">
+              <span>12:23:45 PM</span> / <span>00:00:00:371</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getAreasForCity</h5>
+<span class='badge badge-success'>05.27.2026 12:23:45 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:45 PM</span>
+<span class='badge badge-default'>00:00:00:371</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=17</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-CAT-TC003: GET /api/locations/cities/{city}/areas — returns 200 with area names</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:45 PM</td>
+        <td>
+          <b>PASSED</b> — getAreasForCity
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="18"
+          author=""
+          tag="ServiceListings"
+          device="">
+          <div class="test-detail">
+            <p class="name">filterDefault</p>
+            <p class="text-sm">
+              <span>12:23:45 PM</span> / <span>00:00:01:611</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">filterDefault</h5>
+<span class='badge badge-success'>05.27.2026 12:23:45 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:47 PM</span>
+<span class='badge badge-default'>00:00:01:611</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=18</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceListings</span></div>
+<div class="m-t-10 m-l-5">CE-LIST-TC001: GET /api/v1/listings/filter — default params returns 200 paginated list</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:47 PM</td>
+        <td>
+          <b>PASSED</b> — filterDefault
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="19"
+          author=""
+          tag="ServiceListings"
+          device="">
+          <div class="test-detail">
+            <p class="name">filterByCity</p>
+            <p class="text-sm">
+              <span>12:23:47 PM</span> / <span>00:00:01:161</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">filterByCity</h5>
+<span class='badge badge-success'>05.27.2026 12:23:47 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:48 PM</span>
+<span class='badge badge-default'>00:00:01:161</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=19</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceListings</span></div>
+<div class="m-t-10 m-l-5">CE-LIST-TC002: GET /api/v1/listings/filter — city=Chennai returns only Chennai services</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:48 PM</td>
+        <td>
+          <b>PASSED</b> — filterByCity
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="20"
+          author=""
+          tag="ServiceListings"
+          device="">
+          <div class="test-detail">
+            <p class="name">filterSortPriceAsc</p>
+            <p class="text-sm">
+              <span>12:23:48 PM</span> / <span>00:00:01:209</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">filterSortPriceAsc</h5>
+<span class='badge badge-success'>05.27.2026 12:23:48 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:49 PM</span>
+<span class='badge badge-default'>00:00:01:209</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=20</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceListings</span></div>
+<div class="m-t-10 m-l-5">CE-LIST-TC003: GET /api/v1/listings/filter — sortType=price_asc returns ascending prices</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:49 PM</td>
+        <td>
+          <b>PASSED</b> — filterSortPriceAsc
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="21"
+          author=""
+          tag="ServiceListings"
+          device="">
+          <div class="test-detail">
+            <p class="name">filterCombined</p>
+            <p class="text-sm">
+              <span>12:23:49 PM</span> / <span>00:00:01:151</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">filterCombined</h5>
+<span class='badge badge-success'>05.27.2026 12:23:49 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:50 PM</span>
+<span class='badge badge-default'>00:00:01:151</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=21</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceListings</span></div>
+<div class="m-t-10 m-l-5">CE-LIST-TC004: GET /api/v1/listings/filter — combined filters return correctly filtered results</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:50 PM</td>
+        <td>
+          <b>PASSED</b> — filterCombined
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="22"
+          author=""
+          tag="ServiceListings"
+          device="">
+          <div class="test-detail">
+            <p class="name">getAllServicesPaginated</p>
+            <p class="text-sm">
+              <span>12:23:50 PM</span> / <span>00:00:01:133</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getAllServicesPaginated</h5>
+<span class='badge badge-success'>05.27.2026 12:23:50 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:51 PM</span>
+<span class='badge badge-default'>00:00:01:133</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=22</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceListings</span></div>
+<div class="m-t-10 m-l-5">CE-LIST-TC005: GET /api/services — paginated all services returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:51 PM</td>
+        <td>
+          <b>PASSED</b> — getAllServicesPaginated
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="23"
+          author=""
+          tag="ServiceListings"
+          device="">
+          <div class="test-detail">
+            <p class="name">getVendorPublicListings</p>
+            <p class="text-sm">
+              <span>12:23:51 PM</span> / <span>00:00:00:693</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getVendorPublicListings</h5>
+<span class='badge badge-success'>05.27.2026 12:23:51 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:52 PM</span>
+<span class='badge badge-default'>00:00:00:693</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=23</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceListings</span></div>
+<div class="m-t-10 m-l-5">CE-LIST-TC006: GET /api/services/vendor/{vendorId} — vendor's public listings</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:52 PM</td>
+        <td>
+          <b>PASSED</b> — getVendorPublicListings
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="24"
+          author=""
+          tag="VendorDashboard"
+          device="">
+          <div class="test-detail">
+            <p class="name">getVendorDashboard</p>
+            <p class="text-sm">
+              <span>12:23:52 PM</span> / <span>00:00:00:786</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getVendorDashboard</h5>
+<span class='badge badge-success'>05.27.2026 12:23:52 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:53 PM</span>
+<span class='badge badge-default'>00:00:00:786</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=24</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">VendorDashboard</span></div>
+<div class="m-t-10 m-l-5">CE-VEND-TC001: GET /api/vendor/dashboard — Vendor jwt returns 200 with dashboard stats</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:53 PM</td>
+        <td>
+          <b>PASSED</b> — getVendorDashboard
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="25"
+          author=""
+          tag="VendorDashboard"
+          device="">
+          <div class="test-detail">
+            <p class="name">getVendorDashboardAsCustomer</p>
+            <p class="text-sm">
+              <span>12:23:53 PM</span> / <span>00:00:00:334</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getVendorDashboardAsCustomer</h5>
+<span class='badge badge-success'>05.27.2026 12:23:53 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:53 PM</span>
+<span class='badge badge-default'>00:00:00:334</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=25</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">VendorDashboard</span></div>
+<div class="m-t-10 m-l-5">CE-VEND-TC002: GET /api/vendor/dashboard — Customer jwt returns 403</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:53 PM</td>
+        <td>
+          <b>PASSED</b> — getVendorDashboardAsCustomer
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="26"
+          author=""
+          tag="VendorDashboard"
+          device="">
+          <div class="test-detail">
+            <p class="name">getVendorOwnServices</p>
+            <p class="text-sm">
+              <span>12:23:53 PM</span> / <span>00:00:00:714</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getVendorOwnServices</h5>
+<span class='badge badge-success'>05.27.2026 12:23:53 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:54 PM</span>
+<span class='badge badge-default'>00:00:00:714</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=26</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">VendorDashboard</span></div>
+<div class="m-t-10 m-l-5">CE-VEND-TC003: GET /api/vendor/services — Vendor's own listings returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:54 PM</td>
+        <td>
+          <b>PASSED</b> — getVendorOwnServices
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="27"
+          author=""
+          tag="VendorDashboard"
+          device="">
+          <div class="test-detail">
+            <p class="name">addService</p>
+            <p class="text-sm">
+              <span>12:23:54 PM</span> / <span>00:00:01:231</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">addService</h5>
+<span class='badge badge-success'>05.27.2026 12:23:54 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:55 PM</span>
+<span class='badge badge-default'>00:00:01:231</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=27</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">VendorDashboard</span></div>
+<div class="m-t-10 m-l-5">CE-VEND-TC004: POST /api/vendor/service/add — create full service listing returns 200 [DEFECT CE-DEF-009 if 403]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:55 PM</td>
+        <td>
+          <b>PASSED</b> — addService
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="28"
+          author=""
+          tag="VendorDashboard"
+          device="">
+          <div class="test-detail">
+            <p class="name">addServiceMissingFields</p>
+            <p class="text-sm">
+              <span>12:23:55 PM</span> / <span>00:00:00:433</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">addServiceMissingFields</h5>
+<span class='badge badge-success'>05.27.2026 12:23:55 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:56 PM</span>
+<span class='badge badge-default'>00:00:00:433</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=28</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">VendorDashboard</span></div>
+<div class="m-t-10 m-l-5">CE-VEND-TC005: POST /api/vendor/service/add — missing name/price returns 400 [DEFECT CE-DEF-006]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:56 PM</td>
+        <td>
+          <b>PASSED</b> — addServiceMissingFields
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="fail" test-id="29"
+          author=""
+          tag="VendorDashboard"
+          device="">
+          <div class="test-detail">
+            <p class="name">updateService</p>
+            <p class="text-sm">
+              <span>12:23:56 PM</span> / <span>00:00:00:375</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">updateService</h5>
+<span class='badge badge-success'>05.27.2026 12:23:56 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:56 PM</span>
+<span class='badge badge-default'>00:00:00:375</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=29</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">VendorDashboard</span></div>
+<div class="m-t-10 m-l-5">CE-VEND-TC006: PUT /api/vendor/service/{sid} — update price and description returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>12:23:56 PM</td>
+        <td>
+          <b>FAILED</b> — Expected 200 OK for service update expected [200] but found [403]
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="30"
+          author=""
+          tag="VendorDashboard"
+          device="">
+          <div class="test-detail">
+            <p class="name">updateServiceNonOwner</p>
+            <p class="text-sm">
+              <span>12:23:56 PM</span> / <span>00:00:00:325</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">updateServiceNonOwner</h5>
+<span class='badge badge-success'>05.27.2026 12:23:56 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:56 PM</span>
+<span class='badge badge-default'>00:00:00:325</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=30</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">VendorDashboard</span></div>
+<div class="m-t-10 m-l-5">CE-VEND-TC007: PUT /api/vendor/service/{sid} — non-owner (Customer) returns 403</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:56 PM</td>
+        <td>
+          <b>PASSED</b> — updateServiceNonOwner
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="fail" test-id="31"
+          author=""
+          tag="VendorDashboard"
+          device="">
+          <div class="test-detail">
+            <p class="name">toggleServiceStatus</p>
+            <p class="text-sm">
+              <span>12:23:56 PM</span> / <span>00:00:01:345</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">toggleServiceStatus</h5>
+<span class='badge badge-success'>05.27.2026 12:23:56 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:58 PM</span>
+<span class='badge badge-default'>00:00:01:345</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=31</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">VendorDashboard</span></div>
+<div class="m-t-10 m-l-5">CE-VEND-TC008: PATCH /api/vendor/service/{sid}/status — toggle active returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>12:23:58 PM</td>
+        <td>
+          <b>FAILED</b> — DEFECT — active field is missing from PATCH /status response. The toggle endpoint must return the updated active state so callers can confirm whether the service is now active or inactive. expected object to not be null
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="skip" test-id="32"
+          author=""
+          tag="VendorDashboard"
+          device="">
+          <div class="test-detail">
+            <p class="name">deleteService</p>
+            <p class="text-sm">
+              <span>12:23:58 PM</span> / <span>00:00:00:002</span>
+              <span class="badge skip-bg log float-right">Skip</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-skip">deleteService</h5>
+<span class='badge badge-success'>05.27.2026 12:23:58 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:58 PM</span>
+<span class='badge badge-default'>00:00:00:002</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=32</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">VendorDashboard</span></div>
+<div class="m-t-10 m-l-5">CE-VEND-TC009: DELETE /api/vendor/service/{sid} — delete own listing returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log skip-bg">Skip</span></td>
+        <td>12:23:58 PM</td>
+        <td>
+          <b>SKIPPED</b> — Method com.cts.connectease.api.tests.VendorDashboardApiTest.deleteService() on instance com.cts.connectease.api.tests.VendorDashboardApiTest@59af0466 depends on not successfully finished methods 
+[com.cts.connectease.api.tests.VendorDashboardApiTest.toggleServiceStatus() on instance com.cts.connectease.api.tests.VendorDashboardApiTest@59af0466
+com.cts.connectease.api.tests.VendorDashboardApiTest.addService() on instance com.cts.connectease.api.tests.VendorDashboardApiTest@59af0466
+com.cts.connectease.api.tests.VendorDashboardApiTest.updateService() on instance com.cts.connectease.api.tests.VendorDashboardApiTest@59af0466]
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="fail" test-id="33"
+          author=""
+          tag="ServiceDetail"
+          device="">
+          <div class="test-detail">
+            <p class="name">getServiceDetail</p>
+            <p class="text-sm">
+              <span>12:23:58 PM</span> / <span>00:00:00:845</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">getServiceDetail</h5>
+<span class='badge badge-success'>05.27.2026 12:23:58 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:58 PM</span>
+<span class='badge badge-default'>00:00:00:845</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=33</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceDetail</span></div>
+<div class="m-t-10 m-l-5">CE-SERV-TC001: GET /api/services/{sid} — full detail returns 200 with all fields</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log fail-bg">Fail</span></td>
+        <td>12:23:58 PM</td>
+        <td>
+          <b>FAILED</b> — categoryName field missing expected object to not be null
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="34"
+          author=""
+          tag="ServiceDetail"
+          device="">
+          <div class="test-detail">
+            <p class="name">getServiceDetailInvalidSid</p>
+            <p class="text-sm">
+              <span>12:23:58 PM</span> / <span>00:00:00:495</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getServiceDetailInvalidSid</h5>
+<span class='badge badge-success'>05.27.2026 12:23:58 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:23:59 PM</span>
+<span class='badge badge-default'>00:00:00:495</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=34</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceDetail</span></div>
+<div class="m-t-10 m-l-5">CE-SERV-TC002: GET /api/services/{sid} — invalid SID returns 404 [DEFECT CE-DEF-004]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:23:59 PM</td>
+        <td>
+          <b>PASSED</b> — getServiceDetailInvalidSid
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="35"
+          author=""
+          tag="ServiceDetail"
+          device="">
+          <div class="test-detail">
+            <p class="name">incrementViewCount</p>
+            <p class="text-sm">
+              <span>12:23:59 PM</span> / <span>00:00:01:718</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">incrementViewCount</h5>
+<span class='badge badge-success'>05.27.2026 12:23:59 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:01 PM</span>
+<span class='badge badge-default'>00:00:01:718</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=35</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceDetail</span></div>
+<div class="m-t-10 m-l-5">CE-SERV-TC003: POST /api/services/{sid}/view — view count increments by 1</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:01 PM</td>
+        <td>
+          <b>PASSED</b> — incrementViewCount
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="36"
+          author=""
+          tag="ServiceDetail"
+          device="">
+          <div class="test-detail">
+            <p class="name">submitReviewAuthenticated</p>
+            <p class="text-sm">
+              <span>12:24:01 PM</span> / <span>00:00:01:172</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">submitReviewAuthenticated</h5>
+<span class='badge badge-success'>05.27.2026 12:24:01 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:02 PM</span>
+<span class='badge badge-default'>00:00:01:172</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=36</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceDetail</span></div>
+<div class="m-t-10 m-l-5">CE-SERV-TC004: POST /api/services/{sid}/reviews — authenticated Customer review returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:02 PM</td>
+        <td>
+          <b>PASSED</b> — submitReviewAuthenticated
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="37"
+          author=""
+          tag="ServiceDetail"
+          device="">
+          <div class="test-detail">
+            <p class="name">submitReviewUnauthenticated</p>
+            <p class="text-sm">
+              <span>12:24:02 PM</span> / <span>00:00:00:336</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">submitReviewUnauthenticated</h5>
+<span class='badge badge-success'>05.27.2026 12:24:02 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:02 PM</span>
+<span class='badge badge-default'>00:00:00:336</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=37</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">ServiceDetail</span></div>
+<div class="m-t-10 m-l-5">CE-SERV-TC005: POST /api/services/{sid}/reviews — unauthenticated returns 401 [DEFECT CE-DEF-005]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:02 PM</td>
+        <td>
+          <b>PASSED</b> — submitReviewUnauthenticated
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="38"
+          author=""
+          tag="Other"
+          device="">
+          <div class="test-detail">
+            <p class="name">getPaginatedRatings</p>
+            <p class="text-sm">
+              <span>12:24:02 PM</span> / <span>00:00:00:771</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getPaginatedRatings</h5>
+<span class='badge badge-success'>05.27.2026 12:24:02 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:03 PM</span>
+<span class='badge badge-default'>00:00:00:771</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=38</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Other</span></div>
+<div class="m-t-10 m-l-5">CE-RATE-TC001: GET /api/ratings/service/{sid} — paginated ratings returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:03 PM</td>
+        <td>
+          <b>PASSED</b> — getPaginatedRatings
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="39"
+          author=""
+          tag="CommunityForum"
+          device="">
+          <div class="test-detail">
+            <p class="name">getPublicCommunityPosts</p>
+            <p class="text-sm">
+              <span>12:24:03 PM</span> / <span>00:00:00:848</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getPublicCommunityPosts</h5>
+<span class='badge badge-success'>05.27.2026 12:24:03 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:04 PM</span>
+<span class='badge badge-default'>00:00:00:848</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=39</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">CommunityForum</span></div>
+<div class="m-t-10 m-l-5">CE-COM-TC001: GET /api/community — public list (no auth) returns 200 with posts</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:04 PM</td>
+        <td>
+          <b>PASSED</b> — getPublicCommunityPosts
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="40"
+          author=""
+          tag="CommunityForum"
+          device="">
+          <div class="test-detail">
+            <p class="name">createPostWithImage</p>
+            <p class="text-sm">
+              <span>12:24:04 PM</span> / <span>00:00:01:279</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">createPostWithImage</h5>
+<span class='badge badge-success'>05.27.2026 12:24:04 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:05 PM</span>
+<span class='badge badge-default'>00:00:01:279</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=40</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">CommunityForum</span></div>
+<div class="m-t-10 m-l-5">CE-COM-TC002: POST /api/community — create post with image returns 200 with postId</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:05 PM</td>
+        <td>
+          <b>PASSED</b> — createPostWithImage
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="41"
+          author=""
+          tag="CommunityForum"
+          device="">
+          <div class="test-detail">
+            <p class="name">createPostTextOnly</p>
+            <p class="text-sm">
+              <span>12:24:05 PM</span> / <span>00:00:01:112</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">createPostTextOnly</h5>
+<span class='badge badge-success'>05.27.2026 12:24:05 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:06 PM</span>
+<span class='badge badge-default'>00:00:01:112</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=41</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">CommunityForum</span></div>
+<div class="m-t-10 m-l-5">CE-COM-TC003: POST /api/community — text-only post (no image) returns 200 with null image</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:06 PM</td>
+        <td>
+          <b>PASSED</b> — createPostTextOnly
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="42"
+          author=""
+          tag="CommunityForum"
+          device="">
+          <div class="test-detail">
+            <p class="name">createPostUnauthenticated</p>
+            <p class="text-sm">
+              <span>12:24:06 PM</span> / <span>00:00:00:497</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">createPostUnauthenticated</h5>
+<span class='badge badge-success'>05.27.2026 12:24:06 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:07 PM</span>
+<span class='badge badge-default'>00:00:00:497</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=42</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">CommunityForum</span></div>
+<div class="m-t-10 m-l-5">CE-COM-TC004: POST /api/community — unauthenticated returns 401 [DEFECT CE-DEF-007]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:07 PM</td>
+        <td>
+          <b>PASSED</b> — createPostUnauthenticated
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="43"
+          author=""
+          tag="CommunityForum"
+          device="">
+          <div class="test-detail">
+            <p class="name">updateOwnPost</p>
+            <p class="text-sm">
+              <span>12:24:07 PM</span> / <span>00:00:00:549</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">updateOwnPost</h5>
+<span class='badge badge-success'>05.27.2026 12:24:07 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:07 PM</span>
+<span class='badge badge-default'>00:00:00:549</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=43</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">CommunityForum</span></div>
+<div class="m-t-10 m-l-5">CE-COM-TC005: PUT /api/community/{postId} — update own post returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:07 PM</td>
+        <td>
+          <b>PASSED</b> — updateOwnPost
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="44"
+          author=""
+          tag="CommunityForum"
+          device="">
+          <div class="test-detail">
+            <p class="name">updateOtherUserPost</p>
+            <p class="text-sm">
+              <span>12:24:07 PM</span> / <span>00:00:00:412</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">updateOtherUserPost</h5>
+<span class='badge badge-success'>05.27.2026 12:24:07 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:08 PM</span>
+<span class='badge badge-default'>00:00:00:412</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=44</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">CommunityForum</span></div>
+<div class="m-t-10 m-l-5">CE-COM-TC006: PUT /api/community/{postId} — non-author returns 403</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:08 PM</td>
+        <td>
+          <b>PASSED</b> — updateOtherUserPost
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="45"
+          author=""
+          tag="CommunityForum"
+          device="">
+          <div class="test-detail">
+            <p class="name">deleteOwnPost</p>
+            <p class="text-sm">
+              <span>12:24:08 PM</span> / <span>00:00:01:271</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">deleteOwnPost</h5>
+<span class='badge badge-success'>05.27.2026 12:24:08 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:09 PM</span>
+<span class='badge badge-default'>00:00:01:271</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=45</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">CommunityForum</span></div>
+<div class="m-t-10 m-l-5">CE-COM-TC007: DELETE /api/community/{postId} — delete own post returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:09 PM</td>
+        <td>
+          <b>PASSED</b> — deleteOwnPost
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="46"
+          author=""
+          tag="CommunityForum"
+          device="">
+          <div class="test-detail">
+            <p class="name">getPostsByUser</p>
+            <p class="text-sm">
+              <span>12:24:09 PM</span> / <span>00:00:00:487</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getPostsByUser</h5>
+<span class='badge badge-success'>05.27.2026 12:24:09 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:09 PM</span>
+<span class='badge badge-default'>00:00:00:487</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=46</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">CommunityForum</span></div>
+<div class="m-t-10 m-l-5">CE-COM-TC008: GET /api/community/user/{uid} — posts by specific user returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:09 PM</td>
+        <td>
+          <b>PASSED</b> — getPostsByUser
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="47"
+          author=""
+          tag="Real-TimeChat"
+          device="">
+          <div class="test-detail">
+            <p class="name">startChatSession</p>
+            <p class="text-sm">
+              <span>12:24:09 PM</span> / <span>00:00:00:685</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">startChatSession</h5>
+<span class='badge badge-success'>05.27.2026 12:24:09 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:10 PM</span>
+<span class='badge badge-default'>00:00:00:685</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=47</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Real-TimeChat</span></div>
+<div class="m-t-10 m-l-5">CE-CHAT-TC001: GET /api/chat/start/{participantId} — create/get session returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:10 PM</td>
+        <td>
+          <b>PASSED</b> — startChatSession
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="48"
+          author=""
+          tag="Real-TimeChat"
+          device="">
+          <div class="test-detail">
+            <p class="name">sendMessage</p>
+            <p class="text-sm">
+              <span>12:24:10 PM</span> / <span>00:00:00:686</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">sendMessage</h5>
+<span class='badge badge-success'>05.27.2026 12:24:10 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:11 PM</span>
+<span class='badge badge-default'>00:00:00:686</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=48</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Real-TimeChat</span></div>
+<div class="m-t-10 m-l-5">CE-CHAT-TC002: POST /api/chat/{sessionId}/messages — send message returns 200 with ChatMessageDto</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:11 PM</td>
+        <td>
+          <b>PASSED</b> — sendMessage
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="49"
+          author=""
+          tag="Real-TimeChat"
+          device="">
+          <div class="test-detail">
+            <p class="name">sendMessageUnauthenticated</p>
+            <p class="text-sm">
+              <span>12:24:11 PM</span> / <span>00:00:00:364</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">sendMessageUnauthenticated</h5>
+<span class='badge badge-success'>05.27.2026 12:24:11 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:11 PM</span>
+<span class='badge badge-default'>00:00:00:364</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=49</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Real-TimeChat</span></div>
+<div class="m-t-10 m-l-5">CE-CHAT-TC003: POST /api/chat/{sessionId}/messages — unauthenticated returns 401 [DEFECT CE-DEF-008]</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:11 PM</td>
+        <td>
+          <b>PASSED</b> — sendMessageUnauthenticated
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="50"
+          author=""
+          tag="Real-TimeChat"
+          device="">
+          <div class="test-detail">
+            <p class="name">getAllChatSessions</p>
+            <p class="text-sm">
+              <span>12:24:11 PM</span> / <span>00:00:00:517</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">getAllChatSessions</h5>
+<span class='badge badge-success'>05.27.2026 12:24:11 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:12 PM</span>
+<span class='badge badge-default'>00:00:00:517</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=50</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">Real-TimeChat</span></div>
+<div class="m-t-10 m-l-5">CE-CHAT-TC004: GET /api/chat/sessions — list all sessions for current user returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:12 PM</td>
+        <td>
+          <b>PASSED</b> — getAllChatSessions
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="51"
+          author=""
+          tag="AIChatAssistant"
+          device="">
+          <div class="test-detail">
+            <p class="name">aiServiceDiscoveryQuery</p>
+            <p class="text-sm">
+              <span>12:24:12 PM</span> / <span>00:00:03:019</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">aiServiceDiscoveryQuery</h5>
+<span class='badge badge-success'>05.27.2026 12:24:12 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:15 PM</span>
+<span class='badge badge-default'>00:00:03:019</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=51</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">AIChatAssistant</span></div>
+<div class="m-t-10 m-l-5">CE-AI-TC001: POST /api/v1/ai-chat/ask — service discovery query returns 200 with reply</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:15 PM</td>
+        <td>
+          <b>PASSED</b> — aiServiceDiscoveryQuery
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+        <li class="test-item"  status="pass" test-id="52"
+          author=""
+          tag="AIChatAssistant"
+          device="">
+          <div class="test-detail">
+            <p class="name">aiCategoryDiscoveryQuery</p>
+            <p class="text-sm">
+              <span>12:24:15 PM</span> / <span>00:00:03:040</span>
+              <span class="badge pass-bg log float-right">Pass</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-pass">aiCategoryDiscoveryQuery</h5>
+<span class='badge badge-success'>05.27.2026 12:24:15 PM</span>
+<span class='badge badge-danger'>05.27.2026 12:24:18 PM</span>
+<span class='badge badge-default'>00:00:03:040</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=52</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-15"><span class="badge badge-pill badge-default">AIChatAssistant</span></div>
+<div class="m-t-10 m-l-5">CE-AI-TC002: POST /api/v1/ai-chat/ask — category discovery query returns 200</div>
+</div>
+</div><div class="detail-body mt-4">
+<table class="table table-sm">
+  <thead><tr><th class="status-col">Status</th><th class="timestamp-col">Timestamp</th><th class="details-col">Details</th></tr></thead>
+  <tbody>
+      <tr class="event-row">
+        <td><span class="badge log pass-bg">Pass</span></td>
+        <td>12:24:18 PM</td>
+        <td>
+          <b>PASSED</b> — aiCategoryDiscoveryQuery
+        </td>
+      </tr>
+  </tbody>
+</table>
+</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+<div class="test-content scrollable">
+<div class="test-content-tools">
+<ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+</div>
+<div class="test-content-detail"><div class="detail-body"></div></div>
+</div></div>
+<div class="test-wrapper row view category-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Category</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">8</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>12</span>
+</span>
+<p class="name">Other</p>
+<p class="duration text-sm">12 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>Other</h4>
+<span status="pass" class='badge log pass-bg'>12 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:20 PM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='1'>signupValidCustomer</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:27 PM</td>
+<td>
+<a href="#" class="linked" test-id='2' id='2'>signupValidVendor</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:27 PM</td>
+<td>
+<a href="#" class="linked" test-id='3' id='3'>signupDuplicateEmail</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:28 PM</td>
+<td>
+<a href="#" class="linked" test-id='4' id='4'>signupMissingRequiredField</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:29 PM</td>
+<td>
+<a href="#" class="linked" test-id='5' id='5'>loginCustomer</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:33 PM</td>
+<td>
+<a href="#" class="linked" test-id='6' id='6'>loginVendor</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:34 PM</td>
+<td>
+<a href="#" class="linked" test-id='7' id='7'>loginWrongCredentials</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:34 PM</td>
+<td>
+<a href="#" class="linked" test-id='8' id='8'>logout</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:43 PM</td>
+<td>
+<a href="#" class="linked" test-id='15' id='15'>getAllCategories</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:44 PM</td>
+<td>
+<a href="#" class="linked" test-id='16' id='16'>getActiveCities</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:45 PM</td>
+<td>
+<a href="#" class="linked" test-id='17' id='17'>getAreasForCity</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:02 PM</td>
+<td>
+<a href="#" class="linked" test-id='38' id='38'>getPaginatedRatings</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>6</span>
+</span>
+<p class="name">UserProfile</p>
+<p class="duration text-sm">6 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>UserProfile</h4>
+<span status="pass" class='badge log pass-bg'>6 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:36 PM</td>
+<td>
+<a href="#" class="linked" test-id='9' id='9'>getOwnProfile</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:36 PM</td>
+<td>
+<a href="#" class="linked" test-id='10' id='10'>getProfileInvalidUid</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:37 PM</td>
+<td>
+<a href="#" class="linked" test-id='11' id='11'>updateProfile</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:38 PM</td>
+<td>
+<a href="#" class="linked" test-id='12' id='12'>updateOtherUserProfile</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:38 PM</td>
+<td>
+<a href="#" class="linked" test-id='13' id='13'>changePasswordCorrect</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:43 PM</td>
+<td>
+<a href="#" class="linked" test-id='14' id='14'>changePasswordWrong</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>8</span>
+</span>
+<p class="name">CommunityForum</p>
+<p class="duration text-sm">8 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>CommunityForum</h4>
+<span status="pass" class='badge log pass-bg'>8 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:03 PM</td>
+<td>
+<a href="#" class="linked" test-id='39' id='39'>getPublicCommunityPosts</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:04 PM</td>
+<td>
+<a href="#" class="linked" test-id='40' id='40'>createPostWithImage</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:05 PM</td>
+<td>
+<a href="#" class="linked" test-id='41' id='41'>createPostTextOnly</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:06 PM</td>
+<td>
+<a href="#" class="linked" test-id='42' id='42'>createPostUnauthenticated</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:07 PM</td>
+<td>
+<a href="#" class="linked" test-id='43' id='43'>updateOwnPost</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:07 PM</td>
+<td>
+<a href="#" class="linked" test-id='44' id='44'>updateOtherUserPost</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:08 PM</td>
+<td>
+<a href="#" class="linked" test-id='45' id='45'>deleteOwnPost</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:09 PM</td>
+<td>
+<a href="#" class="linked" test-id='46' id='46'>getPostsByUser</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>4</span>
+</span>
+<p class="name">Real-TimeChat</p>
+<p class="duration text-sm">4 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>Real-TimeChat</h4>
+<span status="pass" class='badge log pass-bg'>4 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:09 PM</td>
+<td>
+<a href="#" class="linked" test-id='47' id='47'>startChatSession</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:10 PM</td>
+<td>
+<a href="#" class="linked" test-id='48' id='48'>sendMessage</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:11 PM</td>
+<td>
+<a href="#" class="linked" test-id='49' id='49'>sendMessageUnauthenticated</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:11 PM</td>
+<td>
+<a href="#" class="linked" test-id='50' id='50'>getAllChatSessions</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>4</span>
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">ServiceDetail</p>
+<p class="duration text-sm">5 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>ServiceDetail</h4>
+<span status="pass" class='badge log pass-bg'>4 passed</span>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>12:23:58 PM</td>
+<td>
+<a href="#" class="linked" test-id='33' id='33'>getServiceDetail</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:58 PM</td>
+<td>
+<a href="#" class="linked" test-id='34' id='34'>getServiceDetailInvalidSid</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:59 PM</td>
+<td>
+<a href="#" class="linked" test-id='35' id='35'>incrementViewCount</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:01 PM</td>
+<td>
+<a href="#" class="linked" test-id='36' id='36'>submitReviewAuthenticated</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:02 PM</td>
+<td>
+<a href="#" class="linked" test-id='37' id='37'>submitReviewUnauthenticated</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>6</span>
+<span class='badge log badge-danger'>2</span>
+<span class='badge log badge-skip'>1</span>
+</span>
+<p class="name">VendorDashboard</p>
+<p class="duration text-sm">9 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>VendorDashboard</h4>
+<span status="pass" class='badge log pass-bg'>6 passed</span>
+<span status="fail" class='badge log badge-danger'>2 failed</span>
+<span status="skip" class='badge log badge-skip'>1 skipped</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:52 PM</td>
+<td>
+<a href="#" class="linked" test-id='24' id='24'>getVendorDashboard</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:53 PM</td>
+<td>
+<a href="#" class="linked" test-id='25' id='25'>getVendorDashboardAsCustomer</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:53 PM</td>
+<td>
+<a href="#" class="linked" test-id='26' id='26'>getVendorOwnServices</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:54 PM</td>
+<td>
+<a href="#" class="linked" test-id='27' id='27'>addService</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:55 PM</td>
+<td>
+<a href="#" class="linked" test-id='28' id='28'>addServiceMissingFields</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>12:23:56 PM</td>
+<td>
+<a href="#" class="linked" test-id='29' id='29'>updateService</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:56 PM</td>
+<td>
+<a href="#" class="linked" test-id='30' id='30'>updateServiceNonOwner</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>12:23:56 PM</td>
+<td>
+<a href="#" class="linked" test-id='31' id='31'>toggleServiceStatus</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="skip">
+<td><span class="badge log skip-bg">Skip</span></td>
+<td>12:23:58 PM</td>
+<td>
+<a href="#" class="linked" test-id='32' id='32'>deleteService</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>6</span>
+</span>
+<p class="name">ServiceListings</p>
+<p class="duration text-sm">6 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>ServiceListings</h4>
+<span status="pass" class='badge log pass-bg'>6 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:45 PM</td>
+<td>
+<a href="#" class="linked" test-id='18' id='18'>filterDefault</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:47 PM</td>
+<td>
+<a href="#" class="linked" test-id='19' id='19'>filterByCity</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:48 PM</td>
+<td>
+<a href="#" class="linked" test-id='20' id='20'>filterSortPriceAsc</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:49 PM</td>
+<td>
+<a href="#" class="linked" test-id='21' id='21'>filterCombined</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:50 PM</td>
+<td>
+<a href="#" class="linked" test-id='22' id='22'>getAllServicesPaginated</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:23:51 PM</td>
+<td>
+<a href="#" class="linked" test-id='23' id='23'>getVendorPublicListings</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>2</span>
+</span>
+<p class="name">AIChatAssistant</p>
+<p class="duration text-sm">2 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>AIChatAssistant</h4>
+<span status="pass" class='badge log pass-bg'>2 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:12 PM</td>
+<td>
+<a href="#" class="linked" test-id='51' id='51'>aiServiceDiscoveryQuery</a>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>12:24:15 PM</td>
+<td>
+<a href="#" class="linked" test-id='52' id='52'>aiCategoryDiscoveryQuery</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="container-fluid p-4 view dashboard-view">
+<div class="row">
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Started</p>
+<h3>27 May 2026 12:23:14</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Ended</p>
+<h3>27 May 2026 12:24:25</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-pass">Tests Passed</p>
+<h3>48</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-fail">Tests Failed</p>
+<h3>3</h3>
+</div></div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Tests</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='parent-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='92%'>
+<b>48</b> tests passed
+</small>
+</div>
+<div>
+<small data-tooltip='5%'><b>3</b> tests failed,
+<b>1</b> skipped, <b data-tooltip='0%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Log events</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='events-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='92%'><b>48</b> events passed</small></div>
+<div>
+<small data-tooltip='5%'><b>3</b> events failed,
+<b data-tooltip='%'>1</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-md-12">
+<div class="card"><div class="card-header"><p>Timeline</p></div>
+<div class="card-body pt-0"><div>
+<canvas id="timeline" height="120"></canvas>
+</div></div>
+</div>
+</div></div>
+<script>
+var timeline = {
+"signupValidCustomer":7.232,"signupValidVendor":0.485,"signupDuplicateEmail":0.538,"signupMissingRequiredField":0.905,"loginCustomer":3.72,"loginVendor":0.912,"loginWrongCredentials":0.809,"logout":1.205,"getOwnProfile":0.871,"getProfileInvalidUid":0.527,"updateProfile":0.598,"updateOtherUserProfile":0.45,"changePasswordCorrect":4.523,"changePasswordWrong":0.852,"getAllCategories":0.797,"getActiveCities":0.375,"getAreasForCity":0.371,"filterDefault":1.611,"filterByCity":1.161,"filterSortPriceAsc":1.209,"filterCombined":1.151,"getAllServicesPaginated":1.133,"getVendorPublicListings":0.693,"getVendorDashboard":0.786,"getVendorDashboardAsCustomer":0.334,"getVendorOwnServices":0.714,"addService":1.231,"addServiceMissingFields":0.433,"updateService":0.375,"updateServiceNonOwner":0.325,"toggleServiceStatus":1.345,"deleteService":0.002,"getServiceDetail":0.845,"getServiceDetailInvalidSid":0.495,"incrementViewCount":1.718,"submitReviewAuthenticated":1.172,"submitReviewUnauthenticated":0.336,"getPaginatedRatings":0.771,"getPublicCommunityPosts":0.848,"createPostWithImage":1.279,"createPostTextOnly":1.112,"createPostUnauthenticated":0.497,"updateOwnPost":0.549,"updateOtherUserPost":0.412,"deleteOwnPost":1.271,"getPostsByUser":0.487,"startChatSession":0.685,"sendMessage":0.686,"sendMessageUnauthenticated":0.364,"getAllChatSessions":0.517,"aiServiceDiscoveryQuery":3.019,"aiCategoryDiscoveryQuery":3.04
+};
+</script>
+<div class="row">
+<div class="col-lg-6 col-md-12 category-container">
+<div class="card">
+<div class="card-header"><p>Tags</p></div>
+<div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+<thead><tr class="bg-gray"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Others</th><th>Passed %</th></tr></thead><tbody>
+<tr>
+<td>Other</td>
+<td>12</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>UserProfile</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>CommunityForum</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Real-TimeChat</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>ServiceDetail</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>VendorDashboard</td>
+<td>6</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>66.667%</td>
+</tr>
+<tr>
+<td>ServiceListings</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>AIChatAssistant</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="col-lg-6 col-md-12 sysenv-container">
+<div class="card">
+<div class="card-header"><p>System/Environment</p></div>
+<div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+<thead><tr class="bg-gray"><th>Name</th><th>Value</th></tr></thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td>ConnectEase</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Staging (Vercel)</td>
+</tr>
+<tr>
+<td>Base URL</td>
+<td>https://connect-ease-nu.vercel.app</td>
+</tr>
+<tr>
+<td>Browser</td>
+<td>Chrome (latest)</td>
+</tr>
+<tr>
+<td>Tester</td>
+<td>Automation Suite</td>
+</tr>
+<tr>
+<td>Java Version</td>
+<td>21.0.2</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Windows 11</td>
+</tr>
+<tr>
+<td>Suite</td>
+<td>ConnectEase Backend API Test Suite</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+var statusGroup = {
+parentCount: 5,
+passParent: 48,
+failParent: 3,
+warningParent: 0,
+skipParent: 1,
+childCount: 5,
+passChild: 0,
+failChild: 0,
+warningChild: 0,
+skipChild: 0,
+infoChild: 0,
+grandChildCount: 5,
+passGrandChild: 0,
+failGrandChild: 0,
+warningGrandChild: 0,
+skipGrandChild: 0,
+infoGrandChild: 0,
+eventsCount: 5,
+passEvents: 48,
+failEvents: 3,
+warningEvents: 0,
+skipEvents: 1,
+infoEvents: 0
+};
+</script>        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/js/spark-script.js"></script>
+<script type="text/javascript"></script></body>
+</html>

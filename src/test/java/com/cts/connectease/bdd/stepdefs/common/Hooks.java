@@ -41,11 +41,9 @@ public class Hooks {
                 byte[] screenshot = ((TakesScreenshot) ctx.driver)
                         .getScreenshotAs(OutputType.BYTES);
 
-                // 1. Embed in Cucumber HTML report
                 scenario.attach(screenshot, "image/png",
                         "Screenshot on failure: " + scenario.getName());
 
-                // 2. Save as dated PNG file
                 String ts = System.getProperty("bdd.run.timestamp",
                         new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss").format(new Date()));
                 String safeName = scenario.getName()
@@ -70,11 +68,4 @@ public class Hooks {
         ctx.quitDriver();
     }
 
-//    @AfterStep
-//    public void visualPause(Scenario scenario) {
-//        if ("true".equalsIgnoreCase(System.getProperty("visualPause", "true"))
-//                && !scenario.isFailed()) {
-//            TestContext.pause(500);
-//        }
-//    }
 }

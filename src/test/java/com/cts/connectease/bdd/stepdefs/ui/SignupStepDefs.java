@@ -23,9 +23,11 @@ public class SignupStepDefs {
 
     @When("the user fills in valid signup details with name {string} phone {string} email {string} and password {string}")
     public void theUserFillsInValidSignupDetails(String name, String phone, String email, String password) {
+        String[] parts = email.split("@", 2);
+        String uniqueEmail = parts[0] + "_" + System.currentTimeMillis() + "@" + parts[1];
         ctx.signupPage.enterName(name);
         ctx.signupPage.enterPhone(phone);
-        ctx.signupPage.enterEmail(email);
+        ctx.signupPage.enterEmail(uniqueEmail);
         ctx.signupPage.enterPassword(password);
     }
 

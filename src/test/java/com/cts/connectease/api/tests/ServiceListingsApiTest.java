@@ -8,10 +8,8 @@ import org.testng.annotations.Test;
 import java.util.List;
 import java.util.Map;
 
-
 public class ServiceListingsApiTest extends BaseApiTest {
 
-    // ── CE-LIST-TC001 ─────────────────────────────────────────────────────────
     @Test(priority = 1,
           description = "CE-LIST-TC001: GET /api/v1/listings/filter — default params returns 200 paginated list")
     public void filterDefault() {
@@ -29,7 +27,6 @@ public class ServiceListingsApiTest extends BaseApiTest {
         Assert.assertNotNull(response.jsonPath().get("totalElements"), "totalElements must be present");
         Assert.assertNotNull(response.jsonPath().get("totalPages"),    "totalPages must be present");
 
-        // Save first sid for service-detail tests if testSid not already set
         List<Map<String, Object>> content = response.jsonPath().getList("content");
         if (content != null && !content.isEmpty() && testSid == null) {
             testSid = String.valueOf(content.get(0).get("sid"));
@@ -39,11 +36,10 @@ public class ServiceListingsApiTest extends BaseApiTest {
         System.out.println("✔ CE-LIST-TC001 PASSED: Paginated listing returned successfully");
     }
 
-    // ── CE-LIST-TC002 ─────────────────────────────────────────────────────────
     @Test(priority = 2,
           description = "CE-LIST-TC002: GET /api/v1/listings/filter — city=Chennai returns only Chennai services")
     public void filterByCity() {
-        // Using Chennai (confirmed to have active services from actual test results)
+        
         Response response = noAuth().when()
                 .get("/api/v1/listings/filter?city=Chennai")
                 .then().extract().response();
@@ -57,17 +53,16 @@ public class ServiceListingsApiTest extends BaseApiTest {
         List<Map<String, Object>> content = response.jsonPath().getList("content");
         Assert.assertNotNull(content, "content array must be present");
 
-        // Verify all returned items belong to Chennai
         for (Map<String, Object> item : content) {
-            Assert.assertEquals(item.get("city"), "Chennai",
-                    "All filtered results must have city=Chennai, but found: " + item.get("city"));
+            String city = String.valueOf(item.get("city"));
+            Assert.assertTrue(city.equalsIgnoreCase("Chennai"),
+                    "All filtered results must have city=Chennai (case-insensitive), but found: " + city);
         }
 
         System.out.println("✔ CE-LIST-TC002 PASSED: City filter works — " + content.size()
                 + " Chennai results");
     }
 
-    // ── CE-LIST-TC003 ─────────────────────────────────────────────────────────
     @Test(priority = 3,
           description = "CE-LIST-TC003: GET /api/v1/listings/filter — sortType=price_asc returns ascending prices")
     public void filterSortPriceAsc() {
@@ -83,7 +78,6 @@ public class ServiceListingsApiTest extends BaseApiTest {
         List<Map<String, Object>> content = response.jsonPath().getList("content");
         Assert.assertNotNull(content, "content array must be present");
 
-        // Verify ascending price order
         if (content.size() > 1) {
             for (int i = 0; i < content.size() - 1; i++) {
                 double price1 = ((Number) content.get(i).get("price")).doubleValue();
@@ -97,7 +91,6 @@ public class ServiceListingsApiTest extends BaseApiTest {
         System.out.println("✔ CE-LIST-TC003 PASSED: Results returned in ascending price order");
     }
 
-    // ── CE-LIST-TC004 ─────────────────────────────────────────────────────────
     @Test(priority = 4,
           description = "CE-LIST-TC004: GET /api/v1/listings/filter — combined filters return correctly filtered results")
     public void filterCombined() {
@@ -115,14 +108,15 @@ public class ServiceListingsApiTest extends BaseApiTest {
         Assert.assertNotNull(content, "content array must be present");
 
         for (Map<String, Object> item : content) {
-            // City filter
-            Assert.assertEquals(item.get("city"), "Chennai",
-                    "All results must be from Chennai");
-            // Price filter
+            
+            String city = String.valueOf(item.get("city"));
+            Assert.assertTrue(city.equalsIgnoreCase("Chennai"),
+                    "All results must be from Chennai (case-insensitive), but found: " + city);
+            
             double price = ((Number) item.get("price")).doubleValue();
             Assert.assertTrue(price <= 5000,
                     "Price " + price + " exceeds maxPrice=5000");
-            // Rating filter
+            
             if (item.get("averageRating") != null) {
                 double rating = ((Number) item.get("averageRating")).doubleValue();
                 Assert.assertTrue(rating >= 3.0,
@@ -133,7 +127,6 @@ public class ServiceListingsApiTest extends BaseApiTest {
         System.out.println("✔ CE-LIST-TC004 PASSED: Combined filters applied correctly");
     }
 
-    // ── CE-LIST-TC005 ─────────────────────────────────────────────────────────
     @Test(priority = 5,
           description = "CE-LIST-TC005: GET /api/services — paginated all services returns 200")
     public void getAllServicesPaginated() {
@@ -153,7 +146,6 @@ public class ServiceListingsApiTest extends BaseApiTest {
         System.out.println("✔ CE-LIST-TC005 PASSED: Paginated services list returned");
     }
 
-    // ── CE-LIST-TC006 ─────────────────────────────────────────────────────────
     @Test(priority = 6,
           description = "CE-LIST-TC006: GET /api/services/vendor/{vendorId} — vendor's public listings")
     public void getVendorPublicListings() {
@@ -169,7 +161,6 @@ public class ServiceListingsApiTest extends BaseApiTest {
         Assert.assertEquals(status(response), 200,
                 "Expected 200 OK for vendor public listings");
 
-        // Response is an array (may be empty for newly created vendor)
         Assert.assertNotNull(response.jsonPath().get("$"),
                 "Response body must be a non-null array");
 

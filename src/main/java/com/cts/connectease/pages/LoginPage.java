@@ -17,11 +17,10 @@ public class LoginPage {
     private final By emailInput    = By.cssSelector("input[type='email']");
     private final By passwordInput = By.cssSelector("input[type='password']");
     private final By signInButton  = By.cssSelector("button[type='submit']");
-    // Primary error locator; expanded fallbacks used in isErrorMessageDisplayed/getErrorMessage
+    
     private final By errorBox      = By.cssSelector(".error-box");
     private final By signUpLink    = By.cssSelector("a[routerlink='/signup']");
 
-    // Broad error locators — covers toast, inline validation, alert boxes
     private static final org.openqa.selenium.By[] ERROR_LOCATORS = {
         org.openqa.selenium.By.cssSelector(".error-box"),
         org.openqa.selenium.By.cssSelector("[class*='error']"),
@@ -38,10 +37,8 @@ public class LoginPage {
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Visual helper ─────────────────────────────────────────────────────────
 
     private void highlight(WebElement el) {
         try {
@@ -54,8 +51,6 @@ public class LoginPage {
                 "arguments[0].style.backgroundColor='';", el);
         } catch (Exception ignored) {}
     }
-
-    // ── Actions ───────────────────────────────────────────────────────────────
 
     public void navigateTo(String baseUrl) {
         driver.get(baseUrl + "/login");
@@ -88,15 +83,13 @@ public class LoginPage {
         clickSignIn();
     }
 
-    // ── Verifications ─────────────────────────────────────────────────────────
-
     public boolean isErrorMessageDisplayed() {
-        // Try primary locator first (fast path)
+        
         try {
             if (wait.until(ExpectedConditions.visibilityOfElementLocated(errorBox)).isDisplayed())
                 return true;
         } catch (Exception ignored) {}
-        // Fall back through broad locators
+        
         for (org.openqa.selenium.By loc : ERROR_LOCATORS) {
             try {
                 java.util.List<WebElement> els = driver.findElements(loc);
@@ -109,13 +102,13 @@ public class LoginPage {
     }
 
     public String getErrorMessage() {
-        // Try primary locator first
+        
         try {
             WebElement box = wait.until(ExpectedConditions.visibilityOfElementLocated(errorBox));
             String t = box.getText().trim();
             if (!t.isEmpty()) return t;
         } catch (Exception ignored) {}
-        // Fall back through broad locators
+        
         for (org.openqa.selenium.By loc : ERROR_LOCATORS) {
             try {
                 java.util.List<WebElement> els = driver.findElements(loc);

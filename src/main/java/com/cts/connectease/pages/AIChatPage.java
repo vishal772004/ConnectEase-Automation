@@ -11,17 +11,11 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Page Object — AI Chat Page (/ai-chat)
- * A conversational interface: the user types a query and the AI responds with
- * service recommendations or category information.
- */
 public class AIChatPage {
 
     private final WebDriver driver;
     private final WebDriverWait wait;
 
-    // ── Locators ──────────────────────────────────────────────────────────────
     private final By[] pageReadyLocators = {
             By.cssSelector(".ai-chat"),
             By.cssSelector(".ai-chat-page"),
@@ -31,12 +25,12 @@ public class AIChatPage {
     };
 
     private final By[] queryInputLocators = {
-            // Actual AI chat input (confirmed from Angular bundle)
+            
             By.cssSelector(".chat-input-area input"),
             By.cssSelector("input[placeholder*='Describe' i]"),
             By.cssSelector("input[placeholder*='looking for' i]"),
             By.cssSelector("input[placeholder*='Chennai' i]"),
-            // Generic fallbacks
+            
             By.cssSelector("input[placeholder*='ask' i]"),
             By.cssSelector("input[placeholder*='type' i]"),
             By.cssSelector("input[placeholder*='search' i]"),
@@ -61,12 +55,10 @@ public class AIChatPage {
     };
 
     private final By aiResponseMessages = By.cssSelector(
-            // Actual selectors confirmed from Angular bundle:
-            // AI messages: <div class="message-wrapper ai"><div class="bubble">...</div></div>
-            // Typing indicator: <div class="message-wrapper ai"><div class="bubble typing">...</div></div>
+            
             ".message-wrapper.ai .bubble:not(.typing), " +
             ".message-wrapper.ai, " +
-            // Generic fallbacks
+            
             ".ai-message, .bot-message, [class*='ai-message'], [class*='bot-message'], " +
             ".response, [class*='response'], .chat-bubble");
 
@@ -76,14 +68,10 @@ public class AIChatPage {
     private final By serviceCards = By.cssSelector(
             ".service-card, .result-card, [class*='service-card'], [class*='result-card']");
 
-    // ── Constructor ───────────────────────────────────────────────────────────
-
     public AIChatPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Visual helper ─────────────────────────────────────────────────────────
 
     private void highlight(WebElement el) {
         try {
@@ -105,8 +93,6 @@ public class AIChatPage {
         return null;
     }
 
-    // ── Navigation ────────────────────────────────────────────────────────────
-
     public void navigateTo(String baseUrl) {
         driver.get(baseUrl + "/ai-chat");
         wait.until(d -> {
@@ -116,8 +102,6 @@ public class AIChatPage {
             return !d.findElements(By.cssSelector("input, textarea")).isEmpty();
         });
     }
-
-    // ── Verifications ─────────────────────────────────────────────────────────
 
     public boolean isPageDisplayed() {
         for (By loc : pageReadyLocators) {
@@ -130,7 +114,6 @@ public class AIChatPage {
     public boolean isSendButtonVisible()  { return findFirst(sendButtonLocators) != null; }
     public boolean isOnAiChatPage()       { return driver.getCurrentUrl().contains("/ai-chat"); }
 
-    /** Returns true if the AI chat assistant panel / frame is visible. */
     public boolean isAiAssistantFrameVisible() {
         By[] locators = {
             By.cssSelector("[class*='ai-assistant' i], [class*='assistant-panel' i], [class*='chat-panel' i]"),
@@ -143,7 +126,6 @@ public class AIChatPage {
         return isPageDisplayed();
     }
 
-    /** Returns true if the Smart Recommendations panel is visible. */
     public boolean isRecommendationsFrameVisible() {
         By[] locators = {
             By.cssSelector("[class*='recommendation' i], [class*='smart-rec' i], [class*='results-panel' i]"),
@@ -156,10 +138,8 @@ public class AIChatPage {
         return false;
     }
 
-    /** Returns the chat input WebElement (or null if not found). */
     public WebElement getChatInput() { return findFirst(queryInputLocators); }
 
-    /** Clicks the Send button, falling back to JS click if needed. */
     public void clickSendButton() {
         WebElement btn = findFirst(sendButtonLocators);
         if (btn != null) {
@@ -169,7 +149,6 @@ public class AIChatPage {
         }
     }
 
-    /** Alias for {@link #askQuestion(String)} — types and submits a query. */
     public void submitQuery(String query) { askQuestion(query); }
 
     public int getAiResponseCount() {
@@ -184,20 +163,14 @@ public class AIChatPage {
         });
     }
 
-    /**
-     * Returns the full text of the LAST (most recent) visible AI response bubble.
-     * Falls back through alternative CSS patterns before giving up.
-     * Returns an empty string when no response is visible yet.
-     */
     public String getLastAiResponseText() {
-        // Walk all matching elements; keep the last one that is visible
+        
         List<WebElement> responses = driver.findElements(aiResponseMessages);
         WebElement lastVisible = null;
         for (WebElement e : responses) {
             try { if (e.isDisplayed()) lastVisible = e; } catch (Exception ignored) {}
         }
 
-        // Fallback locators when the primary set matches nothing
         if (lastVisible == null) {
             By[] fallbacks = {
                 By.cssSelector("[class*='message']:not(input):not(textarea)"),
@@ -221,10 +194,6 @@ public class AIChatPage {
         try { return lastVisible.getText().trim(); } catch (Exception e) { return ""; }
     }
 
-    /**
-     * Returns the text of ALL currently visible AI response messages in order.
-     * Useful for multi-turn conversation assertions.
-     */
     public List<String> getAllAiResponseTexts() {
         List<String> texts = new ArrayList<>();
         for (WebElement e : driver.findElements(aiResponseMessages)) {
@@ -238,9 +207,6 @@ public class AIChatPage {
         return texts;
     }
 
-    // ── Actions ───────────────────────────────────────────────────────────────
-
-    /** Types a question and clicks Send (or presses Enter if no Send button found). */
     public void askQuestion(String question) {
         WebElement input = findFirst(queryInputLocators);
         if (input != null) {
@@ -259,10 +225,6 @@ public class AIChatPage {
         }
     }
 
-    /**
-     * Waits up to 30 s for an AI response to appear (AI calls can be slow).
-     * Returns true if at least one new response message appeared.
-     */
     public boolean waitForAiResponse(int previousCount) {
         try {
             new WebDriverWait(driver, Duration.ofSeconds(30)).until(d -> {

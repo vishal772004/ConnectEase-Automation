@@ -7,10 +7,6 @@ import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-/**
- * BddSuiteListener — runs once before any scenario in the suite.
- * Cleans previous reports/screenshots and sets a datetime-stamped ExtentReport path.
- */
 public class BddSuiteListener implements ISuiteListener {
 
     private static final String REPORTS_DIR     = "test-output/bdd-reports";

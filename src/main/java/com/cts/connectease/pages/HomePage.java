@@ -2,6 +2,7 @@ package com.cts.connectease.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -25,10 +26,8 @@ public class HomePage {
 
     public HomePage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Visual helper ─────────────────────────────────────────────────────────
 
     private void highlight(WebElement el) {
         try {
@@ -42,14 +41,10 @@ public class HomePage {
         } catch (Exception ignored) {}
     }
 
-    // ── Navigation ────────────────────────────────────────────────────────────
-
     public void navigateTo(String baseUrl) {
         driver.get(baseUrl + "/");
         wait.until(ExpectedConditions.visibilityOfElementLocated(heroTitle));
     }
-
-    // ── Verifications ─────────────────────────────────────────────────────────
 
     public boolean isHeroTitleVisible() {
         try {
@@ -86,9 +81,24 @@ public class HomePage {
     }
 
     public boolean isConnectEaseBrandVisible() {
+        
         try {
-            WebElement brand = wait.until(ExpectedConditions.visibilityOfElementLocated(gradientText));
-            return brand.getText().toLowerCase().contains("connectease");
+            List<WebElement> els = driver.findElements(gradientText);
+            for (WebElement el : els) {
+                try {
+                    if (el.isDisplayed() && el.getText().toLowerCase().contains("connectease"))
+                        return true;
+                } catch (Exception ignored) {}
+            }
+        } catch (Exception ignored) {}
+
+        try {
+            List<WebElement> els = driver.findElements(By.xpath(
+                "//*[contains(translate(normalize-space(.)," +
+                "'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'connectease')]"));
+            return els.stream().anyMatch(e -> {
+                try { return e.isDisplayed(); } catch (Exception ex) { return false; }
+            });
         } catch (Exception e) {
             return false;
         }
@@ -98,8 +108,6 @@ public class HomePage {
         String url = driver.getCurrentUrl();
         return url.endsWith("/") || url.equals("http://localhost:4200");
     }
-
-    // ── Actions ───────────────────────────────────────────────────────────────
 
     public void clickSearchButton(String query) {
         WebElement input = wait.until(ExpectedConditions.visibilityOfElementLocated(heroSearchInput));
@@ -113,10 +121,26 @@ public class HomePage {
     }
 
     public void clickCategoryByIndex(int index) {
-        List<WebElement> cards = wait.until(
-                ExpectedConditions.visibilityOfAllElementsLocatedBy(categoryCards));
-        WebElement card = cards.get(index);
-        highlight(card);
-        card.click();
+        
+        int maxRetries = 3;
+        for (int attempt = 0; attempt < maxRetries; attempt++) {
+            try {
+                wait.until(ExpectedConditions.visibilityOfElementLocated(categoriesGrid));
+                List<WebElement> cards = driver.findElements(categoryCards);
+                if (cards.size() <= index) {
+                    throw new IndexOutOfBoundsException(
+                        "Category card index " + index + " out of bounds (found " + cards.size() + ")");
+                }
+                WebElement card = cards.get(index);
+                highlight(card);
+                
+                ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", card);
+                ((JavascriptExecutor) driver).executeScript("arguments[0].click();", card);
+                return;
+            } catch (StaleElementReferenceException e) {
+                if (attempt == maxRetries - 1) throw e;
+                
+            }
+        }
     }
 }

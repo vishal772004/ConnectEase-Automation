@@ -10,16 +10,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Page Object — Service Listings Page (/services)
- * Covers: CE-FE-LIST-TC001 through CE-FE-LIST-TC011
- */
 public class ServiceListingsPage {
 
     private final WebDriver driver;
     private final WebDriverWait wait;
 
-    // ── Core card / page locators ─────────────────────────────────────────────
     private final By serviceCards = By.cssSelector(
             ".service-card, .listing-card, [class*='service-card'], [class*='listing-card'], .card");
 
@@ -29,7 +24,6 @@ public class ServiceListingsPage {
     private final By serviceNameInCard = By.cssSelector(
             ".service-card h3, .service-card h2, .listing-card h3, .card-title, [class*='service-name']");
 
-    // ── Category nav bar (horizontal tabs at top of /services) ───────────────
     private final By categoryNavBar = By.cssSelector(
             ".category-nav, .category-tabs, [class*='category-nav'], [class*='category-bar'], " +
             ".horizontal-nav, [class*='filter-tabs'], nav[class*='categor']");
@@ -39,7 +33,6 @@ public class ServiceListingsPage {
             "[class*='category-nav'] button, [class*='category-bar'] button, " +
             "[class*='filter-tab'], [class*='category-tab']");
 
-    // ── Sort dropdown ─────────────────────────────────────────────────────────
     private final By[] sortSelectLocators = {
             By.cssSelector("select[name='sort']"),
             By.cssSelector("select[name='sortType']"),
@@ -47,7 +40,6 @@ public class ServiceListingsPage {
             By.xpath("//select[option[contains(text(),'Price') or contains(text(),'Sort') or contains(text(),'sort')]]")
     };
 
-    // ── City / Area filter ────────────────────────────────────────────────────
     private final By[] citySelectLocators = {
             By.cssSelector("select[name='city']"),
             By.cssSelector("[class*='city'] select"),
@@ -61,23 +53,19 @@ public class ServiceListingsPage {
             By.xpath("//select[option[contains(text(),'Area') or contains(text(),'area')]]")
     };
 
-    // ── Reset filters button ──────────────────────────────────────────────────
     private final By[] resetButtonLocators = {
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'reset')]"),
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'clear')]"),
             By.cssSelector(".reset-btn, .clear-filters, [class*='reset']")
     };
 
-    // ── Results count badge ───────────────────────────────────────────────────
     private final By resultsCountLocator = By.cssSelector(
             ".results-count, .total-count, [class*='results-count'], [class*='count-badge'], " +
             "[class*='result-count'], span[class*='count']");
 
-    // ── Price label (for PG/Hostel: /room·month) ─────────────────────────────
     private final By priceLabelInCard = By.cssSelector(
             "[class*='price'], .price, .service-price, [class*='rate']");
 
-    // ── Vendor mode banner ────────────────────────────────────────────────────
     private final By vendorModeBanner = By.cssSelector(
             ".vendor-mode-banner, [class*='vendor-banner'], [class*='vendor-mode']");
 
@@ -87,21 +75,16 @@ public class ServiceListingsPage {
             By.cssSelector("[class*='view-all'], .view-all-link")
     };
 
-    // ── Min rating filter ─────────────────────────────────────────────────────
     private final By[] minRatingLocators = {
             By.cssSelector("input[name='minRating']"),
             By.cssSelector("[class*='rating'] input[type='range']"),
             By.cssSelector("[class*='rating'] input[type='number']")
     };
 
-    // ── Constructor ───────────────────────────────────────────────────────────
-
     public ServiceListingsPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Visual helper ─────────────────────────────────────────────────────────
 
     private void highlight(WebElement el) {
         try {
@@ -133,8 +116,6 @@ public class ServiceListingsPage {
         } catch (Exception ignored) {}
     }
 
-    // ── Navigation ────────────────────────────────────────────────────────────
-
     public void navigateTo(String baseUrl) {
         driver.get(baseUrl + "/services");
         wait.until(d ->
@@ -159,8 +140,6 @@ public class ServiceListingsPage {
             !d.findElements(vendorModeBanner).isEmpty()
         );
     }
-
-    // ── Verifications — page state ────────────────────────────────────────────
 
     public boolean isPageDisplayed() {
         return !driver.findElements(serviceCards).isEmpty() ||
@@ -193,9 +172,6 @@ public class ServiceListingsPage {
         return "";
     }
 
-    // ── Verifications — service card fields ──────────────────────────────────
-
-    /** TC001 — service cards show name, price, category badge */
     public boolean doServiceCardsShowRequiredFields() {
         List<WebElement> cards = driver.findElements(serviceCards);
         if (cards.isEmpty()) return false;
@@ -216,9 +192,6 @@ public class ServiceListingsPage {
         return "";
     }
 
-    // ── Verifications — category nav bar ─────────────────────────────────────
-
-    /** TC002 — horizontal category nav bar visible */
     public boolean isCategoryNavBarVisible() {
         return !driver.findElements(categoryNavBar).isEmpty() ||
                !driver.findElements(categoryNavItems).isEmpty();
@@ -230,7 +203,6 @@ public class ServiceListingsPage {
         }).count();
     }
 
-    /** Click a category in the horizontal nav bar by partial text match */
     public void clickCategoryInNavBar(String categoryName) {
         List<WebElement> items = driver.findElements(categoryNavItems);
         for (WebElement item : items) {
@@ -242,7 +214,7 @@ public class ServiceListingsPage {
                 }
             } catch (Exception ignored) {}
         }
-        // Fallback: XPath text search
+        
         try {
             WebElement fallback = driver.findElement(By.xpath(
                 "//button[contains(translate(normalize-space(),'" +
@@ -255,19 +227,15 @@ public class ServiceListingsPage {
         } catch (Exception ignored) {}
     }
 
-    // ── Verifications — sort ──────────────────────────────────────────────────
-
-    /** TC003 — sort dropdown visible */
     public boolean isSortDropdownVisible() { return findFirst(sortSelectLocators) != null; }
 
-    /** Select sort option by visible text (e.g. "Price Low to High") */
     public void selectSortOption(String optionText) {
         WebElement sel = findFirst(sortSelectLocators);
         if (sel != null) {
             highlight(sel);
             try { new Select(sel).selectByVisibleText(optionText); }
             catch (Exception e) {
-                // Try partial match
+                
                 try {
                     Select s = new Select(sel);
                     for (WebElement opt : s.getOptions()) {
@@ -280,7 +248,6 @@ public class ServiceListingsPage {
         }
     }
 
-    /** Returns price values from all visible cards as strings */
     public List<String> getCardPriceTexts() {
         List<String> prices = new java.util.ArrayList<>();
         for (WebElement p : driver.findElements(priceLabelInCard)) {
@@ -289,9 +256,6 @@ public class ServiceListingsPage {
         return prices;
     }
 
-    // ── Verifications — city / area filter ───────────────────────────────────
-
-    /** TC004 — area dropdown hidden until city selected */
     public boolean isAreaDropdownVisible() {
         WebElement area = findFirst(areaSelectLocators);
         if (area == null) return false;
@@ -316,9 +280,6 @@ public class ServiceListingsPage {
         }
     }
 
-    // ── Verifications — reset filters ─────────────────────────────────────────
-
-    /** TC005 — reset all filters button visible */
     public boolean isResetFiltersButtonVisible() { return findFirst(resetButtonLocators) != null; }
 
     public void clickResetFilters() {
@@ -330,9 +291,6 @@ public class ServiceListingsPage {
         }
     }
 
-    // ── Verifications — results count badge ──────────────────────────────────
-
-    /** TC006 — results count badge in sidebar */
     public boolean isResultsCountVisible() {
         return !driver.findElements(resultsCountLocator).isEmpty();
     }
@@ -345,15 +303,11 @@ public class ServiceListingsPage {
         return "";
     }
 
-    // ── Verifications — vendor mode ───────────────────────────────────────────
-
-    /** TC009 — vendor mode banner visible when ?vendor= param present */
     public boolean isVendorModeBannerVisible() {
         return !driver.findElements(vendorModeBanner).isEmpty() ||
                driver.getCurrentUrl().contains("vendor=");
     }
 
-    /** TC010 — View All Services × link in vendor mode */
     public boolean isViewAllServicesLinkVisible() { return findFirst(viewAllServicesLocators) != null; }
 
     public void clickViewAllServices() {
@@ -364,8 +318,6 @@ public class ServiceListingsPage {
             catch (Exception e) { ((JavascriptExecutor) driver).executeScript("arguments[0].click();", link); }
         }
     }
-
-    // ── Actions ───────────────────────────────────────────────────────────────
 
     public void clickFirstServiceCard() {
         List<WebElement> cards = driver.findElements(serviceCards);

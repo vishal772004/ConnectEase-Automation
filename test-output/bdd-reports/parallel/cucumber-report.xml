@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="369.975" tests="31" skipped="0" failures="3" errors="0">
+<testcase classname="CT_REG_Auth_API - Auth API Regression Tests" name="Register with existing email returns 400" time="17.503">
+<system-out><![CDATA[
+Given the Auth API is available at "https://connectease-1.onrender.com".....passed
+When the client sends a POST to "/api/auth/signup" with valid credentials...passed
+Then the API response status should be 400..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_Auth_API - Auth API Regression Tests" name="Login returns error body on bad credentials" time="16.91">
+<system-out><![CDATA[
+Given the Auth API is available at "https://connectease-1.onrender.com".....passed
+When the client sends a POST to "/api/auth/signin" with invalid credentials.passed
+Then the response body should contain an error message......................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_Auth_API - Auth API Regression Tests" name="Register API returns 201 with new user" time="24.56">
+<system-out><![CDATA[
+Given the Auth API is available at "https://connectease-1.onrender.com".....passed
+When the client sends a POST to "/api/auth/signup" with new user credentials.passed
+Then the API response status should be 201..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_AIChat - AI Chat Regression Tests" name="AI Chat responds to a user query" time="56.084">
+<system-out><![CDATA[
+Given the user is logged in as a customer...................................passed
+And the user navigates to the AI Chat page..................................passed
+When the user asks AI Chat "What services do you offer?"....................passed
+Then the AI Chat should respond to the first query..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_Chat - Real-Time Chat Regression Tests" name="User can send a message via Chat with Vendor on a service detail page" time="87.329">
+<failure type="org.openqa.selenium.TimeoutException" message="Expected condition failed: waiting for com.cts.connectease.bdd.stepdefs.ui.ChatStepDefs$$Lambda/0x0000020e5e61d198@798d2837 (tried for 45 second(s) with 500 milliseconds interval)
+Build info: version: '4.18.1', revision: 'b1d3319b48'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 148.0.7778.97, chrome: {chromedriverVersion: 148.0.7778.178 (d096af1c9e9..., userDataDir: C:\Users\2479773\AppData\Lo...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56434}, goog:processID: 14844, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56434/devtoo..., se:cdpVersion: 148.0.7778.97, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 5bc7366221a2d5a0290792579aa0ff1b">
+<![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.cts.connectease.bdd.stepdefs.ui.ChatStepDefs$$Lambda/0x0000020e5e61d198@798d2837 (tried for 45 second(s) with 500 milliseconds interval)
+Build info: version: '4.18.1', revision: 'b1d3319b48'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 148.0.7778.97, chrome: {chromedriverVersion: 148.0.7778.178 (d096af1c9e9..., userDataDir: C:\Users\2479773\AppData\Lo...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56434}, goog:processID: 14844, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:56434/devtoo..., se:cdpVersion: 148.0.7778.97, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 5bc7366221a2d5a0290792579aa0ff1b
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.cts.connectease.bdd.stepdefs.ui.ChatStepDefs.theUserSendsAMessage(ChatStepDefs.java:74)
+	at ✽.the user sends a message "Hello BDD Test"(file:///C:/Users/2479773/OneDrive%20-%20Cognizant/Desktop/Final_Testing/ConnectEase-Automation/src/test/resources/features/regression/ui/CT_REG_Chat.feature:10)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the user is logged in as a customer...................................passed
+And the user is on a service detail page....................................passed
+When the user clicks Chat with Vendor.......................................passed
+Then the chat panel should be open..........................................passed
+When the user sends a message "Hello BDD Test"..............................failed
+Then the message should appear in the chat window...........................skipped
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_CommunityForum - Community Forum Regression Tests" name="Logged-in user can share a new story" time="70.768">
+<system-out><![CDATA[
+Given the user is logged in as a customer...................................passed
+And the user is on the community forum page.................................passed
+When the user creates a new forum post with title "BDD Test Post"...........passed
+Then the new post should appear in the forum................................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_Login - Login Regression Tests" name="Customer logout redirects to login page" time="14.464">
+<system-out><![CDATA[
+Given the user is logged in as a customer...................................passed
+When the user clicks the logout button......................................passed
+Then the user should be redirected to the login page........................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_Login - Login Regression Tests" name="Vendor logout redirects to login page" time="21.216">
+<system-out><![CDATA[
+Given the user is logged in as a vendor.....................................passed
+When the user clicks the logout button......................................passed
+Then the user should be redirected to the login page........................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_Login - Login Regression Tests" name="Unauthenticated access to chats page is redirected to login" time="11.174">
+<system-out><![CDATA[
+Given the user is not logged in.............................................passed
+When the user navigates directly to "/chats"................................passed
+Then the browser URL should contain "/login"................................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_Login - Login Regression Tests" name="Unauthenticated access to vendor dashboard is guarded" time="58.699">
+<failure type="org.openqa.selenium.TimeoutException" message="Expected condition failed: waiting for com.cts.connectease.bdd.stepdefs.ui.LoginStepDefs$$Lambda/0x0000020e5e569000@794731e (tried for 45 second(s) with 500 milliseconds interval)
+Build info: version: '4.18.1', revision: 'b1d3319b48'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 148.0.7778.97, chrome: {chromedriverVersion: 148.0.7778.178 (d096af1c9e9..., userDataDir: C:\Users\2479773\AppData\Lo...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64550}, goog:processID: 20496, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64550/devtoo..., se:cdpVersion: 148.0.7778.97, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3d817b5f316f2c7230d193f3649f8039">
+<![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.cts.connectease.bdd.stepdefs.ui.LoginStepDefs$$Lambda/0x0000020e5e569000@794731e (tried for 45 second(s) with 500 milliseconds interval)
+Build info: version: '4.18.1', revision: 'b1d3319b48'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 148.0.7778.97, chrome: {chromedriverVersion: 148.0.7778.178 (d096af1c9e9..., userDataDir: C:\Users\2479773\AppData\Lo...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:64550}, goog:processID: 20496, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:64550/devtoo..., se:cdpVersion: 148.0.7778.97, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3d817b5f316f2c7230d193f3649f8039
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.cts.connectease.bdd.stepdefs.ui.LoginStepDefs.theBrowserUrlShouldContain(LoginStepDefs.java:101)
+	at ✽.the browser URL should contain "/login"(file:///C:/Users/2479773/OneDrive%20-%20Cognizant/Desktop/Final_Testing/ConnectEase-Automation/src/test/resources/features/regression/ui/CT_REG_Login.feature:26)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the user is not logged in.............................................passed
+When the user navigates directly to "/vendor/dashboard".....................passed
+Then the browser URL should contain "/login"................................failed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_ServiceListings - Service Listings Regression Tests" name="Search by keyword returns results" time="33.875">
+<system-out><![CDATA[
+Given the user is logged in as a customer...................................passed
+And the user is on the service listings page................................passed
+When the user searches for a service by keyword "plumb".....................passed
+Then search results containing "plumb" should appear........................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_ServiceListings - Service Listings Regression Tests" name="Sort listings by price" time="61.788">
+<system-out><![CDATA[
+Given the user is logged in as a customer...................................passed
+And the user is on the service listings page................................passed
+When the user sorts listings by "price".....................................passed
+Then listings should be sorted accordingly..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_Signup - Signup Regression Tests" name="Signup with duplicate email shows error" time="16.408">
+<system-out><![CDATA[
+Given the user is on the signup page........................................passed
+When the user enters an already registered email "vishal.user@gmail.com"....passed
+Then a duplicate email error should be displayed............................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_Signup - Signup Regression Tests" name="Signup with password too short shows error" time="14.457">
+<system-out><![CDATA[
+Given the user is on the signup page........................................passed
+When the user enters a password "123" that is too short.....................passed
+Then a password length error should be displayed............................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_Signup - Signup Regression Tests" name="Signup with invalid phone shows error" time="17.485">
+<system-out><![CDATA[
+Given the user is on the signup page........................................passed
+When the user enters an invalid phone number "175725783"....................passed
+Then a phone number error should be displayed...............................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_REG_VendorDashboard - Vendor Dashboard Regression Tests" name="Vendor can create a new service listing" time="133.087">
+<system-out><![CDATA[
+Given the user is logged in as a vendor.....................................passed
+And the vendor is on the vendor dashboard...................................passed
+When the vendor fills in and submits the new service form...................passed
+Then the new service should appear in the listings..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_Auth_API - Auth API Smoke Tests" name="Login API returns 200 with valid credentials" time="16.742">
+<system-out><![CDATA[
+Given the Auth API is available at "https://connectease-1.onrender.com".....passed
+When the client sends a POST to "/api/auth/signin" with valid credentials...passed
+Then the API response status should be 200..................................passed
+And the response body should contain a uid..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_Auth_API - Auth API Smoke Tests" name="Login API returns 401 with invalid credentials" time="20.672">
+<system-out><![CDATA[
+Given the Auth API is available at "https://connectease-1.onrender.com".....passed
+When the client sends a POST to "/api/auth/signin" with invalid credentials.passed
+Then the API response status should be 401..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_Auth_API - Auth API Smoke Tests" name="Login API returns 401 with empty credentials" time="13.565">
+<system-out><![CDATA[
+Given the Auth API is available at "https://connectease-1.onrender.com".....passed
+When the client sends a POST to "/api/auth/signin" with missing fields......passed
+Then the API response status should be 401..................................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_HomePage - Home Page Smoke Tests" name="Service category cards are displayed on home page" time="13.946">
+<system-out><![CDATA[
+Given the user is logged in as a customer...................................passed
+And the user is on the home page............................................passed
+Then service category cards should be displayed.............................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_HomePage - Home Page Smoke Tests" name="Home page hero section is visible after login" time="15.843">
+<system-out><![CDATA[
+Given the user is logged in as a customer...................................passed
+And the user is on the home page............................................passed
+Then the hero section should be visible.....................................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_Login - Login Page Smoke Tests" name="Successful customer login" time="13.749">
+<system-out><![CDATA[
+Given the user is on the login page.........................................passed
+When the user logs in with email "vishal.user@gmail.com" and password "123456789".passed
+Then the user should be redirected to the home page.........................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_Login - Login Page Smoke Tests" name="Login with invalid credentials shows error" time="14.235">
+<system-out><![CDATA[
+Given the user is on the login page.........................................passed
+When the user logs in with email "vishal.user@gmail.com" and password "wrongpass".passed
+Then an error message should be displayed on login..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_Login - Login Page Smoke Tests" name="Successful vendor login" time="15.81">
+<system-out><![CDATA[
+Given the user is on the login page.........................................passed
+When the user logs in with email "vishal.vendor@gmail.com" and password "123456789".passed
+Then the user should be redirected to the home page.........................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_ServiceListings - Service Listings Smoke Tests" name="Service listing cards are displayed" time="17.052">
+<system-out><![CDATA[
+Given the user is logged in as a customer...................................passed
+And the user is on the service listings page................................passed
+Then service listing cards should be displayed..............................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_ServiceListings - Service Listings Smoke Tests" name="Clicking a listing card navigates to detail page" time="16.247">
+<system-out><![CDATA[
+Given the user is logged in as a customer...................................passed
+And the user is on the service listings page................................passed
+When the user clicks on the first service listing card......................passed
+Then the user should be navigated to a service detail page..................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_Signup - Signup Page Smoke Tests" name="Successful signup with valid details" time="60.859">
+<failure type="org.openqa.selenium.TimeoutException" message="Expected condition failed: waiting for com.cts.connectease.bdd.stepdefs.ui.SignupStepDefs$$Lambda/0x0000020e5e71ddb8@79b53b3 (tried for 45 second(s) with 500 milliseconds interval)
+Build info: version: '4.18.1', revision: 'b1d3319b48'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 148.0.7778.97, chrome: {chromedriverVersion: 148.0.7778.178 (d096af1c9e9..., userDataDir: C:\Users\2479773\AppData\Lo...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63902}, goog:processID: 19820, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63902/devtoo..., se:cdpVersion: 148.0.7778.97, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 691b4c2c970c00b3cef09d79d817f5a6">
+<![CDATA[org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.cts.connectease.bdd.stepdefs.ui.SignupStepDefs$$Lambda/0x0000020e5e71ddb8@79b53b3 (tried for 45 second(s) with 500 milliseconds interval)
+Build info: version: '4.18.1', revision: 'b1d3319b48'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '21.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 148.0.7778.97, chrome: {chromedriverVersion: 148.0.7778.178 (d096af1c9e9..., userDataDir: C:\Users\2479773\AppData\Lo...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:63902}, goog:processID: 19820, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:63902/devtoo..., se:cdpVersion: 148.0.7778.97, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 691b4c2c970c00b3cef09d79d817f5a6
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at com.cts.connectease.bdd.stepdefs.ui.SignupStepDefs.theUserShouldBeRedirectedToTheHomePage(SignupStepDefs.java:42)
+	at ✽.the user should be redirected to the home page after signup(file:///C:/Users/2479773/OneDrive%20-%20Cognizant/Desktop/Final_Testing/ConnectEase-Automation/src/test/resources/features/smoke/ui/CT_SMOKE_Signup.feature:9)
+]]>
+</failure>
+<system-out><![CDATA[
+Given the user navigates to the signup page.................................passed
+When the user fills in valid signup details with name "BDD User" phone "9876543210" email "bdd_smoke_user@test.com" and password "BDD@1234".passed
+And the user submits the signup form........................................passed
+Then the user should be redirected to the home page after signup............failed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_Signup - Signup Page Smoke Tests" name="Signup page loads successfully" time="14.739">
+<system-out><![CDATA[
+Given the user navigates to the signup page.................................passed
+Then validation error messages should appear on the signup form.............passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_Signup - Signup Page Smoke Tests" name="Signup form shows errors when empty" time="72.257">
+<system-out><![CDATA[
+Given the user is on the signup page........................................passed
+When the user submits the signup form without filling any fields............passed
+Then validation error messages should appear on the signup form.............passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_VendorDashboard - Vendor Dashboard Smoke Tests" name="Vendor dashboard loads for a logged-in vendor" time="45.496">
+<system-out><![CDATA[
+Given the user is logged in as a vendor.....................................passed
+And the vendor is on the vendor dashboard...................................passed
+Then the vendor dashboard should load successfully..........................passed
+]]></system-out>
+</testcase>
+<testcase classname="CT_SMOKE_VendorDashboard - Vendor Dashboard Smoke Tests" name="Vendor listings are visible on dashboard" time="59.767">
+<system-out><![CDATA[
+Given the user is logged in as a vendor.....................................passed
+And the vendor is on the vendor dashboard...................................passed
+Then the vendor's service listings should be visible........................passed
+]]></system-out>
+</testcase>
+</testsuite>

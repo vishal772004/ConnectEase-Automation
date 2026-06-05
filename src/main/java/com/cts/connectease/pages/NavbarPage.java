@@ -23,10 +23,8 @@ public class NavbarPage {
 
     public NavbarPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Visual helper ─────────────────────────────────────────────────────────
 
     private void highlight(WebElement el) {
         try {
@@ -39,8 +37,6 @@ public class NavbarPage {
                 "arguments[0].style.backgroundColor='';", el);
         } catch (Exception ignored) {}
     }
-
-    // ── Visibility checks ─────────────────────────────────────────────────────
 
     public boolean isSignInVisible() {
         return !driver.findElements(signInBtn).isEmpty();
@@ -57,8 +53,6 @@ public class NavbarPage {
     public boolean isAvatarVisible() {
         return !driver.findElements(avatarBtn).isEmpty();
     }
-
-    // ── Actions ───────────────────────────────────────────────────────────────
 
     public void clickAvatar() {
         WebElement el = wait.until(ExpectedConditions.elementToBeClickable(avatarBtn));

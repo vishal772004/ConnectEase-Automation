@@ -61,8 +61,7 @@ public class LoginStepDefs {
         ctx.loginPage.enterEmail(ctx.CUSTOMER_EMAIL);
         ctx.loginPage.enterPassword(ctx.CUSTOMER_PASSWORD);
         ctx.loginPage.clickSignIn();
-        // 90 s: Render.com free-tier backend takes 50-60 s to cold-start on the first request.
-        // Also accept BASE_URL without trailing slash (Angular sometimes lands there).
+        
         new WebDriverWait(ctx.driver, Duration.ofSeconds(90))
                 .until(d -> {
                     String url = d.getCurrentUrl();

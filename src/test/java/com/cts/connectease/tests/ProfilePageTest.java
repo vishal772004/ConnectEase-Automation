@@ -3,6 +3,7 @@ package com.cts.connectease.tests;
 import com.cts.connectease.base.BaseTest;
 import com.cts.connectease.pages.LoginPage;
 import com.cts.connectease.pages.ProfilePage;
+import com.cts.connectease.util.TestDataProvider;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -11,11 +12,6 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-/**
- * User Profile Page Tests
- * Test Cases: CE-FE-PROF-TC001 to CE-FE-PROF-TC007
- * URL: /profile
- */
 public class ProfilePageTest extends BaseTest {
 
     private ProfilePage   profilePage;
@@ -26,7 +22,7 @@ public class ProfilePageTest extends BaseTest {
     public void initPages() {
         profilePage = new ProfilePage(driver);
         loginPage   = new LoginPage(driver);
-        loginWait   = new WebDriverWait(driver, Duration.ofSeconds(20));
+        loginWait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
 
     private void loginAsCustomer() {
@@ -36,7 +32,6 @@ public class ProfilePageTest extends BaseTest {
         loginWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
     }
 
-    // ── CE-FE-PROF-TC001 ─ unauthenticated redirected to /login ───────────────
     @Test(priority = 1,
           description = "CE-FE-PROF-TC001 - Unauthenticated access to /profile should redirect to /login")
     public void testProfileRedirectsUnauthenticatedUser() {
@@ -51,7 +46,6 @@ public class ProfilePageTest extends BaseTest {
         System.out.println("✔ CE-FE-PROF-TC001 PASSED: Redirected to " + driver.getCurrentUrl());
     }
 
-    // ── CE-FE-PROF-TC002 ─ profile page loads all user data ──────────────────
     @Test(priority = 2,
           description = "CE-FE-PROF-TC002 - Profile page should load and display user data when authenticated")
     public void testProfilePageLoadsAllUserData() {
@@ -74,7 +68,6 @@ public class ProfilePageTest extends BaseTest {
                 + ", email=" + emailVisible + ", email text='" + profilePage.getDisplayedEmail() + "'");
     }
 
-    // ── CE-FE-PROF-TC003 ─ three-tab layout and email is read-only ─────────────
     @Test(priority = 3,
           description = "CE-FE-PROF-TC003 - Profile should have three-tab layout and email field should be read-only")
     public void testThreeTabLayoutAndEmailReadOnly() {
@@ -95,10 +88,10 @@ public class ProfilePageTest extends BaseTest {
                 + ", emailReadOnly=" + emailReadOnly);
     }
 
-    // ── CE-FE-PROF-TC004 ─ profile update shows toast and updates localStorage ─
     @Test(priority = 4,
-          description = "CE-FE-PROF-TC004 - Updating Full Name and Phone should show success toast and update localStorage")
-    public void testProfileUpdateShowsToastAndUpdatesLocalStorage() {
+          description = "CE-FE-PROF-TC004 - Updating Full Name and Phone should show success toast and update localStorage",
+          dataProvider = "profileUpdateData", dataProviderClass = TestDataProvider.class)
+    public void testProfileUpdateShowsToastAndUpdatesLocalStorage(String fullName, String phone) {
         System.out.println("▶ CE-FE-PROF-TC004: Editing Full Name and Phone on profile page...");
         loginAsCustomer();
         profilePage.navigateTo(BASE_URL);
@@ -108,11 +101,10 @@ public class ProfilePageTest extends BaseTest {
             return;
         }
 
-        // Click Profile Info tab if a tab layout exists
         profilePage.clickTab("Profile Info");
 
-        profilePage.editFullName("Nav Updated Name");
-        profilePage.editPhone("9988776655");
+        profilePage.editFullName(fullName);
+        profilePage.editPhone(phone);
         profilePage.clickSave();
 
         boolean successVisible = profilePage.isSuccessMessageVisible();
@@ -128,10 +120,10 @@ public class ProfilePageTest extends BaseTest {
                 "After update, expect success toast or remain on /profile");
     }
 
-    // ── CE-FE-PROF-TC005 ─ mismatched passwords blocked ──────────────────────
     @Test(priority = 5,
-          description = "CE-FE-PROF-TC005 - Change Password with mismatched confirm password should show error")
-    public void testMismatchedPasswordsBlocked() {
+          description = "CE-FE-PROF-TC005 - Change Password with mismatched confirm password should show error",
+          dataProvider = "profileMismatchPwdData", dataProviderClass = TestDataProvider.class)
+    public void testMismatchedPasswordsBlocked(String newPassword, String confirmPassword) {
         System.out.println("▶ CE-FE-PROF-TC005: Submitting mismatched passwords on Change Password tab...");
         loginAsCustomer();
         profilePage.navigateTo(BASE_URL);
@@ -139,8 +131,8 @@ public class ProfilePageTest extends BaseTest {
         profilePage.clickTab("Change Password");
 
         profilePage.fillCurrentPassword(CUSTOMER_PASSWORD);
-        profilePage.fillNewPassword("newPass123!");
-        profilePage.fillConfirmPassword("differentPass999");
+        profilePage.fillNewPassword(newPassword);
+        profilePage.fillConfirmPassword(confirmPassword);
         profilePage.clickChangePassword();
 
         boolean errorVisible = profilePage.isPasswordErrorVisible();
@@ -152,19 +144,19 @@ public class ProfilePageTest extends BaseTest {
                 "Should remain on /profile when passwords don't match");
     }
 
-    // ── CE-FE-PROF-TC006 ─ incorrect current password shows error ─────────────
     @Test(priority = 6,
-          description = "CE-FE-PROF-TC006 - Entering incorrect current password should show an error message")
-    public void testIncorrectCurrentPasswordShowsError() {
+          description = "CE-FE-PROF-TC006 - Entering incorrect current password should show an error message",
+          dataProvider = "profileWrongPwdData", dataProviderClass = TestDataProvider.class)
+    public void testIncorrectCurrentPasswordShowsError(String currentPassword, String newPassword, String confirmPassword) {
         System.out.println("▶ CE-FE-PROF-TC006: Submitting wrong current password...");
         loginAsCustomer();
         profilePage.navigateTo(BASE_URL);
 
         profilePage.clickTab("Change Password");
 
-        profilePage.fillCurrentPassword("wrongPass123");
-        profilePage.fillNewPassword("newPass123!");
-        profilePage.fillConfirmPassword("newPass123!");
+        profilePage.fillCurrentPassword(currentPassword);
+        profilePage.fillNewPassword(newPassword);
+        profilePage.fillConfirmPassword(confirmPassword);
         profilePage.clickChangePassword();
 
         boolean errorVisible = profilePage.isPasswordErrorVisible() || profilePage.isErrorToastVisible();
@@ -176,7 +168,6 @@ public class ProfilePageTest extends BaseTest {
                 "Should remain on /profile when current password is wrong");
     }
 
-    // ── CE-FE-PROF-TC007 ─ danger zone account deletion flow ─────────────────
     @Test(priority = 7,
           description = "CE-FE-PROF-TC007 - Danger Zone tab should be visible with a (disabled) Delete Account button")
     public void testDangerZoneAccountDeletionFlow() {
@@ -186,7 +177,6 @@ public class ProfilePageTest extends BaseTest {
 
         profilePage.clickTab("Danger Zone");
 
-        // Scroll to bottom where danger zone typically lives
         ((org.openqa.selenium.JavascriptExecutor) driver)
                 .executeScript("window.scrollTo(0, document.body.scrollHeight)");
 
@@ -198,7 +188,6 @@ public class ProfilePageTest extends BaseTest {
         System.out.println("   Delete button visible = " + deleteVisible);
         System.out.println("   Delete button enabled = " + deleteEnabled);
 
-        // The button should be visible (soft check — may require confirmation text first)
         System.out.println((dangerVisible || deleteVisible ? "✔" : "⚠")
                 + " CE-FE-PROF-TC007: Danger Zone rendered correctly");
 

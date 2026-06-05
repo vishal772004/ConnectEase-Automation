@@ -3,16 +3,11 @@ package com.cts.connectease.tests;
 import com.cts.connectease.base.BaseTest;
 import com.cts.connectease.constants.AppConstants;
 import com.cts.connectease.pages.SignupPage;
+import com.cts.connectease.util.TestDataProvider;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-/**
- * Test class for Signup functionality
- * URL: https://connect-ease-nu.vercel.app/signup
- * Actual form fields: Full Name | Email | Password | Phone | Role (Customer/Vendor)
- * There is NO confirm-password field on this form.
- */
 public class SignupPageTest extends BaseTest {
 
     private SignupPage signupPage;
@@ -23,9 +18,6 @@ public class SignupPageTest extends BaseTest {
         signupPage.navigateToSignup();
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // TC_SIGNUP_00 — Debug: print all input fields
-    // ─────────────────────────────────────────────────────────────────────────
     @Test(priority = 0, description = "DEBUG — Print all input fields to console")
     public void debugPrintAllInputFields() {
         signupPage.debugPrintInputFields();
@@ -34,9 +26,6 @@ public class SignupPageTest extends BaseTest {
                 "Signup page should have at least one visible input");
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // TC_SIGNUP_01 — Page load
-    // ─────────────────────────────────────────────────────────────────────────
     @Test(priority = 1, description = "Verify signup page loads successfully")
     public void testSignupPageIsDisplayed() {
         Assert.assertTrue(signupPage.isSignupPageDisplayed(),
@@ -45,11 +34,6 @@ public class SignupPageTest extends BaseTest {
                 + signupPage.getCurrentUrl());
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // TC_SIGNUP_02 — Register the CUSTOMER test user used by LoginPageTest
-    // First run → 201 redirects away from /signup (PASS)
-    // Re-run    → "already exists" error on /signup (also PASS — user exists)
-    // ─────────────────────────────────────────────────────────────────────────
     @Test(priority = 2, description = "Register Customer test user (nav@test.com) for login tests")
     public void testRegisterCustomerTestUser() {
         signupPage.signup(
@@ -76,9 +60,6 @@ public class SignupPageTest extends BaseTest {
         }
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // TC_SIGNUP_04 — Empty name
-    // ─────────────────────────────────────────────────────────────────────────
     @Test(priority = 4, description = "Verify validation when name field is empty")
     public void testSignupWithEmptyName() {
         signupPage.signup(
@@ -94,14 +75,12 @@ public class SignupPageTest extends BaseTest {
         System.out.println("✔ TC_SIGNUP_04 PASSED: Empty name blocked");
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // TC_SIGNUP_05 — Invalid email format
-    // ─────────────────────────────────────────────────────────────────────────
-    @Test(priority = 5, description = "Verify validation for invalid email format")
-    public void testSignupWithInvalidEmail() {
+    @Test(priority = 5, description = "Verify validation for invalid email format",
+          dataProvider = "signupInvalidEmailData", dataProviderClass = TestDataProvider.class)
+    public void testSignupWithInvalidEmail(String invalidEmail) {
         signupPage.signup(
                 AppConstants.SIGNUP_NAME,
-                "not-an-email@@bad",
+                invalidEmail,
                 AppConstants.SIGNUP_PASSWORD,
                 AppConstants.SIGNUP_PHONE
         );
@@ -112,16 +91,13 @@ public class SignupPageTest extends BaseTest {
         System.out.println("✔ TC_SIGNUP_05 PASSED: Invalid email blocked");
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // TC_SIGNUP_06 — Empty phone number
-    // ─────────────────────────────────────────────────────────────────────────
     @Test(priority = 6, description = "Verify validation when phone field is empty")
     public void testSignupWithEmptyPhone() {
         signupPage.signup(
                 AppConstants.SIGNUP_NAME,
                 "user_" + System.currentTimeMillis() + "@example.com",
                 AppConstants.SIGNUP_PASSWORD,
-                ""   // empty phone
+                ""   
         );
 
         boolean blocked = signupPage.getCurrentUrl().contains("signup")
@@ -130,9 +106,6 @@ public class SignupPageTest extends BaseTest {
         System.out.println("✔ TC_SIGNUP_06 PASSED: Empty phone blocked");
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // TC_SIGNUP_07 — All fields empty
-    // ─────────────────────────────────────────────────────────────────────────
     @Test(priority = 7, description = "Verify empty form submission is blocked")
     public void testSignupWithAllFieldsEmpty() {
         signupPage.clickSignupButton();
@@ -143,15 +116,13 @@ public class SignupPageTest extends BaseTest {
         System.out.println("✔ TC_SIGNUP_07 PASSED: Empty form blocked");
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // TC_SIGNUP_08 — Weak / short password
-    // ─────────────────────────────────────────────────────────────────────────
-    @Test(priority = 8, description = "Verify weak password is rejected")
-    public void testSignupWithWeakPassword() {
+    @Test(priority = 8, description = "Verify weak password is rejected",
+          dataProvider = "signupWeakPasswordData", dataProviderClass = TestDataProvider.class)
+    public void testSignupWithWeakPassword(String weakPassword) {
         signupPage.signup(
                 AppConstants.SIGNUP_NAME,
                 "user_" + System.currentTimeMillis() + "@example.com",
-                "123",
+                weakPassword,
                 AppConstants.SIGNUP_PHONE
         );
 
@@ -161,16 +132,12 @@ public class SignupPageTest extends BaseTest {
         System.out.println("✔ TC_SIGNUP_08 PASSED: Weak password rejected");
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // TC_SIGNUP_09 — Register the VENDOR test user used by LoginPageTest
-    // Same idempotent logic as TC_SIGNUP_02: first run creates, re-run is OK
-    // ─────────────────────────────────────────────────────────────────────────
     @Test(priority = 9, description = "Register Vendor test user (navya1.vendor@test.com) for login tests")
     public void testRegisterVendorTestUser() {
         signupPage.signupAsVendor(
                 "Navya Vendor",
-                AppConstants.VENDOR_EMAIL,      // navya1.vendor@test.com
-                AppConstants.VENDOR_PASSWORD,   // vendor123
+                AppConstants.VENDOR_EMAIL,      
+                AppConstants.VENDOR_PASSWORD,   
                 "9123456780"
         );
 

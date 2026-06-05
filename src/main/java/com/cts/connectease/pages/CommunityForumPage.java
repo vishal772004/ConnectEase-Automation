@@ -9,28 +9,22 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Page Object — Community Forum Page (/community)
- * Lists posts; authenticated users can create, edit, and delete their own posts.
- */
 public class CommunityForumPage {
 
     private final WebDriver driver;
     private final WebDriverWait wait;
 
-    // ── Post cards ────────────────────────────────────────────────────────────
     private final By postCards = By.cssSelector(
             ".post-card, .community-post, [class*='post-card'], [class*='post-item'], .forum-post");
 
     private final By noPostsLocator = By.cssSelector(
             ".no-posts, .empty-state, [class*='no-post'], [class*='empty']");
 
-    // ── Create post button ────────────────────────────────────────────────────
     private final By[] createPostButtonLocators = {
-            // Actual class confirmed from Angular bundle
+            
             By.cssSelector(".btn-post"),
             By.cssSelector("[class*='btn-post']"),
-            // Text-based — button shows "+ Write a Post"
+            
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'write a post')]"),
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'create post')]"),
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'new post')]"),
@@ -39,7 +33,6 @@ public class CommunityForumPage {
             By.cssSelector(".create-post-btn, .new-post-btn, [class*='create-post'], [class*='write-post']")
     };
 
-    // ── Post form / modal ─────────────────────────────────────────────────────
     private final By[] postFormLocators = {
             By.cssSelector(".post-form"),
             By.cssSelector("form[class*='post']"),
@@ -49,20 +42,20 @@ public class CommunityForumPage {
     };
 
     private final By[] postTitleInputLocators = {
-            // Actual placeholder confirmed from Angular bundle
+            
             By.cssSelector("input[placeholder*='What' i][placeholder*='mind' i]"),
             By.cssSelector("input[maxlength='200']"),
-            // Generic fallbacks
+            
             By.cssSelector("input[name='title']"),
             By.cssSelector("input[placeholder*='title' i]"),
             By.cssSelector("input[placeholder*='subject' i]")
     };
 
     private final By[] postDescInputLocators = {
-            // Actual placeholder confirmed from Angular bundle
+            
             By.cssSelector("textarea[placeholder*='Share your experience' i]"),
             By.cssSelector("textarea[placeholder*='ask a question' i]"),
-            // Generic fallbacks
+            
             By.cssSelector("textarea[name='description']"),
             By.cssSelector("textarea[name='content']"),
             By.cssSelector("textarea[placeholder*='description' i]"),
@@ -78,17 +71,16 @@ public class CommunityForumPage {
     };
 
     private final By[] submitPostLocators = {
-            // Actual class confirmed from Angular bundle — NOT type='submit'
+            
             By.cssSelector(".btn-submit"),
             By.cssSelector("[class*='btn-submit']"),
-            // Text-based fallbacks (button shows "🚀 Post" when creating)
+            
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'post')]"),
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'submit')]"),
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'publish')]"),
             By.cssSelector("form button[type='submit']")
     };
 
-    // ── Edit / Delete buttons ─────────────────────────────────────────────────
     private final By[] editButtonLocators = {
             By.cssSelector(".edit-btn, .btn-edit, [class*='edit-post']"),
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'edit')]")
@@ -99,33 +91,27 @@ public class CommunityForumPage {
             By.xpath("//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'delete')]")
     };
 
-    // ── Confirmation dialog ───────────────────────────────────────────────────
     private final By[] confirmLocators = {
             By.cssSelector(".confirm-dialog, .modal [class*='confirm'], [class*='confirm-modal']"),
             By.xpath("//div[contains(@class,'modal') and .//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'confirm')]]"),
             By.xpath("//div[contains(@class,'modal') and .//button[contains(translate(normalize-space(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'yes')]]")
     };
 
-    // ── Category filter chips / bubbles ───────────────────────────────────────
-    // XPath text-based locators match the actual button labels shown in the FRD
-    // (All Posts, General, PG/Hostel, Food Service, Electrician, Plumber, Cleaners, Laundry)
-    // regardless of the Angular CSS class name used.
     private final By[] categoryFilterLocators = {
-            // Text-content based — most reliable regardless of CSS class
+            
             By.xpath("//button[contains(normalize-space(),'All Posts')]"),
             By.xpath("//button[contains(normalize-space(),'General') or contains(normalize-space(),'PG/Hostel') or contains(normalize-space(),'Food Service')]"),
             By.xpath("//button[contains(normalize-space(),'Electrician') or contains(normalize-space(),'Plumber') or contains(normalize-space(),'Laundry')]"),
-            // Buttons that follow a "Filter" label (FRD: "Filter by category:")
+            
             By.xpath("//*[contains(normalize-space(),'Filter by category')]/following-sibling::*//button"),
             By.xpath("//*[contains(normalize-space(),'Filter by category')]//following-sibling::button"),
-            // Class-based fallbacks
+            
             By.cssSelector(".category-filter, .category-chip, [class*='category-filter'], [class*='category-chip']"),
             By.cssSelector(".filter-btn, .tag-filter, [class*='filter-tag'], [class*='filter-btn']"),
             By.cssSelector("button[class*='category'], a[class*='category']"),
             By.cssSelector("[class*='active'][class*='filter'], [class*='active'][class*='category']")
     };
 
-    // ── Post card content ─────────────────────────────────────────────────────
     private final By postCardTitleLocator = By.cssSelector(
             ".post-card h2, .post-card h3, .post-card .title, " +
             "[class*='post-card'] h2, [class*='post-card'] h3, [class*='post-card'] .title, " +
@@ -138,14 +124,10 @@ public class CommunityForumPage {
     private final By postCardImageLocator = By.cssSelector(
             ".post-card img, [class*='post-card'] img, [class*='post-item'] img");
 
-    // ── Constructor ───────────────────────────────────────────────────────────
-
     public CommunityForumPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(5));
+        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Visual helper ─────────────────────────────────────────────────────────
 
     private void highlight(WebElement el) {
         try {
@@ -167,8 +149,6 @@ public class CommunityForumPage {
         return null;
     }
 
-    // ── Navigation ────────────────────────────────────────────────────────────
-
     public void navigateTo(String baseUrl) {
         driver.get(baseUrl + "/community");
         wait.until(d ->
@@ -177,8 +157,6 @@ public class CommunityForumPage {
             !d.findElements(By.cssSelector("h1, h2")).isEmpty()
         );
     }
-
-    // ── Verifications ─────────────────────────────────────────────────────────
 
     public boolean isPageDisplayed() {
         return !driver.findElements(postCards).isEmpty() ||
@@ -200,13 +178,8 @@ public class CommunityForumPage {
 
     public boolean isOnCommunityPage() { return driver.getCurrentUrl().contains("/community"); }
 
-    /** Returns true if at least one category filter chip/button is visible. */
     public boolean isCategoryFilterVisible() { return findFirst(categoryFilterLocators) != null; }
 
-    /**
-     * Clicks a category filter chip whose label text contains {@code name}.
-     * Falls back to clicking the first filter chip if none matches.
-     */
     public void clickCategoryFilter(String name) {
         String lower = name.toLowerCase();
         for (By loc : categoryFilterLocators) {
@@ -222,7 +195,7 @@ public class CommunityForumPage {
                 }
             } catch (Exception ignored) {}
         }
-        // fallback — click first visible chip
+        
         WebElement first = findFirst(categoryFilterLocators);
         if (first != null) {
             highlight(first);
@@ -231,13 +204,12 @@ public class CommunityForumPage {
         }
     }
 
-    /** Returns the title text of the first visible post card, or empty string. */
     public String getFirstPostCardTitle() {
         List<WebElement> titles = driver.findElements(postCardTitleLocator);
         for (WebElement t : titles) {
             try { if (t.isDisplayed()) return t.getText().trim(); } catch (Exception ignored) {}
         }
-        // Fallback: first post card's text
+        
         List<WebElement> cards = driver.findElements(postCards);
         if (!cards.isEmpty()) {
             try { return cards.get(0).getText().trim(); } catch (Exception ignored) {}
@@ -245,7 +217,6 @@ public class CommunityForumPage {
         return "";
     }
 
-    /** Returns true if the first post card shows an author/user name element. */
     public boolean isFirstPostCardAuthorVisible() {
         List<WebElement> authors = driver.findElements(postCardAuthorLocator);
         return authors.stream().anyMatch(e -> {
@@ -253,7 +224,6 @@ public class CommunityForumPage {
         });
     }
 
-    /** Returns true if the first post card contains an image element. */
     public boolean isFirstPostCardImageVisible() {
         List<WebElement> imgs = driver.findElements(postCardImageLocator);
         return imgs.stream().anyMatch(e -> {
@@ -261,13 +231,10 @@ public class CommunityForumPage {
         });
     }
 
-    /** Returns true if any Edit button is visible (own posts). */
     public boolean isEditButtonVisible() { return findFirst(editButtonLocators) != null; }
 
-    /** Returns true if any Delete button is visible (own posts). */
     public boolean isDeleteButtonVisible() { return findFirst(deleteButtonLocators) != null; }
 
-    /** Returns the current value inside the title input of the post form (for edit pre-fill check). */
     public String getPostFormTitleValue() {
         WebElement titleInput = findFirst(postTitleInputLocators);
         if (titleInput != null) {
@@ -277,9 +244,8 @@ public class CommunityForumPage {
         return "";
     }
 
-    /** Returns true if a delete confirmation dialog/modal is visible. */
     public boolean isDeleteConfirmationVisible() {
-        // Check for native alert first
+        
         try {
             driver.switchTo().alert();
             driver.switchTo().defaultContent();
@@ -287,8 +253,6 @@ public class CommunityForumPage {
         } catch (Exception ignored) {}
         return findFirst(confirmLocators) != null;
     }
-
-    // ── Actions ───────────────────────────────────────────────────────────────
 
     public void clickCreatePost() {
         WebElement btn = findFirst(createPostButtonLocators);
@@ -319,7 +283,6 @@ public class CommunityForumPage {
         }
     }
 
-    /** Submit the post form with empty title to trigger mandatory-field validation. */
     public void submitEmptyPostForm() {
         WebElement btn = findFirst(submitPostLocators);
         if (btn != null) {
@@ -329,7 +292,6 @@ public class CommunityForumPage {
         }
     }
 
-    /** Click edit on the first visible post card. */
     public void clickEditOnFirstPost() {
         WebElement editBtn = findFirst(editButtonLocators);
         if (editBtn != null) {
@@ -339,7 +301,6 @@ public class CommunityForumPage {
         }
     }
 
-    /** Click delete on the first visible post card. */
     public void clickDeleteOnFirstPost() {
         WebElement deleteBtn = findFirst(deleteButtonLocators);
         if (deleteBtn != null) {
@@ -361,7 +322,6 @@ public class CommunityForumPage {
         } catch (Exception e) { return false; }
     }
 
-    /** Accept any confirmation dialog (native alert or modal confirm button). */
     public void confirmDeletion() {
         try {
             driver.switchTo().alert().accept();

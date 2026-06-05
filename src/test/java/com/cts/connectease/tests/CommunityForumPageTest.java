@@ -3,6 +3,7 @@ package com.cts.connectease.tests;
 import com.cts.connectease.base.BaseTest;
 import com.cts.connectease.pages.CommunityForumPage;
 import com.cts.connectease.pages.LoginPage;
+import com.cts.connectease.util.TestDataProvider;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -11,13 +12,6 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-/**
- * Community Forum Page Tests
- * Test Cases: CE-FE-COM-TC001 to CE-FE-COM-TC009
- * URL: /community
- *
- * Posts are publicly visible; creating, editing and deleting requires login.
- */
 public class CommunityForumPageTest extends BaseTest {
 
     private CommunityForumPage forumPage;
@@ -28,10 +22,8 @@ public class CommunityForumPageTest extends BaseTest {
     public void initPages() {
         forumPage = new CommunityForumPage(driver);
         loginPage = new LoginPage(driver);
-        longWait  = new WebDriverWait(driver, Duration.ofSeconds(20));
+        longWait  = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Helper ────────────────────────────────────────────────────────────────
 
     private void loginAsCustomer() {
         clearSession();
@@ -40,7 +32,6 @@ public class CommunityForumPageTest extends BaseTest {
         longWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
     }
 
-    // ── CE-FE-COM-TC001 ─ guest can view all posts ────────────────────────────
     @Test(priority = 1,
           description = "CE-FE-COM-TC001 - Guest (unauthenticated) user should be able to view all community posts")
     public void testGuestCanViewAllPosts() {
@@ -58,10 +49,10 @@ public class CommunityForumPageTest extends BaseTest {
                 + postCount + " post(s) visible, URL=" + driver.getCurrentUrl());
     }
 
-    // ── CE-FE-COM-TC002 ─ category filter bubbles filter posts ───────────────
     @Test(priority = 2,
-          description = "CE-FE-COM-TC002 - Clicking a category filter chip should filter the post list client-side")
-    public void testCategoryFilterBubblesFilterPosts() {
+          description = "CE-FE-COM-TC002 - Clicking a category filter chip should filter the post list client-side",
+          dataProvider = "forumCategoryData", dataProviderClass = TestDataProvider.class)
+    public void testCategoryFilterBubblesFilterPosts(String category) {
         System.out.println("▶ CE-FE-COM-TC002: Applying a category filter on /community...");
         clearSession();
         forumPage.navigateTo(BASE_URL);
@@ -73,7 +64,7 @@ public class CommunityForumPageTest extends BaseTest {
         System.out.println("   Post count before filter = " + countBefore);
 
         if (filterVisible) {
-            forumPage.clickCategoryFilter("General");
+            forumPage.clickCategoryFilter(category);
 
             int countAfter = forumPage.getPostCount();
             System.out.println("   Post count after clicking first filter = " + countAfter);
@@ -88,24 +79,20 @@ public class CommunityForumPageTest extends BaseTest {
                 "Community page must be displayed after filter interaction");
     }
 
-    // ── CE-FE-COM-TC003 ─ write post button visible only for logged-in users ──
     @Test(priority = 3,
           description = "CE-FE-COM-TC003 - 'Write a Post' button should be visible for logged-in users and hidden for guests")
     public void testWritePostButtonVisibleOnlyForLoggedInUsers() {
         System.out.println("▶ CE-FE-COM-TC003: Checking 'Write a Post' visibility for guest vs logged-in...");
 
-        // ── Guest check ──
         clearSession();
         forumPage.navigateTo(BASE_URL);
         boolean visibleAsGuest = forumPage.isCreatePostButtonVisible();
         System.out.println("   Create Post button visible as GUEST = " + visibleAsGuest);
 
-        // ── Authenticated check ──
         loginAsCustomer();
         forumPage.navigateTo(BASE_URL);
         boolean visibleAsUser = forumPage.isCreatePostButtonVisible();
 
-        // Scroll if not immediately found
         if (!visibleAsUser) {
             ((org.openqa.selenium.JavascriptExecutor) driver)
                     .executeScript("window.scrollTo(0, document.body.scrollHeight)");
@@ -122,7 +109,6 @@ public class CommunityForumPageTest extends BaseTest {
                 "Community page must be displayed for CE-FE-COM-TC003");
     }
 
-    // ── CE-FE-COM-TC004 ─ post creation modal fields + mandatory validation ──
     @Test(priority = 4,
           description = "CE-FE-COM-TC004 - Post creation modal should render all fields and block submission with empty title")
     public void testPostCreationModalFieldsAndValidation() {
@@ -146,7 +132,6 @@ public class CommunityForumPageTest extends BaseTest {
             return;
         }
 
-        // Try to submit empty form to trigger validation
         System.out.println("   Submitting empty form to trigger mandatory-field validation...");
         forumPage.submitEmptyPostForm();
 
@@ -159,7 +144,6 @@ public class CommunityForumPageTest extends BaseTest {
                 "Community page must stay displayed after empty form submission");
     }
 
-    // ── CE-FE-COM-TC005 ─ post card with image vs without image ──────────────
     @Test(priority = 5,
           description = "CE-FE-COM-TC005 - Post cards should render correctly with or without an attached image")
     public void testPostCardImageRendering() {
@@ -179,12 +163,10 @@ public class CommunityForumPageTest extends BaseTest {
                 + " CE-FE-COM-TC005: Post card image present = " + imageVisible
                 + " (posts without images render text-only — both layouts are valid)");
 
-        // Soft assertion — page must render at minimum
         Assert.assertTrue(forumPage.isPageDisplayed(),
                 "Community page must be displayed for image-rendering check");
     }
 
-    // ── CE-FE-COM-TC006 ─ post card displays all required fields ─────────────
     @Test(priority = 6,
           description = "CE-FE-COM-TC006 - Each post card should display a title, author name and at least some content")
     public void testPostCardDisplaysAllRequiredFields() {
@@ -216,13 +198,11 @@ public class CommunityForumPageTest extends BaseTest {
         System.out.println("✔ CE-FE-COM-TC006 PASSED: Post card contains required fields");
     }
 
-    // ── CE-FE-COM-TC007 ─ edit and delete buttons visible only on own posts ──
     @Test(priority = 7,
           description = "CE-FE-COM-TC007 - Edit and Delete buttons should be visible only on the logged-in user's own posts")
     public void testEditDeleteButtonsVisibleOnOwnPostsOnly() {
         System.out.println("▶ CE-FE-COM-TC007: Checking Edit/Delete buttons for own posts vs guest view...");
 
-        // ── Guest: should NOT see edit/delete ──
         clearSession();
         forumPage.navigateTo(BASE_URL);
         boolean editAsGuest   = forumPage.isEditButtonVisible();
@@ -230,7 +210,6 @@ public class CommunityForumPageTest extends BaseTest {
         System.out.println("   Edit visible as GUEST   = " + editAsGuest);
         System.out.println("   Delete visible as GUEST = " + deleteAsGuest);
 
-        // ── Authenticated: may see own post controls ──
         loginAsCustomer();
         forumPage.navigateTo(BASE_URL);
         boolean editAsUser   = forumPage.isEditButtonVisible();
@@ -242,15 +221,14 @@ public class CommunityForumPageTest extends BaseTest {
                 + " CE-FE-COM-TC007: guest edit=" + editAsGuest + ", guest delete=" + deleteAsGuest
                 + " | user edit=" + editAsUser + ", user delete=" + deleteAsUser);
 
-        // At minimum the page itself must remain accessible
         Assert.assertTrue(forumPage.isPageDisplayed(),
                 "Community page must be displayed for CE-FE-COM-TC007");
     }
 
-    // ── CE-FE-COM-TC008 ─ edit post pre-fills modal and updates ──────────────
     @Test(priority = 8,
-          description = "CE-FE-COM-TC008 - Clicking Edit on own post should open the modal pre-filled with existing post data")
-    public void testEditPostPreFillsModalAndUpdates() {
+          description = "CE-FE-COM-TC008 - Clicking Edit on own post should open the modal pre-filled with existing post data",
+          dataProvider = "forumEditPostData", dataProviderClass = TestDataProvider.class)
+    public void testEditPostPreFillsModalAndUpdates(String titlePrefix) {
         System.out.println("▶ CE-FE-COM-TC008: Clicking Edit on own post to check pre-filled modal...");
         loginAsCustomer();
         forumPage.navigateTo(BASE_URL);
@@ -275,8 +253,8 @@ public class CommunityForumPageTest extends BaseTest {
                 + " CE-FE-COM-TC008: form opened=" + formVisible + ", pre-filled=" + preFilled);
 
         if (formVisible) {
-            // Update the title and save
-            String updatedTitle = "Updated Post " + System.currentTimeMillis();
+            
+            String updatedTitle = titlePrefix + " " + System.currentTimeMillis();
             forumPage.fillPostForm(updatedTitle, "", "");
             forumPage.submitPost();
 
@@ -288,7 +266,6 @@ public class CommunityForumPageTest extends BaseTest {
                 "Community page must stay displayed after Edit interaction");
     }
 
-    // ── CE-FE-COM-TC009 ─ delete post requires confirmation and shows toast ──
     @Test(priority = 9,
           description = "CE-FE-COM-TC009 - Deleting a post should show a confirmation dialog and then a success toast")
     public void testDeletePostRequiresConfirmationAndShowsToast() {

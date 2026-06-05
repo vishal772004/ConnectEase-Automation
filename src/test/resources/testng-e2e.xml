@@ -32,7 +32,12 @@
     • Each interacted element flashes yellow/orange for ~400 ms
     • Browser pauses 2 s after each test so you can read the result
 -->
-<suite name="ConnectEase End-to-End User Journey Suite" verbose="1" thread-count="1">
+<suite name="ConnectEase End-to-End User Journey Suite" verbose="1" thread-count="1" output-dir="test-output/testng">
+
+    <listeners>
+        <listener class-name="com.cts.connectease.listeners.ExcelResultListener"/>
+    </listeners>
+
 
     <!--
       ──────────────────────────────────────────────────────────────────────────

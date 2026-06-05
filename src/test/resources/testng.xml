@@ -23,6 +23,14 @@
 -->
 <suite name="ConnectEase Frontend Test Suite" verbose="1" thread-count="1">
 
+    <listeners>
+        <!-- Generates HTML report in test-output/reports/<date>/ -->
+        <listener class-name="com.cts.connectease.listeners.ExtentReportListener"/>
+        <!-- Writes test results to test-output/ConnectEase_TestResults.xlsx -->
+        <listener class-name="com.cts.connectease.listeners.ExcelResultListener"/>
+    </listeners>
+
+
     <!--
       ─────────────────────────────────────────────────────────────────────────
       1. Signup Page Tests  (TC_SIGNUP_00 to TC_SIGNUP_09)

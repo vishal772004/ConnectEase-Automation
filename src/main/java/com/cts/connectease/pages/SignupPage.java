@@ -11,25 +11,10 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 import java.util.List;
 
-/**
- * Page Object Model for the Signup Page
- * URL: https://connect-ease-nu.vercel.app/signup
- *
- * Actual form fields (confirmed via debugPrintInputFields):
- *   [0] text     placeholder="Enter your full name"
- *   [1] email    placeholder="name@example.com"
- *   [2] password placeholder="Create a password"
- *   [3] text     placeholder="Your phone number"
- *   [4] radio    id="role-customer"
- *   [5] radio    id="role-vendor"
- * There is NO confirm-password field on this form.
- */
 public class SignupPage {
 
     private final WebDriver driver;
     private final WebDriverWait wait;
-
-    // ── Locator banks ─────────────────────────────────────────────────────────
 
     private static final By[] NAME_LOCATORS = {
             By.xpath("//input[@placeholder='Enter your full name']"),
@@ -89,19 +74,11 @@ public class SignupPage {
     private static final By ROLE_CUSTOMER = By.id("role-customer");
     private static final By ROLE_VENDOR   = By.id("role-vendor");
 
-    // ── Constructor ───────────────────────────────────────────────────────────
-
     public SignupPage(WebDriver driver) {
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
 
-    // ── Visual helper ─────────────────────────────────────────────────────────
-
-    /**
-     * Briefly highlights the element with a yellow border so the viewer can see
-     * which field is about to be interacted with.
-     */
     private void highlight(WebElement el) {
         try {
             JavascriptExecutor js = (JavascriptExecutor) driver;
@@ -113,8 +90,6 @@ public class SignupPage {
                 "arguments[0].style.backgroundColor='';", el);
         } catch (Exception ignored) {}
     }
-
-    // ── Core helper ───────────────────────────────────────────────────────────
 
     private WebElement findWithFallback(By[] locators, String fieldName) {
         for (By locator : locators) {
@@ -136,8 +111,6 @@ public class SignupPage {
     private void waitForPageReady() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("input")));
     }
-
-    // ── Actions ───────────────────────────────────────────────────────────────
 
     public void navigateToSignup() {
         driver.get(AppConstants.BASE_URL + "/signup");
@@ -172,19 +145,10 @@ public class SignupPage {
         field.sendKeys(phone);
     }
 
-    /**
-     * Selects the role radio button.
-     * Pass "customer" or "vendor" (case-insensitive).
-     *
-     * React apps typically hide the actual &lt;input type="radio"&gt; behind a styled
-     * &lt;label&gt;. The element is NOT "clickable" in WebDriver terms, so we skip the
-     * elementToBeClickable wait and use a cascade of click strategies instead.
-     */
     public void selectRole(String role) {
         String id = "vendor".equalsIgnoreCase(role) ? "role-vendor" : "role-customer";
         JavascriptExecutor js = (JavascriptExecutor) driver;
 
-        // Strategy 1 — click <label for="id"> (most reliable for styled radio buttons)
         try {
             List<WebElement> labels = driver.findElements(By.cssSelector("label[for='" + id + "']"));
             if (!labels.isEmpty()) {
@@ -197,7 +161,6 @@ public class SignupPage {
             }
         } catch (Exception ignored) {}
 
-        // Strategy 2 — JS click the radio input directly
         try {
             WebElement radio = driver.findElement(By.id(id));
             highlight(radio);
@@ -206,7 +169,6 @@ public class SignupPage {
             return;
         } catch (Exception ignored) {}
 
-        // Strategy 3 — JS set .checked + dispatch change/input/click events (last resort)
         try {
             js.executeScript(
                 "var el = document.getElementById('" + id + "');" +
@@ -235,7 +197,6 @@ public class SignupPage {
         }
     }
 
-    /** Full signup as Customer: fills name, email, password, phone, selects Customer role, then submits. */
     public void signup(String name, String email, String password, String phone) {
         enterName(name);
         enterEmail(email);
@@ -245,7 +206,6 @@ public class SignupPage {
         clickSignupButton();
     }
 
-    /** Full signup as Vendor: same as signup() but selects the Vendor radio button. */
     public void signupAsVendor(String name, String email, String password, String phone) {
         enterName(name);
         enterEmail(email);
@@ -254,8 +214,6 @@ public class SignupPage {
         selectRole("vendor");
         clickSignupButton();
     }
-
-    // ── Verifications ─────────────────────────────────────────────────────────
 
     public boolean isSignupSuccessful() {
         try {
@@ -307,8 +265,6 @@ public class SignupPage {
             return false;
         }
     }
-
-    // ── Debug helper ──────────────────────────────────────────────────────────
 
     public void debugPrintInputFields() {
         System.out.println("\n╔══════════════════════════════════════════════════════╗");

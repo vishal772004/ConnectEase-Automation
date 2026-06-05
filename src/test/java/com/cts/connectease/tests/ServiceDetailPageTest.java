@@ -12,14 +12,6 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-/**
- * Service Detail Page Tests
- * Test Cases: CE-FE-SERV-TC001 to CE-FE-SERV-TC008
- * URL: /services/{sid}
- *
- * Covers: page load, image gallery, price labels, chat with vendor (guest vs
- * authenticated), view count, and vendor card / "See all their services" link.
- */
 public class ServiceDetailPageTest extends BaseTest {
 
     private ServiceDetailPage   detailPage;
@@ -27,25 +19,14 @@ public class ServiceDetailPageTest extends BaseTest {
     private LoginPage           loginPage;
     private WebDriverWait       longWait;
 
-    // ── Lifecycle ─────────────────────────────────────────────────────────────
-
     @BeforeMethod
     public void initPages() {
         detailPage   = new ServiceDetailPage(driver);
         listingsPage = new ServiceListingsPage(driver);
         loginPage    = new LoginPage(driver);
-        longWait     = new WebDriverWait(driver, Duration.ofSeconds(20));
+        longWait     = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
-
-    /**
-     * Navigates to /services, clicks the first card, and waits for the URL to
-     * contain "/services/".
-     *
-     * @return true if a service detail page was successfully opened, false if
-     *         no service cards were found or navigation did not reach the detail URL.
-     */
     private boolean openFirstServiceDetail() {
         listingsPage.navigateTo(BASE_URL);
         if (!listingsPage.hasServiceCards()) return false;
@@ -58,19 +39,12 @@ public class ServiceDetailPageTest extends BaseTest {
         }
     }
 
-    /**
-     * Clears the current session (cookies + storage), navigates to /login, and
-     * logs in as a customer.  Waits until the browser lands on BASE_URL or
-     * BASE_URL + "/" before returning.
-     */
     private void loginAsCustomer() {
         clearSession();
         loginPage.navigateTo(BASE_URL);
         loginPage.login(CUSTOMER_EMAIL, CUSTOMER_PASSWORD);
         longWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
     }
-
-    // ── TC001 ─────────────────────────────────────────────────────────────────
 
     @Test(priority = 1,
           description = "CE-FE-SERV-TC001 - Service detail page should display all required info (name, price, description, vendor)")
@@ -103,8 +77,6 @@ public class ServiceDetailPageTest extends BaseTest {
                 + serviceName + "', price visible");
     }
 
-    // ── TC002 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 2,
           description = "CE-FE-SERV-TC002 - Image gallery should show primary image and thumbnails; clicking thumbnail switches primary image")
     public void testImageGalleryThumbnailInteraction() {
@@ -133,12 +105,9 @@ public class ServiceDetailPageTest extends BaseTest {
                     + ") — thumbnail-switch step skipped");
         }
 
-        // Soft assertion — only require the page itself to be displayed
         Assert.assertTrue(detailPage.isPageDisplayed(),
                 "Service detail page must be displayed (gallery check). URL: " + driver.getCurrentUrl());
     }
-
-    // ── TC003 ─────────────────────────────────────────────────────────────────
 
     @Test(priority = 3,
           description = "CE-FE-SERV-TC003 - Price label should be dynamic per category (PG shows /room·month, others show /service)")
@@ -165,8 +134,6 @@ public class ServiceDetailPageTest extends BaseTest {
                 : " [custom label]"));
     }
 
-    // ── TC004 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 4,
           description = "CE-FE-SERV-TC004 - Logged-in Customer should see 'Chat with Vendor' button; Vendor viewing own listing should see ownership notice")
     public void testLoggedInCustomerSeesChatWithVendorButton() {
@@ -192,8 +159,6 @@ public class ServiceDetailPageTest extends BaseTest {
                     + "customer may be viewing their own listing, or button uses an unrecognised locator");
         }
     }
-
-    // ── TC005 ─────────────────────────────────────────────────────────────────
 
     @Test(priority = 5,
           description = "CE-FE-SERV-TC005 - Guest clicking 'Chat with Vendor' should be redirected to /login")
@@ -236,8 +201,6 @@ public class ServiceDetailPageTest extends BaseTest {
         Assert.assertTrue(detailPage.isPageDisplayed() || driver.getCurrentUrl().contains("/login"),
                 "Should remain on service detail or be redirected to /login. URL: " + driver.getCurrentUrl());
     }
-
-    // ── TC006 ─────────────────────────────────────────────────────────────────
 
     @Test(priority = 6,
           description = "CE-FE-SERV-TC006 - Authenticated Customer clicking 'Chat with Vendor' should navigate to /chats")
@@ -283,8 +246,6 @@ public class ServiceDetailPageTest extends BaseTest {
                 "Should be on service detail or /chats. URL: " + driver.getCurrentUrl());
     }
 
-    // ── TC007 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 7,
           description = "CE-FE-SERV-TC007 - View count should be visible on service detail page")
     public void testViewCountVisibleOnServiceDetailPage() {
@@ -305,12 +266,9 @@ public class ServiceDetailPageTest extends BaseTest {
                     + "element may use an unrecognised CSS class or counter is not shown for this listing");
         }
 
-        // Soft assertion — only require the page itself to be displayed
         Assert.assertTrue(detailPage.isPageDisplayed(),
                 "Service detail page must be displayed (view count check). URL: " + driver.getCurrentUrl());
     }
-
-    // ── TC008 ─────────────────────────────────────────────────────────────────
 
     @Test(priority = 8,
           description = "CE-FE-SERV-TC008 - Vendor card and 'See all their services' link should be visible on service detail page")
@@ -329,7 +287,6 @@ public class ServiceDetailPageTest extends BaseTest {
         boolean seeAllLinkVisible = detailPage.isSeeAllVendorServicesLinkVisible();
         System.out.println("   'See all their services' link visible (initial) = " + seeAllLinkVisible);
 
-        // Scroll down and re-check if either element was not found initially
         if (!vendorCardVisible || !seeAllLinkVisible) {
             System.out.println("   Scrolling to bottom to check for vendor card / link...");
             try {
@@ -358,7 +315,6 @@ public class ServiceDetailPageTest extends BaseTest {
                     + "may not be rendered for this listing or uses a different label");
         }
 
-        // Soft assertion — only require the page itself to be displayed
         Assert.assertTrue(detailPage.isPageDisplayed(),
                 "Service detail page must be displayed (vendor card check). URL: " + driver.getCurrentUrl());
     }

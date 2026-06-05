@@ -1,87 +1,73 @@
 package com.cts.connectease.api.base;
 
 import io.restassured.RestAssured;
+import io.restassured.config.HttpClientConfig;
+import io.restassured.config.RestAssuredConfig;
+import io.restassured.config.SSLConfig;
 import io.restassured.specification.RequestSpecification;
 import org.testng.SkipException;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeSuite;
 
-import java.net.InetSocketAddress;
-import java.net.Socket;
+import java.io.IOException;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.SecureRandom;
+import java.security.cert.X509Certificate;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.TrustManager;
+import javax.net.ssl.X509TrustManager;
 
 import static io.restassured.RestAssured.given;
 
-/**
- * Base class for all ConnectEase backend API tests.
- *
- * ┌─────────────────────────────────────────────────────────────────────┐
- * │  PRE-REQUISITE: Start the Spring Boot backend BEFORE running tests  │
- * │  Default URL : http://localhost:8081                                │
- * │  Command     : mvn spring-boot:run   (or run from IntelliJ)        │
- * └─────────────────────────────────────────────────────────────────────┘
- *
- * If the server is not reachable, ALL tests are SKIPPED (not failed)
- * with a clear message — no cryptic ConnectException stack traces.
- *
- * Shared state (customerUid, vendorUid, cookies, testSid, etc.) is stored
- * as static fields so data flows naturally across ordered test classes without
- * needing external files or TestNG data-providers.
- *
- * Run order enforced via testng-api.xml:
- *   AuthApiTest → UserProfileApiTest → CategoriesLocationsApiTest
- *   → ServiceListingsApiTest → VendorDashboardApiTest
- *   → ServiceDetailApiTest → RatingsApiTest
- *   → CommunityForumApiTest → ChatApiTest → AIChatApiTest
- */
 public class BaseApiTest {
 
-    // ── Server reachability flag (set once in @BeforeSuite) ───────────────────
     private static volatile boolean serverAvailable = false;
 
-    // ── Shared runtime state ──────────────────────────────────────────────────
+    private static final int HEALTH_CHECK_TIMEOUT_MS = 180_000;
+
     protected static volatile String customerUid;
     protected static volatile String vendorUid;
-    protected static volatile String customerCookie;   // raw jwt cookie value
+    protected static volatile String customerCookie;   
     protected static volatile String vendorCookie;
-    protected static volatile String testSid;          // service ID
-    protected static volatile String testRid;          // rating ID
-    protected static volatile String testPostId;       // community post ID
-    protected static volatile String testSessionId;    // chat session ID
-    protected static volatile String testCategoryId;   // a real cid from GET /api/categories
+    protected static volatile String testSid;          
+    protected static volatile String testRid;          
+    protected static volatile String testPostId;       
+    protected static volatile String testSessionId;    
+    protected static volatile String testCategoryId;   
 
-    // ── Suite setup ───────────────────────────────────────────────────────────
-
-    /**
-     * Runs ONCE before the entire suite.
-     * Sets up REST Assured and checks if the backend server is reachable.
-     */
     @BeforeSuite(alwaysRun = true)
     public void globalSetup() {
         RestAssured.baseURI = ApiConstants.BASE_URL;
         RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
 
-        serverAvailable = isServerReachable("localhost", 8081, 3000);
+        RestAssured.config = RestAssuredConfig.config()
+                .sslConfig(SSLConfig.sslConfig().relaxedHTTPSValidation())
+                .httpClient(HttpClientConfig.httpClientConfig()
+                        .setParam("http.connection.timeout", HEALTH_CHECK_TIMEOUT_MS)
+                        .setParam("http.socket.timeout",     HEALTH_CHECK_TIMEOUT_MS));
+
+        System.out.println("\n[BaseApiTest] Checking if backend is reachable (up to 180 s for Render cold start)...");
+        serverAvailable = isServerReachable(ApiConstants.BASE_URL, HEALTH_CHECK_TIMEOUT_MS);
 
         if (serverAvailable) {
-            System.out.println("\n✔ Backend server is reachable at " + ApiConstants.BASE_URL);
+            System.out.println("✔ Backend server is reachable at " + ApiConstants.BASE_URL);
         } else {
             System.err.println("\n");
-            System.err.println("╔══════════════════════════════════════════════════════════════╗");
-            System.err.println("║            BACKEND SERVER IS NOT RUNNING                     ║");
-            System.err.println("╠══════════════════════════════════════════════════════════════╣");
-            System.err.println("║  URL    : " + ApiConstants.BASE_URL + "                     ║");
-            System.err.println("║  Fix    : Start the Spring Boot backend first, then re-run  ║");
-            System.err.println("║  Command: mvn spring-boot:run  (from the backend project)   ║");
-            System.err.println("╚══════════════════════════════════════════════════════════════╝");
+            System.err.println("╔══════════════════════════════════════════════════════════════════╗");
+            System.err.println("║          BACKEND SERVER IS NOT REACHABLE                         ║");
+            System.err.println("╠══════════════════════════════════════════════════════════════════╣");
+            System.err.println("║  URL     : " + ApiConstants.BASE_URL);
+            System.err.println("║  Hosting : Render free tier (spins down after inactivity)        ║");
+            System.err.println("║  Waited  : 180 seconds — server did not respond                  ║");
+            System.err.println("║  Fix     : Open the URL in a browser, wait for it to load,       ║");
+            System.err.println("║            then re-run the API tests.                            ║");
+            System.err.println("╚══════════════════════════════════════════════════════════════════╝");
             System.err.println();
         }
     }
 
-    /**
-     * Runs ONCE before each test CLASS that extends BaseApiTest.
-     * Throws SkipException (not a failure) if the backend is unreachable,
-     * causing all tests in that class to be marked as SKIPPED cleanly.
-     */
     @BeforeClass(alwaysRun = true)
     public void requireServerRunning() {
         if (!serverAvailable) {
@@ -91,14 +77,10 @@ public class BaseApiTest {
         }
     }
 
-    // ── Request builders ──────────────────────────────────────────────────────
-
-    /** Unauthenticated JSON request. */
     protected static RequestSpecification noAuth() {
         return given().contentType("application/json");
     }
 
-    /** Authenticated JSON request using the Customer jwt cookie. */
     protected static RequestSpecification asCustomer() {
         if (customerCookie == null) {
             throw new SkipException(
@@ -107,7 +89,6 @@ public class BaseApiTest {
         return given().contentType("application/json").cookie("jwt", customerCookie);
     }
 
-    /** Authenticated JSON request using the Vendor jwt cookie. */
     protected static RequestSpecification asVendor() {
         if (vendorCookie == null) {
             throw new SkipException(
@@ -116,22 +97,38 @@ public class BaseApiTest {
         return given().contentType("application/json").cookie("jwt", vendorCookie);
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
-
-    /** Returns the numeric status code of a response for readable assertions. */
     protected static int status(io.restassured.response.Response r) {
         return r.getStatusCode();
     }
 
-    /**
-     * Tries to open a TCP socket to host:port within timeoutMs.
-     * Returns true if the connection succeeds (server is up), false otherwise.
-     */
-    private static boolean isServerReachable(String host, int port, int timeoutMs) {
-        try (Socket socket = new Socket()) {
-            socket.connect(new InetSocketAddress(host, port), timeoutMs);
-            return true;
+    private static boolean isServerReachable(String baseUrl, int timeoutMs) {
+        
+        String healthUrl = baseUrl.replaceAll("/+$", "") + "/api/categories";
+        try {
+            
+            TrustManager[] trustAll = new TrustManager[]{
+                new X509TrustManager() {
+                    public X509Certificate[] getAcceptedIssuers()                          { return new X509Certificate[0]; }
+                    public void checkClientTrusted(X509Certificate[] c, String a)          {}
+                    public void checkServerTrusted(X509Certificate[] c, String a)          {}
+                }
+            };
+            SSLContext sc = SSLContext.getInstance("TLS");
+            sc.init(null, trustAll, new SecureRandom());
+            HttpsURLConnection.setDefaultSSLSocketFactory(sc.getSocketFactory());
+            HttpsURLConnection.setDefaultHostnameVerifier((hostname, session) -> true);
+
+            System.out.println("[BaseApiTest] Health-check → GET " + healthUrl);
+            HttpURLConnection conn = (HttpURLConnection) new URL(healthUrl).openConnection();
+            conn.setRequestMethod("GET");
+            conn.setConnectTimeout(timeoutMs);
+            conn.setReadTimeout(timeoutMs);
+            conn.setInstanceFollowRedirects(true);
+            int status = conn.getResponseCode();    
+            System.out.println("[BaseApiTest] Health-check HTTP status: " + status);
+            return status > 0;                      
         } catch (Exception e) {
+            System.err.println("[BaseApiTest] Health-check failed: " + e.getMessage());
             return false;
         }
     }

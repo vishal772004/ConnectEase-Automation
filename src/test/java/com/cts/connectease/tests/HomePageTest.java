@@ -4,15 +4,13 @@ import com.cts.connectease.base.BaseTest;
 import com.cts.connectease.pages.HomePage;
 import com.cts.connectease.pages.LoginPage;
 import com.cts.connectease.pages.NavbarPage;
+import com.cts.connectease.util.TestDataProvider;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-/**
- * Covers: CE_FE_TS_11 to CE_FE_TS_15
- */
 public class HomePageTest extends BaseTest {
 
     private HomePage   homePage;
@@ -26,7 +24,6 @@ public class HomePageTest extends BaseTest {
         loginPage  = new LoginPage(driver);
     }
 
-    // CE_FE_TS_11 — Hero section content and Browse Services CTA
     @Test(description = "CE_FE_TS_11 - Hero section should show ConnectEase brand name and search button")
     public void testHeroSectionContentAndCTA() {
         homePage.navigateTo(BASE_URL);
@@ -45,10 +42,11 @@ public class HomePageTest extends BaseTest {
         );
     }
 
-    @Test(description = "CE_FE_TS_11 - Search button should navigate to /ai-chat with query")
-    public void testHeroSearchButtonNavigatesToAiChat() {
+    @Test(description = "CE_FE_TS_11 - Search button should navigate to /ai-chat with query",
+          dataProvider = "homePageData", dataProviderClass = TestDataProvider.class)
+    public void testHeroSearchButtonNavigatesToAiChat(String searchKeyword) {
         homePage.navigateTo(BASE_URL);
-        homePage.clickSearchButton("Find PG near OMR");
+        homePage.clickSearchButton(searchKeyword);
 
         wait.until(ExpectedConditions.urlContains("/ai-chat"));
         Assert.assertTrue(
@@ -57,7 +55,6 @@ public class HomePageTest extends BaseTest {
         );
     }
 
-    // CE_FE_TS_12 — Category grid navigates to filtered listings
     @Test(description = "CE_FE_TS_12 - Category grid should be visible on Home page")
     public void testCategoryGridIsVisible() {
         homePage.navigateTo(BASE_URL);
@@ -92,7 +89,6 @@ public class HomePageTest extends BaseTest {
         );
     }
 
-    // CE_FE_TS_13 — Featured Services section displays service cards
     @Test(description = "CE_FE_TS_13 - Category/Featured section should display service cards")
     public void testFeaturedServicesSectionIsVisible() {
         homePage.navigateTo(BASE_URL);
@@ -107,7 +103,6 @@ public class HomePageTest extends BaseTest {
         );
     }
 
-    // CE_FE_TS_14 — AI Chat entry point navigates to /ai-chat
     @Test(description = "CE_FE_TS_14 - AI Search link in navbar should navigate to /ai-chat")
     public void testAiChatNavLinkNavigatesToAiChat() {
         homePage.navigateTo(BASE_URL);
@@ -121,10 +116,9 @@ public class HomePageTest extends BaseTest {
         );
     }
 
-    // CE_FE_TS_15 — My Chats link visible only when authenticated
     @Test(description = "CE_FE_TS_15 - My Chats link should NOT be visible for guest users")
     public void testChatsLinkHiddenForGuest() {
-        clearSession(); // ensure no previous test left the browser logged in
+        clearSession(); 
         homePage.navigateTo(BASE_URL);
 
         Assert.assertFalse(
@@ -135,12 +129,11 @@ public class HomePageTest extends BaseTest {
 
     @Test(description = "CE_FE_TS_15 - My Chats link SHOULD be visible when logged in as Customer")
     public void testChatsLinkVisibleWhenLoggedIn() {
-        clearSession(); // start clean before logging in
+        clearSession(); 
         loginPage.navigateTo(BASE_URL);
         loginPage.login(CUSTOMER_EMAIL, CUSTOMER_PASSWORD);
 
-        // Use a 20 s wait — Vercel + cloud backend can be slow on cold start
-        new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(20))
+        new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(60))
                 .until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
 
         Assert.assertTrue(

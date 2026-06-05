@@ -16,7 +16,6 @@ public class AuthApiStepDefs {
     private final TestContext ctx;
     private Response lastResponse;
 
-    /** 90-second timeout + relaxed SSL — handles Vercel cold starts and corporate SSL proxy. */
     private static final RestAssuredConfig TIMEOUT_CONFIG = RestAssuredConfig.config()
             .httpClient(HttpClientConfig.httpClientConfig()
                     .setParam("http.connection.timeout", 90_000)
@@ -32,7 +31,7 @@ public class AuthApiStepDefs {
 
     @When("the client sends a POST to {string} with new user credentials")
     public void theClientPostsWithNewUserCredentials(String endpoint) {
-        // Use a timestamped email so this always registers a brand-new account (201 every run)
+        
         String uniqueEmail = "bddtest." + System.currentTimeMillis() + "@example.com";
         lastResponse = RestAssured
                 .given()
@@ -45,7 +44,7 @@ public class AuthApiStepDefs {
 
     @When("the client sends a POST to {string} with valid credentials")
     public void theClientPostsWithValidCredentials(String endpoint) {
-        // Uses ctx.CUSTOMER_EMAIL — a pre-existing account — to test duplicate-email rejection (400)
+        
         lastResponse = RestAssured
                 .given()
                 .config(TIMEOUT_CONFIG)
@@ -84,7 +83,7 @@ public class AuthApiStepDefs {
 
     @Then("the response body should contain a uid")
     public void theResponseBodyShouldContainAUid() {
-        // Signin returns {"status":"success","uid":"...","role":"..."} — JWT is a cookie, not a body field
+        
         Assert.assertNotNull(lastResponse.jsonPath().getString("uid"),
                 "Expected uid in signin response body");
     }

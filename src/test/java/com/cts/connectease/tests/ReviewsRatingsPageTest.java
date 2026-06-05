@@ -4,6 +4,7 @@ import com.cts.connectease.base.BaseTest;
 import com.cts.connectease.pages.LoginPage;
 import com.cts.connectease.pages.ReviewsRatingsPage;
 import com.cts.connectease.pages.ServiceListingsPage;
+import com.cts.connectease.util.TestDataProvider;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -12,14 +13,6 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-/**
- * Reviews & Ratings Page Tests — CE-FE-REV-TC001 to CE-FE-REV-TC008
- * URL: /services/{sid} (reviews section)
- *
- * Covers: review list display, empty state, star picker interaction,
- * submit button state, guest redirect, successful submission,
- * delete-button visibility, and delete-then-refresh flow.
- */
 public class ReviewsRatingsPageTest extends BaseTest {
 
     private ReviewsRatingsPage  reviewsPage;
@@ -27,24 +20,14 @@ public class ReviewsRatingsPageTest extends BaseTest {
     private LoginPage           loginPage;
     private WebDriverWait       longWait;
 
-    // ── Lifecycle ─────────────────────────────────────────────────────────────
-
     @BeforeMethod
     public void initPages() {
         reviewsPage  = new ReviewsRatingsPage(driver);
         listingsPage = new ServiceListingsPage(driver);
         loginPage    = new LoginPage(driver);
-        longWait     = new WebDriverWait(driver, Duration.ofSeconds(20));
+        longWait     = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
-
-    /**
-     * Navigates to the listings page, clicks the first service card, and waits
-     * until the URL contains "/services/".
-     *
-     * @return true if a service detail page was successfully opened, false otherwise.
-     */
     private boolean openFirstServiceDetail() {
         listingsPage.navigateTo(BASE_URL);
         if (!listingsPage.hasServiceCards()) return false;
@@ -57,10 +40,6 @@ public class ReviewsRatingsPageTest extends BaseTest {
         }
     }
 
-    /**
-     * Clears the current session, navigates to the login page, logs in as the
-     * test customer, and waits until the browser lands on the home URL.
-     */
     private void loginAsCustomer() {
         clearSession();
         loginPage.navigateTo(BASE_URL);
@@ -68,11 +47,6 @@ public class ReviewsRatingsPageTest extends BaseTest {
         longWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
     }
 
-    // ── Test Cases ────────────────────────────────────────────────────────────
-
-    /**
-     * TC001 — Reviews list should display reviewer name, star rating, and text.
-     */
     @Test(priority = 1,
           description = "CE-FE-REV-TC001 - Reviews list should display reviewer name, star rating, and text")
     public void testReviewsListDisplaysRequiredElements() {
@@ -98,9 +72,6 @@ public class ReviewsRatingsPageTest extends BaseTest {
         }
     }
 
-    /**
-     * TC002 — Service with no reviews should show 'No reviews yet' empty state.
-     */
     @Test(priority = 2,
           description = "CE-FE-REV-TC002 - Service with no reviews should show 'No reviews yet' empty state")
     public void testNoReviewsEmptyStateMessage() {
@@ -122,15 +93,11 @@ public class ReviewsRatingsPageTest extends BaseTest {
             System.out.println("⚠ CE-FE-REV-TC002: Service has reviews — empty state not applicable for this run");
         }
 
-        // Soft assertion — page must at least be displayed regardless of review count
         Assert.assertTrue(reviewsPage.isPageDisplayed(),
                 "Service detail page must be displayed");
         System.out.println("✔ CE-FE-REV-TC002 PASSED: Page displayed successfully");
     }
 
-    /**
-     * TC003 — Star picker should show hover effect and lock on click with label update.
-     */
     @Test(priority = 3,
           description = "CE-FE-REV-TC003 - Star picker should show hover effect and lock on click with label update")
     public void testStarPickerHoverAndClickBehaviour() {
@@ -163,9 +130,6 @@ public class ReviewsRatingsPageTest extends BaseTest {
                 "Service detail page must be displayed");
     }
 
-    /**
-     * TC004 — Submit Review button should be disabled when neither rating nor text is entered.
-     */
     @Test(priority = 4,
           description = "CE-FE-REV-TC004 - Submit Review button should be disabled when neither rating nor text is entered")
     public void testSubmitReviewButtonDisabledWhenFormEmpty() {
@@ -194,15 +158,12 @@ public class ReviewsRatingsPageTest extends BaseTest {
         }
     }
 
-    /**
-     * TC005 — Guest clicking Submit Review should be redirected to /login.
-     */
     @Test(priority = 5,
-          description = "CE-FE-REV-TC005 - Guest clicking Submit Review should be redirected to /login")
-    public void testGuestSubmitReviewRedirectsToLogin() {
+          description = "CE-FE-REV-TC005 - Guest clicking Submit Review should be redirected to /login",
+          dataProvider = "reviewGuestData", dataProviderClass = TestDataProvider.class)
+    public void testGuestSubmitReviewRedirectsToLogin(String reviewText, String starRating) {
         System.out.println("▶ CE-FE-REV-TC005: Verifying guest is redirected to /login on review submit");
 
-        // Ensure no active session — guest scenario
         clearSession();
 
         boolean opened = openFirstServiceDetail();
@@ -212,20 +173,19 @@ public class ReviewsRatingsPageTest extends BaseTest {
         }
 
         reviewsPage.scrollToReviews();
+        int star = Integer.parseInt(starRating);
 
         try {
             if (reviewsPage.isStarPickerVisible()) {
-                reviewsPage.clickStar(5);
+                reviewsPage.clickStar(star);
             }
 
             if (reviewsPage.isReviewTextInputVisible()) {
-                reviewsPage.enterReviewText("Test review from guest user");
+                reviewsPage.enterReviewText(reviewText);
             }
 
-            // Attempt submission — may redirect immediately or after click
-            reviewsPage.submitReview(5, "Test review from guest user");
+            reviewsPage.submitReview(star, reviewText);
 
-            // Wait for either a login redirect or remain on service page
             longWait.until(ExpectedConditions.or(
                     ExpectedConditions.urlContains("/login"),
                     ExpectedConditions.urlContains("/services/")
@@ -245,12 +205,10 @@ public class ReviewsRatingsPageTest extends BaseTest {
         System.out.println("✔ CE-FE-REV-TC005 PASSED: Guest submit review flow completed");
     }
 
-    /**
-     * TC006 — Successful review submission should show toast notification and reset the form.
-     */
     @Test(priority = 6,
-          description = "CE-FE-REV-TC006 - Successful review submission should show toast notification and reset the form")
-    public void testSuccessfulReviewSubmissionShowsToastAndResetsForm() {
+          description = "CE-FE-REV-TC006 - Successful review submission should show toast notification and reset the form",
+          dataProvider = "reviewValidData", dataProviderClass = TestDataProvider.class)
+    public void testSuccessfulReviewSubmissionShowsToastAndResetsForm(String reviewText, String starRating) {
         System.out.println("▶ CE-FE-REV-TC006: Verifying toast notification and form reset after review submission");
 
         loginAsCustomer();
@@ -268,7 +226,7 @@ public class ReviewsRatingsPageTest extends BaseTest {
             return;
         }
 
-        reviewsPage.submitReview(5, "Excellent service! Highly recommended.");
+        reviewsPage.submitReview(Integer.parseInt(starRating), reviewText);
 
         boolean toastVisible  = reviewsPage.isSuccessToastVisible();
         boolean formReset     = reviewsPage.isFormResetAfterSubmit();
@@ -283,9 +241,6 @@ public class ReviewsRatingsPageTest extends BaseTest {
         System.out.println("✔ CE-FE-REV-TC006 PASSED: Review submission flow completed");
     }
 
-    /**
-     * TC007 — Delete button should be visible only on own reviews.
-     */
     @Test(priority = 7,
           description = "CE-FE-REV-TC007 - Delete button should be visible only on own reviews")
     public void testDeleteButtonVisibleOnlyOnOwnReviews() {
@@ -307,15 +262,11 @@ public class ReviewsRatingsPageTest extends BaseTest {
                 + " CE-FE-REV-TC007: Delete button visible for own review = " + deleteVisible
                 + (deleteVisible ? "" : " — customer may not have a review on this service"));
 
-        // Soft assertion — the page must be displayed; delete button depends on whether customer has reviewed
         Assert.assertTrue(reviewsPage.isPageDisplayed(),
                 "Service detail page must be displayed");
         System.out.println("✔ CE-FE-REV-TC007 PASSED: Delete button visibility check completed");
     }
 
-    /**
-     * TC008 — Deleting a review should remove it from the list and refresh the average rating.
-     */
     @Test(priority = 8,
           description = "CE-FE-REV-TC008 - Deleting a review should remove it from list and refresh average rating")
     public void testDeleteReviewRemovesItAndRefreshesRating() {

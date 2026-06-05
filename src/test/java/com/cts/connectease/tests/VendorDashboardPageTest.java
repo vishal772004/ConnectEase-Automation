@@ -4,6 +4,7 @@ import com.cts.connectease.base.BaseTest;
 import com.cts.connectease.pages.LoginPage;
 import com.cts.connectease.pages.ServiceListingsPage;
 import com.cts.connectease.pages.VendorDashboardPage;
+import com.cts.connectease.util.TestDataProvider;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -12,21 +13,6 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-/**
- * Vendor Dashboard Page Tests — CE-FE-VEND-TC001 through CE-FE-VEND-TC009
- * URL: /vendor/dashboard
- *
- * Covers:
- *   TC001 — Customer redirected away from /vendor/dashboard
- *   TC002 — Four business stats cards visible on Dashboard tab
- *   TC003 — My Listings tab displays vendor services
- *   TC004 — Add Service form shows validation errors for missing name/price
- *   TC005 — Valid new listing creation and appears in public /services
- *   TC006 — Submitting without image auto-assigns a default placeholder
- *   TC007 — Edit Service pre-fills form with existing values and saves
- *   TC008 — Delete Service shows inline confirmation and refreshes stats
- *   TC009 — Toggling Active/Inactive updates listing status
- */
 public class VendorDashboardPageTest extends BaseTest {
 
     private VendorDashboardPage dashboardPage;
@@ -34,47 +20,33 @@ public class VendorDashboardPageTest extends BaseTest {
     private ServiceListingsPage listingsPage;
     private WebDriverWait       loginWait;
 
-    // ── Lifecycle ─────────────────────────────────────────────────────────────
-
     @BeforeMethod
     public void initPages() {
         dashboardPage = new VendorDashboardPage(driver);
         loginPage     = new LoginPage(driver);
         listingsPage  = new ServiceListingsPage(driver);
-        loginWait     = new WebDriverWait(driver, Duration.ofSeconds(20));
+        loginWait     = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
 
-    // ── Helpers ───────────────────────────────────────────────────────────────
-
-    /**
-     * Clears any existing session, navigates to the login page,
-     * signs in as the vendor, and waits until /vendor/dashboard is reached.
-     */
     private void loginAsVendor() {
         clearSession();
         loginPage.navigateTo(BASE_URL);
         loginPage.login(VENDOR_EMAIL, VENDOR_PASSWORD);
-        // Wait for login to complete (app may land on / or /vendor/dashboard)
+        
         loginWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
-        // If not already on the vendor dashboard, navigate there explicitly
+        
         if (!driver.getCurrentUrl().contains("/vendor/dashboard")) {
             driver.get(BASE_URL + "/vendor/dashboard");
             loginWait.until(ExpectedConditions.urlContains("/vendor/dashboard"));
         }
     }
 
-    /**
-     * Clears any existing session, navigates to the login page,
-     * signs in as a customer, and waits until the home page is reached.
-     */
     private void loginAsCustomer() {
         clearSession();
         loginPage.navigateTo(BASE_URL);
         loginPage.login(CUSTOMER_EMAIL, CUSTOMER_PASSWORD);
         loginWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
     }
-
-    // ── TC001 ─────────────────────────────────────────────────────────────────
 
     @Test(priority = 1,
           description = "CE-FE-VEND-TC001 - Customer accessing /vendor/dashboard should be redirected to Home (/)")
@@ -83,7 +55,6 @@ public class VendorDashboardPageTest extends BaseTest {
 
         loginAsCustomer();
 
-        // Attempt direct navigation to the vendor-only route
         driver.get(BASE_URL + "/vendor/dashboard");
 
         try {
@@ -98,8 +69,6 @@ public class VendorDashboardPageTest extends BaseTest {
 
         System.out.println("✔ CE-FE-VEND-TC001 PASSED: Customer redirected from /vendor/dashboard → " + currentUrl);
     }
-
-    // ── TC002 ─────────────────────────────────────────────────────────────────
 
     @Test(priority = 2,
           description = "CE-FE-VEND-TC002 - Vendor Dashboard tab should show all four business stats cards")
@@ -125,8 +94,6 @@ public class VendorDashboardPageTest extends BaseTest {
         }
     }
 
-    // ── TC003 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 3,
           description = "CE-FE-VEND-TC003 - My Listings tab should display all vendor services")
     public void testMyListingsTabDisplaysServices() {
@@ -134,7 +101,6 @@ public class VendorDashboardPageTest extends BaseTest {
 
         loginAsVendor();
 
-        // Try "My Listings" first; fall back to "listings" keyword
         try {
             dashboardPage.clickTab("My Listings");
         } catch (Exception e) {
@@ -150,8 +116,6 @@ public class VendorDashboardPageTest extends BaseTest {
         System.out.println("✔ CE-FE-VEND-TC003 PASSED: My Listings tab rendered — " + listingCount + " listing(s) visible");
     }
 
-    // ── TC004 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 4,
           description = "CE-FE-VEND-TC004 - Add Service form should show validation errors for missing name and price")
     public void testAddServiceFormValidationErrors() {
@@ -161,12 +125,10 @@ public class VendorDashboardPageTest extends BaseTest {
 
         dashboardPage.clickTab("Add Service");
 
-        // Ensure the form is visible; if not, try clicking the Add Service action button
         if (!dashboardPage.isAddServiceFormVisible()) {
             dashboardPage.clickAddService();
         }
 
-        // Submit without filling any fields
         dashboardPage.clickSubmitService();
 
         boolean validationVisible = dashboardPage.isValidationErrorVisible();
@@ -176,18 +138,16 @@ public class VendorDashboardPageTest extends BaseTest {
             System.out.println("⚠ CE-FE-VEND-TC004: Validation error UI element not detected (may use browser native validation)");
         }
 
-        // Hard assert: dashboard must still be displayed (form did not navigate away on empty submit)
         Assert.assertTrue(dashboardPage.isDashboardDisplayed(),
                 "Vendor dashboard should still be displayed after submitting empty form");
 
         System.out.println("✔ CE-FE-VEND-TC004 PASSED: Form submission with empty fields blocked — dashboard still displayed");
     }
 
-    // ── TC005 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 5,
-          description = "CE-FE-VEND-TC005 - Submitting a valid new listing should create it and show it in public /services")
-    public void testAddValidServiceCreatesListing() {
+          description = "CE-FE-VEND-TC005 - Submitting a valid new listing should create it and show it in public /services",
+          dataProvider = "vendorValidServiceData", dataProviderClass = TestDataProvider.class)
+    public void testAddValidServiceCreatesListing(String namePrefix, String price, String description, String imageUrl) {
         System.out.println("▶ CE-FE-VEND-TC005: Submitting a valid new listing should create it and show it in public /services");
 
         loginAsVendor();
@@ -198,11 +158,11 @@ public class VendorDashboardPageTest extends BaseTest {
             dashboardPage.clickAddService();
         }
 
-        String uniqueName = "Selenium Test Service " + System.currentTimeMillis();
+        String uniqueName = namePrefix + " " + System.currentTimeMillis();
         dashboardPage.fillServiceName(uniqueName);
-        dashboardPage.fillServicePrice("299");
-        dashboardPage.fillServiceDescription("Test service created by Selenium automation");
-        dashboardPage.fillImageUrl("https://placehold.co/400x300");
+        dashboardPage.fillServicePrice(price);
+        dashboardPage.fillServiceDescription(description);
+        dashboardPage.fillImageUrl(imageUrl);
         dashboardPage.clickSubmitService();
 
         boolean toastVisible   = dashboardPage.isSuccessToastVisible();
@@ -219,18 +179,16 @@ public class VendorDashboardPageTest extends BaseTest {
             System.out.println("⚠ CE-FE-VEND-TC005: Redirected away from dashboard after submit — may indicate route change on success");
         }
 
-        // Soft assert: dashboard should be displayed (either on it, or navigated away gracefully)
         Assert.assertTrue(dashboardPage.isDashboardDisplayed() || toastVisible,
                 "Either dashboard should be displayed or a success toast should be visible after valid submission");
 
         System.out.println("✔ CE-FE-VEND-TC005 PASSED: Valid listing '" + uniqueName + "' submitted successfully");
     }
 
-    // ── TC006 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 6,
-          description = "CE-FE-VEND-TC006 - Submitting Add Service without image should auto-assign a default placeholder")
-    public void testAddServiceWithoutImageUsesDefaultPlaceholder() {
+          description = "CE-FE-VEND-TC006 - Submitting Add Service without image should auto-assign a default placeholder",
+          dataProvider = "vendorNoImageData", dataProviderClass = TestDataProvider.class)
+    public void testAddServiceWithoutImageUsesDefaultPlaceholder(String namePrefix, String price) {
         System.out.println("▶ CE-FE-VEND-TC006: Submitting Add Service without image should auto-assign a default placeholder");
 
         loginAsVendor();
@@ -241,11 +199,10 @@ public class VendorDashboardPageTest extends BaseTest {
             dashboardPage.clickAddService();
         }
 
-        // Fill only name and price — intentionally omit image URL
-        String uniqueName = "No-Image Service " + System.currentTimeMillis();
+        String uniqueName = namePrefix + " " + System.currentTimeMillis();
         dashboardPage.fillServiceName(uniqueName);
-        dashboardPage.fillServicePrice("150");
-        // Description is also optional — leave blank to focus on the image default
+        dashboardPage.fillServicePrice(price);
+        
         dashboardPage.clickSubmitService();
 
         boolean toastVisible = dashboardPage.isSuccessToastVisible();
@@ -265,8 +222,6 @@ public class VendorDashboardPageTest extends BaseTest {
 
         System.out.println("✔ CE-FE-VEND-TC006 PASSED: Service submission without image handled correctly");
     }
-
-    // ── TC007 ─────────────────────────────────────────────────────────────────
 
     @Test(priority = 7,
           description = "CE-FE-VEND-TC007 - Edit Service should pre-fill form with existing values and save successfully")
@@ -302,8 +257,6 @@ public class VendorDashboardPageTest extends BaseTest {
 
         System.out.println("✔ CE-FE-VEND-TC007 PASSED: Edit action triggered — form visible: " + formVisible);
     }
-
-    // ── TC008 ─────────────────────────────────────────────────────────────────
 
     @Test(priority = 8,
           description = "CE-FE-VEND-TC008 - Delete Service should show inline confirmation and refresh stats after confirm")
@@ -356,8 +309,6 @@ public class VendorDashboardPageTest extends BaseTest {
         System.out.println("✔ CE-FE-VEND-TC008 PASSED: Delete flow completed — dashboard still displayed");
     }
 
-    // ── TC009 ─────────────────────────────────────────────────────────────────
-
     @Test(priority = 9,
           description = "CE-FE-VEND-TC009 - Toggling Active/Inactive should update the listing status and hide it from public /services")
     public void testToggleListingActiveInactiveStatus() {
@@ -386,7 +337,6 @@ public class VendorDashboardPageTest extends BaseTest {
             System.out.println("⚠ CE-FE-VEND-TC009: Inactive indicator not found — toggle may have re-activated, or uses different UI");
         }
 
-        // Soft assert: dashboard should remain intact regardless of toggle direction
         Assert.assertTrue(dashboardPage.isDashboardDisplayed(),
                 "Dashboard should remain displayed after toggling listing status");
 

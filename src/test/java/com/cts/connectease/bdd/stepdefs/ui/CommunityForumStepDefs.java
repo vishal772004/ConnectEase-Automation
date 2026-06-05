@@ -24,8 +24,6 @@ public class CommunityForumStepDefs {
                 });
     }
 
-    // ── TC001: page shows at least one story card ─────────────────────────────
-
     @Then("at least one community story card should be visible")
     public void atLeastOneCommunityStoryCardShouldBeVisible() {
         new WebDriverWait(ctx.driver, Duration.ofSeconds(45))
@@ -34,8 +32,6 @@ public class CommunityForumStepDefs {
                     catch (Exception e) { return false; }
                 });
     }
-
-    // ── TC002: create / share a new post ─────────────────────────────────────
 
     @When("the user creates a new forum post with title {string}")
     public void theUserCreatesANewForumPostWithTitle(String title) {
@@ -59,32 +55,24 @@ public class CommunityForumStepDefs {
                 });
     }
 
-    // ── TC003: category filter ────────────────────────────────────────────────
-
     @When("the user filters posts by category {string}")
     public void theUserFiltersPostsByCategory(String category) {
-        // Give Angular up to 20 s to render the filter buttons before clicking.
-        // If the buttons genuinely don't appear the clickCategoryFilter() call
-        // will silently no-op, and the Then step verifies the page is still intact.
+        
         try {
-            new WebDriverWait(ctx.driver, Duration.ofSeconds(20))
+            new WebDriverWait(ctx.driver, Duration.ofSeconds(60))
                     .until(d -> {
                         try { return ctx.communityForumPage.isCategoryFilterVisible(); }
                         catch (Exception e) { return false; }
                     });
         } catch (Exception ignored) {
-            // Filter buttons not found with current locators — proceed so the
-            // Then step can still verify the page didn't crash.
+            
         }
         ctx.communityForumPage.clickCategoryFilter(category);
     }
 
     @Then("community posts should be filtered by {string}")
     public void communityPostsShouldBeFilteredBy(String category) {
-        // After clicking a category filter the page re-renders (card set changes or empty state).
-        // We simply verify the page is still displayed and did not crash — a strict
-        // category-tag assertion would require knowing the exact DOM class used for the tag,
-        // which is handled inside CommunityForumPage.clickCategoryFilter().
+        
         new WebDriverWait(ctx.driver, Duration.ofSeconds(45))
                 .until(d -> {
                     try { return ctx.communityForumPage.isPageDisplayed(); }

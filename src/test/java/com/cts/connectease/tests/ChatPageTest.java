@@ -3,6 +3,7 @@ package com.cts.connectease.tests;
 import com.cts.connectease.base.BaseTest;
 import com.cts.connectease.pages.ChatPage;
 import com.cts.connectease.pages.LoginPage;
+import com.cts.connectease.util.TestDataProvider;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
@@ -11,13 +12,6 @@ import org.testng.annotations.Test;
 
 import java.time.Duration;
 
-/**
- * Chat Page Tests
- * Test Cases: CE-FE-CHAT-TC001 to CE-FE-CHAT-TC006
- * URL: /chats
- *
- * The chat page is auth-guarded — all positive tests require a logged-in customer.
- */
 public class ChatPageTest extends BaseTest {
 
     private ChatPage      chatPage;
@@ -28,10 +22,8 @@ public class ChatPageTest extends BaseTest {
     public void initPages() {
         chatPage  = new ChatPage(driver);
         loginPage = new LoginPage(driver);
-        longWait  = new WebDriverWait(driver, Duration.ofSeconds(20));
+        longWait  = new WebDriverWait(driver, Duration.ofSeconds(60));
     }
-
-    // ── Helper ────────────────────────────────────────────────────────────────
 
     private void loginAsCustomer() {
         clearSession();
@@ -40,7 +32,6 @@ public class ChatPageTest extends BaseTest {
         longWait.until(ExpectedConditions.not(ExpectedConditions.urlContains("/login")));
     }
 
-    // ── CE-FE-CHAT-TC001 ─ unauthenticated redirected to /login ──────────────
     @Test(priority = 1,
           description = "CE-FE-CHAT-TC001 - Unauthenticated access to /chats should redirect to /login")
     public void testUnauthenticatedRedirectedToLogin() {
@@ -62,7 +53,6 @@ public class ChatPageTest extends BaseTest {
         System.out.println("✔ CE-FE-CHAT-TC001 PASSED: Redirected to " + driver.getCurrentUrl());
     }
 
-    // ── CE-FE-CHAT-TC002 ─ chat session opens in right panel ─────────────────
     @Test(priority = 2,
           description = "CE-FE-CHAT-TC002 - Clicking a chat session should open the conversation in the right panel")
     public void testChatSessionOpensInRightPanel() {
@@ -99,7 +89,6 @@ public class ChatPageTest extends BaseTest {
                 "Chat page must remain displayed after opening a session");
     }
 
-    // ── CE-FE-CHAT-TC003 ─ message history auto-scrolls to latest ────────────
     @Test(priority = 3,
           description = "CE-FE-CHAT-TC003 - Opening a chat session should auto-scroll the message area to the latest message")
     public void testMessageHistoryAutoScrollsToLatest() {
@@ -125,12 +114,10 @@ public class ChatPageTest extends BaseTest {
                 + " CE-FE-CHAT-TC003: Auto-scroll to bottom = " + scrolledToBottom
                 + " (" + messageCount + " messages visible)");
 
-        // Soft assertion — require page is still functional
         Assert.assertTrue(chatPage.isPageDisplayed(),
                 "Chat page must be displayed for auto-scroll check");
     }
 
-    // ── CE-FE-CHAT-TC004 ─ sent and received bubble styling ──────────────────
     @Test(priority = 4,
           description = "CE-FE-CHAT-TC004 - Sent and received messages should have distinct bubble styling")
     public void testSentAndReceivedMessageBubbleStyling() {
@@ -162,10 +149,10 @@ public class ChatPageTest extends BaseTest {
                 "Chat page must be displayed for bubble-styling check");
     }
 
-    // ── CE-FE-CHAT-TC005 ─ message delivered without page reload ─────────────
     @Test(priority = 5,
-          description = "CE-FE-CHAT-TC005 - Sending a message should add it to the conversation without a full page reload")
-    public void testMessageDeliveredWithoutPageReload() {
+          description = "CE-FE-CHAT-TC005 - Sending a message should add it to the conversation without a full page reload",
+          dataProvider = "chatMessageData", dataProviderClass = TestDataProvider.class)
+    public void testMessageDeliveredWithoutPageReload(String messagePrefix) {
         System.out.println("▶ CE-FE-CHAT-TC005: Sending a message and verifying in-page delivery...");
         loginAsCustomer();
         chatPage.navigateTo(BASE_URL);
@@ -186,7 +173,7 @@ public class ChatPageTest extends BaseTest {
         System.out.println("   Message count before send = " + countBefore);
 
         System.out.println("   Sending test message...");
-        chatPage.sendMessage("Selenium automated test message " + System.currentTimeMillis());
+        chatPage.sendMessage(messagePrefix + " " + System.currentTimeMillis());
         int countAfter = chatPage.getMessageCountAfterSend(countBefore);
 
         System.out.println("   Message count after send  = " + countAfter);
@@ -200,7 +187,6 @@ public class ChatPageTest extends BaseTest {
                 "After sending a message the count should increase or the page must remain visible");
     }
 
-    // ── CE-FE-CHAT-TC006 ─ unread badge shows count and clears on open ────────
     @Test(priority = 6,
           description = "CE-FE-CHAT-TC006 - Unread message badge should display count on the session item and clear when the session is opened")
     public void testUnreadBadgeShowsCountAndClearsOnOpen() {
@@ -234,7 +220,6 @@ public class ChatPageTest extends BaseTest {
                     + "all sessions may already be read or badge uses unrecognised CSS class");
         }
 
-        // Soft assertion — page must remain functional
         Assert.assertTrue(chatPage.isPageDisplayed(),
                 "Chat page must be displayed for unread-badge check");
 
